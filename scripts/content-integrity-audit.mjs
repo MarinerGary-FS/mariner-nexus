@@ -154,6 +154,18 @@ for (const { width, state } of deconstructionStates) {
   results.push({ route: "/work/undugu", width, state: `ea-04:${state}`, ...result });
 }
 
+const beneathSurfaceStates = [
+  ...["surface", "intent", "structure", "operation", "signal", "action", "resolved"].map((state) => ({ width: 1440, state })),
+  ...["surface", "structure", "operation", "signal", "resolved"].map((state) => ({ width: 1024, state })),
+  ...["surface", "intent", "structure", "operation", "signal", "action", "resolved"].map((state) => ({ width: 390, state })),
+];
+
+for (const { width, state } of beneathSurfaceStates) {
+  const target = await openTarget(`${origin}/`);
+  const result = await audit(target, width, `(() => { const root = document.querySelector('.mn-bts'); root.dataset.enhanced = 'true'; root.dataset.stage = '${state}'; })()`);
+  results.push({ route: "/", width, state: `ml-01:${state}`, ...result });
+}
+
 const nexusStates = [
   ...["Build something new", "Transform what exists", "Connect the experience", "Explore what’s possible"].flatMap((objective) => [
     { width: 1440, objective, mode: "settled" },

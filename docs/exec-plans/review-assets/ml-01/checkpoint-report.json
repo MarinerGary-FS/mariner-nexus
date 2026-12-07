@@ -1,0 +1,329 @@
+[
+  {
+    "viewport": "desktop",
+    "checkpoint": 0,
+    "stage": "surface",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5472.109375,
+      "travel": 6200
+    },
+    "file": "desktop-000.png"
+  },
+  {
+    "viewport": "desktop",
+    "checkpoint": 25,
+    "stage": "structure",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5472.109375,
+      "travel": 6200
+    },
+    "file": "desktop-025.png"
+  },
+  {
+    "viewport": "desktop",
+    "checkpoint": 50,
+    "stage": "operation",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5472.109375,
+      "travel": 6200
+    },
+    "file": "desktop-050.png"
+  },
+  {
+    "viewport": "desktop",
+    "checkpoint": 75,
+    "stage": "action",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5472.109375,
+      "travel": 6200
+    },
+    "file": "desktop-075.png"
+  },
+  {
+    "viewport": "desktop",
+    "checkpoint": 100,
+    "stage": "resolved",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5472.109375,
+      "travel": 6200
+    },
+    "file": "desktop-100.png"
+  },
+  {
+    "viewport": "desktop",
+    "keyboard": {
+      "stage": "action",
+      "activeElement": "01Project objectiveIntent",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px"
+    }
+  },
+  {
+    "viewport": "desktop",
+    "performance": {
+      "cls": 0.0000178823507762102,
+      "shifts": [
+        {
+          "value": 0.000006199487740493926,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.000005841431517858138,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.000005841431517858138,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        }
+      ],
+      "longTasks": []
+    }
+  },
+  {
+    "viewport": "desktop",
+    "runtimeErrors": 0
+  },
+  {
+    "viewport": "tablet",
+    "checkpoint": 0,
+    "stage": "surface",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5348.015625,
+      "travel": 5400
+    },
+    "file": "tablet-000.png"
+  },
+  {
+    "viewport": "tablet",
+    "checkpoint": 25,
+    "stage": "structure",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5348.015625,
+      "travel": 5400
+    },
+    "file": "tablet-025.png"
+  },
+  {
+    "viewport": "tablet",
+    "checkpoint": 50,
+    "stage": "operation",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5348.015625,
+      "travel": 5400
+    },
+    "file": "tablet-050.png"
+  },
+  {
+    "viewport": "tablet",
+    "checkpoint": 75,
+    "stage": "action",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5348.015625,
+      "travel": 5400
+    },
+    "file": "tablet-075.png"
+  },
+  {
+    "viewport": "tablet",
+    "checkpoint": 100,
+    "stage": "resolved",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 5348.015625,
+      "travel": 5400
+    },
+    "file": "tablet-100.png"
+  },
+  {
+    "viewport": "tablet",
+    "keyboard": {
+      "stage": "action",
+      "activeElement": "01Project objectiveIntent",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px"
+    }
+  },
+  {
+    "viewport": "tablet",
+    "performance": {
+      "cls": 0.00003330377663793176,
+      "shifts": [
+        {
+          "value": 0.000011545817301250942,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.000010878979668340408,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.000010878979668340408,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        }
+      ],
+      "longTasks": []
+    }
+  },
+  {
+    "viewport": "tablet",
+    "runtimeErrors": 0
+  },
+  {
+    "viewport": "mobile",
+    "checkpoint": 0,
+    "stage": "surface",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 6656.59375,
+      "travel": 5064
+    },
+    "file": "mobile-000.png"
+  },
+  {
+    "viewport": "mobile",
+    "checkpoint": 25,
+    "stage": "structure",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 6656.59375,
+      "travel": 5064
+    },
+    "file": "mobile-025.png"
+  },
+  {
+    "viewport": "mobile",
+    "checkpoint": 50,
+    "stage": "operation",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 6656.59375,
+      "travel": 5064
+    },
+    "file": "mobile-050.png"
+  },
+  {
+    "viewport": "mobile",
+    "checkpoint": 75,
+    "stage": "action",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 6656.59375,
+      "travel": 5064
+    },
+    "file": "mobile-075.png"
+  },
+  {
+    "viewport": "mobile",
+    "checkpoint": 100,
+    "stage": "resolved",
+    "overflow": 0,
+    "focused": "BODY",
+    "position": {
+      "top": 6656.59375,
+      "travel": 5064
+    },
+    "file": "mobile-100.png"
+  },
+  {
+    "viewport": "mobile",
+    "keyboard": {
+      "stage": "action",
+      "activeElement": "01Project objectiveIntent",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px"
+    }
+  },
+  {
+    "viewport": "mobile",
+    "performance": {
+      "cls": 0.01648111023593591,
+      "shifts": [
+        {
+          "value": 0.00006305095002703996,
+          "stage": "surface",
+          "sources": [
+            "mn-nav-context"
+          ]
+        },
+        {
+          "value": 0.0000250496254576492,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.0000250496254576492,
+          "stage": "surface",
+          "sources": [
+            null
+          ]
+        },
+        {
+          "value": 0.01636796003499357,
+          "stage": "operation",
+          "sources": [
+            "LI",
+            "LI",
+            "LI"
+          ]
+        }
+      ],
+      "longTasks": []
+    }
+  },
+  {
+    "viewport": "mobile",
+    "runtimeErrors": 0
+  },
+  {
+    "viewport": "mobile",
+    "noJavaScript": {
+      "enhanced": "false",
+      "visibleSteps": 6,
+      "resolutionVisible": "1",
+      "top": 6656.59375
+    }
+  }
+]
