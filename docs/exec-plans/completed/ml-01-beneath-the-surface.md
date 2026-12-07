@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation and local release certification complete. Production baseline verified on 2026-12-07 as immutable READY deployment `dpl_D7ckiKngdbxydCcjMhJSayDjgZRg`, project `prj_pNmP2WnDPhdsYXYupu7SfOhaliWH`, source commit `dc432a6d859963229fa662ef858ca489f8581f54`, publicly promoted at `https://www.marinernexus.com`. Work is isolated on `codex/ml-01-beneath-surface` created directly from that implementation commit. Awaiting the isolated READY Preview and final human review; Production remains untouched.
+Complete. Production baseline verified on 2026-12-07 as immutable READY deployment `dpl_D7ckiKngdbxydCcjMhJSayDjgZRg`, project `prj_pNmP2WnDPhdsYXYupu7SfOhaliWH`, source commit `dc432a6d859963229fa662ef858ca489f8581f54`, publicly promoted at `https://www.marinernexus.com`. Work is isolated on `codex/ml-01-beneath-surface` created directly from that implementation commit. READY Preview `dpl_4mvtjFGAV6BEf2DGKbraWNuvc2bw` was created from ML-01 implementation commit `b61a006b37304e2b1c83b0951bef5530cb37e96c` and verified with a protected `200 OK` runtime response. Production remains untouched; **HUMAN REVIEW REQUIRED**.
 
 ## Mission
 

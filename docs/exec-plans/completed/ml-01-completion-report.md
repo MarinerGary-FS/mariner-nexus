@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation and local release certification complete. Preview deployment, immutable URL, and Git commit will be recorded before this report is archived. Production remains untouched.
+Implementation, local release certification, and isolated Preview verification complete. Production remains untouched. Final identity, meaning, impact, and release judgment remain **HUMAN REVIEW REQUIRED**.
 
 ## Verified baseline and isolation
 
@@ -11,6 +11,15 @@ Implementation and local release certification complete. Preview deployment, imm
 - Public canonical origin: `https://www.marinernexus.com`.
 - Isolated branch: `codex/ml-01-beneath-surface`, created directly from the production implementation commit.
 - Production alias movement, configuration mutation, and promotion: not performed.
+
+## Isolated Preview
+
+- Deployment: `dpl_4mvtjFGAV6BEf2DGKbraWNuvc2bw` (`READY`, target `null` / Preview).
+- Immutable URL: `https://mariner-nexus-niwbvzd9p-garymariner-7562s-projects.vercel.app`.
+- Branch alias: `https://mariner-nexus-git-codex-ml-01-1b7373-garymariner-7562s-projects.vercel.app`.
+- Source branch: `codex/ml-01-beneath-surface`.
+- Implementation commit: `b61a006b37304e2b1c83b0951bef5530cb37e96c`.
+- Protected runtime verification: PASS — authenticated fetch returned `200 OK`, the expected ML-01 semantic payload, deployment marker `dpl_4mvtjFGAV6BEf2DGKbraWNuvc2bw`, and `x-robots-tag: noindex`.
 
 ## Delivered experience
 
@@ -83,4 +92,4 @@ The verified production baseline used Next.js 16.3.4. The current audit identifi
 
 ## Stop condition
 
-Create and verify one isolated READY Vercel Preview from the committed ML-01 branch, record its immutable URL and commit here, then stop for **HUMAN REVIEW REQUIRED**. Do not promote to Production.
+Stop condition met. The isolated READY Vercel Preview is verified and recorded above. Stop for **HUMAN REVIEW REQUIRED**. Do not promote to Production.
