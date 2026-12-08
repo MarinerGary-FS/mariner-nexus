@@ -7750,3 +7750,59 @@ body:has(.foundation-preview) > footer {
   .mn-work-chapter { height: auto; }
   .mn-work-stage { position: relative; }
 }
+
+/* ─── ML-03D — Records live in the client's world (DEC-053) ───
+ * Inside a Transformation Record the Mariner tokens are re-pointed at the client's approved identity,
+ * so every section, line, kicker and link takes their colours without per-section overrides.
+ * The Mariner context bar above and the closing scene below stay Mariner: the bookends are ours, the record is theirs.
+ * Note: the Phase 04A rules above key on retired state names (entering/active/releasing) and never matched. */
+.mn-project-identity-boundary[data-takeover-variant="record"] {
+  --mn-env-canvas: var(--project-surface);
+  --mn-env-surface: var(--project-surface);
+  --mn-env-subtle: var(--project-surface-strong);
+  --mn-ink-primary: var(--project-text);
+  --mn-ink-secondary: var(--project-text-muted);
+  --mn-ink-muted: var(--project-text-muted);
+  --mn-line-subtle: color-mix(in srgb, var(--project-border) 60%, var(--project-surface));
+  --mn-line-strong: var(--project-border);
+  --mn-signal-rest: var(--project-text-muted);
+  --mn-signal-active: var(--project-primary);
+  --mn-signal: var(--project-signal);
+  --mn-signal-settle: var(--project-surface-strong);
+  --takeover-line: var(--project-border);
+  color: var(--project-text);
+  background: var(--project-surface);
+}
+.mn-project-identity-boundary[data-takeover-variant="record"]::before { display: none; }
+.mn-project-identity-boundary[data-takeover-variant="record"] :is(.mn-project-opening:not(.mn-jacob-opening), .mn-project-strategy, .mn-project-experience, .mn-project-live) { color: var(--project-text); background: var(--project-surface); }
+.mn-project-identity-boundary[data-takeover-variant="record"] :is(.mn-project-client, .mn-project-context-story, .mn-project-journey, .mn-project-roles, .mn-project-transformation) { color: var(--project-text); background: var(--project-surface-strong); }
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-systems {
+  --mn-ink-primary: var(--project-surface);
+  --mn-ink-secondary: color-mix(in srgb, var(--project-surface) 72%, var(--project-secondary));
+  --mn-ink-muted: color-mix(in srgb, var(--project-surface) 72%, var(--project-secondary));
+  --mn-line-subtle: color-mix(in srgb, var(--project-surface) 18%, var(--project-secondary));
+  --mn-line-strong: color-mix(in srgb, var(--project-surface) 30%, var(--project-secondary));
+  --mn-signal-active: color-mix(in srgb, var(--project-signal) 55%, var(--project-surface));
+  color: var(--project-surface);
+  background: var(--project-secondary);
+}
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-kicker { color: var(--mn-signal-active); }
+.mn-project-identity-boundary[data-takeover-variant="record"] :is(h1, h2, blockquote) {
+  font-weight: var(--project-display-weight);
+  letter-spacing: var(--project-display-tracking);
+}
+.mn-project-identity-boundary[data-takeover-variant="record"][data-display-family="serif"] :is(h1, h2, blockquote) { font-family: var(--mn-font-serif); }
+.mn-project-identity-boundary[data-takeover-variant="record"] :is(.mn-project-opening figure, .mn-project-authentic-fragment) img { border-radius: min(var(--project-surface-radius), 1.25rem); }
+.mn-project-identity-boundary[data-takeover-variant="record"][data-cta-shape="pill"] .mn-project-live a { border-radius: 999px; }
+.mn-project-identity-boundary[data-takeover-variant="record"][data-cta-shape="square"] .mn-project-live a { border-radius: 0.2rem; }
+/* Dark client worlds: the systems band steps down to their deepest surface and keeps their own ink. */
+.mn-project-identity-boundary[data-takeover-variant="record"][data-identity-tone="dark"] .mn-project-systems {
+  --mn-ink-primary: var(--project-text);
+  --mn-ink-secondary: var(--project-text-muted);
+  --mn-ink-muted: var(--project-text-muted);
+  --mn-line-subtle: var(--project-border);
+  --mn-line-strong: var(--project-border);
+  --mn-signal-active: var(--project-signal);
+  color: var(--project-text);
+  background: var(--project-surface-strong);
+}

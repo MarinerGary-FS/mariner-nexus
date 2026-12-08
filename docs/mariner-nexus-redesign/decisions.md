@@ -338,3 +338,15 @@ HTML and CSS preserve type, semantics and the existing visual vocabulary without
 **Access and fallback:** Each chapter is an `article` labelled by its headline; the progress marks are real anchor links with `aria-current`; the live-site link announces a new tab. Copy revealed on focus. Reduced motion and no JavaScript render every chapter open, in the client's identity, without pinning.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-053 — Records live in the client's world
+
+**Owner feedback (2026-12-08):** Leo: the work "still looks like Mariner Nexus instead of that page" (example: Awakening).
+
+**Finding:** The Phase 04A takeover rules key on state names (`entering`, `active`, `releasing`) that `ProjectIdentityBoundary` no longer emits (`introduction` … `return`), so on every record except Undugu (which has its own profile rules) the client identity never applied beyond a faint tint.
+
+**Decision:** Inside a Transformation Record the Mariner tokens (canvas, ink, lines, signal) are re-pointed at the record's approved `visualIdentity`, so the whole record renders in the client's surface, ink, accent and border, with their display type (serif or sans, weight, tracking) and button shape from `experienceProfile`. Light and dark client worlds are detected from the surface luminance; the systems band uses the client's darkest colour. Jacob's own black opening and intelligence record keep their bespoke styling. The Mariner context bar above and the Mariner closing scene below stay Mariner: the bookends are ours, the record is theirs.
+
+**Unchanged:** record content, order, routes, metadata and the Nexus data model.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
