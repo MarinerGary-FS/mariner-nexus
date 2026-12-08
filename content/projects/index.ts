@@ -26,9 +26,9 @@ export const projectRegistry = [
       experience: jacobMarinerProject.experienceProfile,
     },
     media: {
-      card: "/case-studies/jacob-mariner/card.jpg",
+      card: "/case-studies/jacob-mariner/card-2612.jpg",
       desktop: "/case-studies/jacob-mariner/live-desktop-2612.jpg",
-      tablet: "/case-studies/jacob-mariner/live-tablet.jpg",
+      tablet: "/case-studies/jacob-mariner/live-tablet-2612.jpg",
       mobile: "/case-studies/jacob-mariner/live-mobile-2612.jpg",
       og: "/og/jacob-mariner",
     },
@@ -54,7 +54,7 @@ export const projectRegistry = [
       experience: unduguProject.experienceProfile,
     },
     media: {
-      card: "/case-studies/undugu/card.webp",
+      card: "/case-studies/undugu/card-2612.webp",
       desktop: "/case-studies/undugu/live-desktop-2612.webp",
       tablet: "/case-studies/undugu/responsive-tablet.webp",
       mobile: "/case-studies/undugu/live-mobile-2612.webp",
@@ -83,7 +83,7 @@ export const projectRegistry = [
       experience: garyMarinerProject.experienceProfile,
     },
     media: {
-      card: "/case-studies/gary-mariner-ii/card.webp",
+      card: "/case-studies/gary-mariner-ii/card-2612.webp",
       desktop: "/case-studies/gary-mariner-ii/live-desktop-2612.webp",
       mobile: "/case-studies/gary-mariner-ii/live-mobile-2612.webp",
       social: "/case-studies/gary-mariner-ii/live-social.webp",
@@ -111,7 +111,7 @@ export const projectRegistry = [
       experience: sereneOriginsProject.experienceProfile,
     },
     media: {
-      card: "/case-studies/serene-origins/card.webp",
+      card: "/case-studies/serene-origins/card-2612.webp",
       desktop: "/case-studies/serene-origins/live-desktop-2612.webp",
       mobile: "/case-studies/serene-origins/live-mobile-2612.webp",
       og: "/case-studies/serene-origins/og.webp",
@@ -138,7 +138,7 @@ export const projectRegistry = [
       experience: awakeningProject.experienceProfile,
     },
     media: {
-      card: "/case-studies/althea-awakening-conference/card.webp",
+      card: "/case-studies/althea-awakening-conference/card-2612.webp",
       desktop: "/case-studies/althea-awakening-conference/live-desktop-2612.webp",
       mobile: "/case-studies/althea-awakening-conference/live-mobile-2612.webp",
       og: "/case-studies/althea-awakening-conference/og.webp",

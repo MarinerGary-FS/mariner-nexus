@@ -35,7 +35,7 @@ export const garyMarinerProject: ProjectRecord = {
     id: "gary-individual-command-surface", displayFamily: "serif", displayFont: "var(--font-client-newsreader), Georgia, serif", displayWeight: 600, displayTracking: "-0.015em", sectionSpacing: "clamp(6.5rem, 13vw, 12rem)", surfaceRadius: "0", ctaShape: "square", imageScale: "dominant", transitionDuration: "850ms", takeoverIntensity: 0.9,
   },
   media: {
-    card: { src: "/case-studies/gary-mariner-ii/card.webp", alt: "GaryMariner.com personal digital identity and executive command surface.", width: 1600, height: 1000 },
+    card: { src: "/case-studies/gary-mariner-ii/card-2612.webp", alt: "GaryMariner.com personal digital identity and executive command surface.", width: 1600, height: 1000 },
     desktop: { src: "/case-studies/gary-mariner-ii/live-desktop-2612.webp", alt: "GaryMariner.com desktop experience organizing Gary's current professional identity through an editorial systems narrative.", width: 1600, height: 1000 },
     tablet: { src: "/case-studies/gary-mariner-ii/live-desktop-2612.webp", alt: "GaryMariner.com personal identity experience composed for tablet.", width: 1600, height: 1000 },
     siteWalk: { src: "/case-studies/gary-mariner-ii/site-walk.webp", alt: "The full GaryMariner.com homepage, from Vision needs intelligent execution through the ecosystem to the closing invitation.", width: 1200, height: 6000 },

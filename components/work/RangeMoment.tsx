@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Container } from "@/components/foundation/Container";
 
 const worlds = [
-  { id: "jacob-mariner", name: "Jacob Mariner", signal: "Athlete · Recruiting · Intelligence", image: "/case-studies/jacob-mariner/card.jpg" },
-  { id: "undugu", name: "Undugu", signal: "501(c)(3) nonprofit organization · Brotherhood · Community · Movement · Participation", image: "/case-studies/undugu/card.webp" },
-  { id: "serene", name: "Serene Origins", signal: "Privacy · Calm", image: "/case-studies/serene-origins/card.webp" },
-  { id: "awakening", name: "Awakening", signal: "Immersion · Possibility", image: "/case-studies/althea-awakening-conference/card.webp" },
+  { id: "jacob-mariner", name: "Jacob Mariner", signal: "Athlete · Recruiting · Intelligence", image: "/case-studies/jacob-mariner/card-2612.jpg" },
+  { id: "undugu", name: "Undugu", signal: "501(c)(3) nonprofit organization · Brotherhood · Community · Movement · Participation", image: "/case-studies/undugu/card-2612.webp" },
+  { id: "serene", name: "Serene Origins", signal: "Privacy · Calm", image: "/case-studies/serene-origins/card-2612.webp" },
+  { id: "awakening", name: "Awakening", signal: "Immersion · Possibility", image: "/case-studies/althea-awakening-conference/card-2612.webp" },
 ];
 
 export function RangeMoment() {

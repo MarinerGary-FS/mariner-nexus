@@ -35,9 +35,9 @@ export const awakeningProject: ProjectRecord = {
     id: "awakening-atmospheric-invitation", displayFamily: "serif", displayFont: "var(--font-client-fraunces), Georgia, serif", displayWeight: 400, displayTracking: "-0.035em", sectionSpacing: "clamp(7rem, 14vw, 14rem)", surfaceRadius: "clamp(1.5rem, 4vw, 4rem)", ctaShape: "pill", imageScale: "dominant", transitionDuration: "1000ms", takeoverIntensity: 1,
   },
   media: {
-    card: { src: "/case-studies/althea-awakening-conference/card.webp", alt: "Awakening immersive experience with expressive identity and contemplative imagery.", width: 1200, height: 750 },
+    card: { src: "/case-studies/althea-awakening-conference/card-2612.webp", alt: "Awakening immersive experience with expressive identity and contemplative imagery.", width: 1200, height: 750 },
     desktop: { src: "/case-studies/althea-awakening-conference/live-desktop-2612.webp", alt: "Awakening desktop experience inviting visitors into a spiritual gathering through atmosphere and imagery.", width: 1600, height: 1000 },
-    tablet: { src: "/case-studies/althea-awakening-conference/card.webp", alt: "Awakening atmospheric experience represented at tablet scale.", width: 1200, height: 750 },
+    tablet: { src: "/case-studies/althea-awakening-conference/card-2612.webp", alt: "Awakening atmospheric experience represented at tablet scale.", width: 1200, height: 750 },
     mobile: { src: "/case-studies/althea-awakening-conference/live-mobile-2612.webp", alt: "Awakening mobile website opening: Step Into the Awakening That's Calling You.", width: 900, height: 1400 },
     siteWalk: { src: "/case-studies/althea-awakening-conference/site-walk.webp", alt: "The Awakening homepage, from the opening invitation through the experience, schedule and speakers.", width: 1200, height: 6000 },
   },

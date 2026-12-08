@@ -52,7 +52,7 @@ export const unduguProject: ProjectRecord = {
     takeoverIntensity: 1,
   },
   media: {
-    card: { src: "/case-studies/undugu/card.webp", alt: "Undugu website opening showing its identity, brotherhood gathering, and movement message.", width: 1200, height: 750 },
+    card: { src: "/case-studies/undugu/card-2612.webp", alt: "Undugu website opening showing its identity, brotherhood gathering, and movement message.", width: 1200, height: 750 },
     desktop: { src: "/case-studies/undugu/live-desktop-2612.webp", alt: "Undugu desktop website experience with movement navigation, a brotherhood gathering, and the message You have been carrying too much alone.", width: 1600, height: 1000 },
     tablet: { src: "/case-studies/undugu/responsive-tablet.webp", alt: "Undugu tablet experience with full movement navigation, an intermediate hero composition, stacked actions, and a brotherhood gathering.", width: 1018, height: 895 },
     siteWalk: { src: "/case-studies/undugu/site-walk.webp", alt: "The full Undugu homepage, from Step into the room through programs, events and participation.", width: 1200, height: 5943 },

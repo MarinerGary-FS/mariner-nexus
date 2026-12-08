@@ -69,7 +69,7 @@ export const caseStudies: CaseStudyMeta[] = [
     evolutionLayers: ["Brand Perception", "Customer Experience", "Operational Scalability"],
     tags: ["Brand Redesign", "Stripe", "Conversion Design"],
     mockupImage: "/case-studies/serene-origins/live-desktop-2612.webp",
-    cardImage: "/case-studies/serene-origins/card.webp",
+    cardImage: "/case-studies/serene-origins/card-2612.webp",
     ogImage: "/case-studies/serene-origins/og.webp",
     proofAlt:
       "Serene Origins homepage showing private wellness positioning and membership-oriented customer experience.",
@@ -115,7 +115,7 @@ export const caseStudies: CaseStudyMeta[] = [
     evolutionLayers: ["Digital Authority", "Brand Perception", "Communication Systems"],
     tags: ["Personal Brand", "Positioning System", "Cal.com"],
     mockupImage: "/case-studies/gary-mariner-ii/live-desktop-2612.webp",
-    cardImage: "/case-studies/gary-mariner-ii/card.webp",
+    cardImage: "/case-studies/gary-mariner-ii/card-2612.webp",
     ogImage: "/case-studies/gary-mariner-ii/og.webp",
     proofAlt:
       "Gary L Mariner II homepage showing executive authority positioning and strategic briefing entry.",
@@ -141,7 +141,7 @@ export const caseStudies: CaseStudyMeta[] = [
     evolutionLayers: ["Digital Authority", "Community Experience", "Communication Systems"],
     tags: ["GoHighLevel", "CRM Architecture", "Community Platform"],
     mockupImage: "/case-studies/undugu/live-desktop-2612.webp",
-    cardImage: "/case-studies/undugu/card.webp",
+    cardImage: "/case-studies/undugu/card-2612.webp",
     ogImage: "/case-studies/undugu/og.webp",
     proofAlt:
       "Undugu Foundation homepage showing community-centered nonprofit storytelling and event engagement system.",
@@ -203,7 +203,7 @@ export const additionalProjectRecords: ProjectRecord[] = [
     evolutionLayers: ["Customer Experience", "Communication Systems", "Digital Authority"],
     tags: ["Event Ecosystem", "Registration Path", "Storytelling"],
     mockupImage: "/case-studies/althea-awakening-conference/live-desktop-2612.webp",
-    cardImage: "/case-studies/althea-awakening-conference/card.webp",
+    cardImage: "/case-studies/althea-awakening-conference/card-2612.webp",
     ogImage: "/case-studies/althea-awakening-conference/og.webp",
     proofAlt:
       "Althea Awakening Conference homepage showing event storytelling, speaker atmosphere, and registration entry.",

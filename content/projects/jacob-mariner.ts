@@ -53,8 +53,8 @@ export const jacobMarinerProject: ProjectRecord = {
   },
   media: {
     card: {
-      src: "/case-studies/jacob-mariner/card.jpg",
-      alt: "Jacob Mariner recruiting profile opening with his name, LuHi and Heat Elite context, and film and recruiting pathways.",
+      src: "/case-studies/jacob-mariner/card-2612.jpg",
+      alt: "Jacob Mariner athlete profile from the live site: The Next Chapter., with his position, school, AAU and summer program.",
       width: 1200,
       height: 750,
     },
@@ -65,7 +65,7 @@ export const jacobMarinerProject: ProjectRecord = {
       height: 900,
     },
     tablet: {
-      src: "/case-studies/jacob-mariner/live-tablet.jpg",
+      src: "/case-studies/jacob-mariner/live-tablet-2612.jpg",
       alt: "Jacob Mariner tablet recruiting experience with athlete identity, film navigation, and contact pathways composed for an intermediate viewport.",
       width: 768,
       height: 1024,
@@ -129,9 +129,9 @@ export const jacobMarinerProject: ProjectRecord = {
     operatingNow: ["Recruiting-first experience", "Film hierarchy", "Current game evidence", "Source attribution", "Athlete profile", "Track and field evidence", "Academic positioning", "Performance records", "Recruiting contact", "Media contact", "Partnership pathway", "Responsive social landing experience"],
     futureState: ["Automated source ingestion", "New evidence detection", "Confidence classification", "Duplicate detection", "Longitudinal stat ledger", "Coach and recruiter intelligence views", "Recruiting interaction history", "Notifications", "Source discrepancy detection"],
     media: {
-      film: { src: "/case-studies/jacob-mariner/film-experience.jpg", alt: "Jacob Mariner film experience with a featured MADE Hoops cut, supporting reels, and original source context.", width: 1440, height: 900 },
-      provenance: { src: "/case-studies/jacob-mariner/provenance-evidence.jpg", alt: "Jacob Mariner current Heat Elite run showing source-posted game cuts and an explicit no-inferred-statistics statement.", width: 1440, height: 960 },
-      performance: { src: "/case-studies/jacob-mariner/performance-record.jpg", alt: "Jacob Mariner performance record showing 11 points and team-published LuHi Players of the Game recognition.", width: 1440, height: 815 },
+      film: { src: "/case-studies/jacob-mariner/film-experience-2612.jpg", alt: "Jacob Mariner film experience with a featured MADE Hoops cut, supporting reels, and original source context.", width: 1440, height: 900 },
+      provenance: { src: "/case-studies/jacob-mariner/provenance-evidence-2612.jpg", alt: "Jacob Mariner current Heat Elite run showing source-posted game cuts and an explicit no-inferred-statistics statement.", width: 1440, height: 960 },
+      performance: { src: "/case-studies/jacob-mariner/performance-record-2612.jpg", alt: "Jacob Mariner performance record showing 11 points and team-published LuHi Players of the Game recognition.", width: 1440, height: 815 },
     },
   },
   publicationStatus: "published",
