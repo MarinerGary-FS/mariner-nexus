@@ -464,3 +464,9 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - B: the four disciplines are a swipe deck on phones (scroll-snap, with no takeover of page scroll); intro and footer paragraphs removed.
 - A: the Systems film runs over 220svh instead of 300svh. The descent and close are tightened.
 - Result: the homepage goes from about 10,800 to about 7,250 px on desktop, and from about 12,000 to about 7,600 px on phones. axe is still clean in both themes.
+
+## DEC-068 — Prototype: the disciplines move sideways (owner-requested exception)
+
+- Date: 2026-12-08. Leo asked whether the site could scroll right to left. The doctrine bans scroll hijacking and mandatory horizontal scroll, so this is a prototype of the allowed form, for Leo's review.
+- The homepage disciplines (components/home/DisciplineTrack.tsx): on wide screens with motion allowed, the section holds while the visitor's ordinary downward scroll carries five panels from right to left (sticky + transform). Wheel, keys, touch and scrollbar are never intercepted, and all content stays in reading order for assistive technology. Phones get a native swipe rail with snap points, and reduced motion gets the same rail.
+- Not applied site-wide. Records and Work keep their structure, per the feedback.

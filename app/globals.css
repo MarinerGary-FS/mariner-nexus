@@ -8333,3 +8333,37 @@ body:has(.foundation-preview) > footer {
   .mn-wayb__ask h2 { font-size: clamp(2.2rem, 9vw, 3rem); }
 }
 .mn-wayb__inner > * { min-width: 0; }
+
+/* ─── ML-04F — The disciplines move sideways (DEC-068) ─── */
+.mn-dtrack { position: relative; color: var(--mn-ink-primary); background: var(--mn-env-canvas); }
+.mn-dtrack__pin { padding-block: clamp(4rem, 8vw, 6rem); }
+.mn-dtrack__rail { display: grid; grid-auto-flow: column; grid-auto-columns: 82vw; gap: var(--mn-grid-gap); padding-inline: var(--mn-gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mn-dtrack__rail::-webkit-scrollbar { display: none; }
+.mn-dtrack__rail > * { scroll-snap-align: start; }
+.mn-dtrack__intro h2 { margin-top: var(--mn-space-3); font-size: clamp(2.4rem, 1.2rem + 4.5vw, 6.5rem); font-weight: 560; letter-spacing: -0.06em; line-height: 0.94; }
+.mn-dtrack__cue { margin-top: var(--mn-space-5); color: var(--mn-ink-secondary); font-size: var(--mn-type-caption); font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; }
+.mn-dtrack__cue span { color: var(--mn-signal-active); }
+.mn-dtrack__panel { display: grid; align-content: start; gap: var(--mn-space-3); padding: var(--mn-space-4); border: 1px solid var(--mn-line-strong); border-radius: 0.6rem; background: var(--mn-env-surface); }
+.mn-dtrack__no { color: var(--mn-signal-active); font-size: var(--mn-type-caption); font-weight: 650; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.mn-dtrack__panel h3 { margin-top: var(--mn-space-2); font-size: clamp(2.2rem, 1.2rem + 4vw, 6rem); font-weight: 560; letter-spacing: -0.055em; line-height: 0.95; }
+.mn-dtrack__panel p { max-width: 22ch; color: var(--mn-ink-secondary); font-size: var(--mn-type-lead); line-height: 1.35; }
+.mn-dtrack__render { width: 100%; height: auto; }
+.mn-dtrack__end { display: grid; align-content: center; gap: var(--mn-space-4); }
+.mn-dtrack__end p { max-width: 16ch; font-size: clamp(1.6rem, 1rem + 2vw, 3rem); font-weight: 560; letter-spacing: -0.04em; line-height: 1.05; }
+.mn-dtrack__end a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; margin-top: var(--mn-space-3); border-bottom: 1px solid var(--mn-ink-primary); font-weight: 650; }
+.mn-dtrack__dots { display: none; }
+
+/* Wide screens with motion: the section holds while scrolling carries the rail sideways. JS sets the height. */
+.mn-dtrack[data-wide="true"] .mn-dtrack__pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-block: 4.5rem 2rem; }
+.mn-dtrack[data-wide="true"] .mn-dtrack__rail { display: flex; width: max-content; gap: clamp(2rem, 4vw, 4rem); overflow: visible; will-change: transform; }
+.mn-dtrack[data-wide="true"] .mn-dtrack__intro { width: 34vw; align-self: center; }
+.mn-dtrack[data-wide="true"] .mn-dtrack__panel { width: min(70vw, 64rem); height: min(68svh, 40rem); grid-template-columns: 1fr 1.1fr; align-items: center; padding: clamp(2rem, 4vw, 3.5rem); }
+.mn-dtrack[data-wide="true"] .mn-dtrack__render { max-height: 58svh; object-fit: contain; }
+.mn-dtrack[data-wide="true"] .mn-dtrack__end { width: 52vw; grid-template-columns: 1fr 1fr; align-items: center; padding-right: 8vw; }
+.mn-dtrack[data-wide="true"] .mn-dtrack__dots { display: flex; gap: 1.5rem; margin: var(--mn-space-4) 0 0; padding: 0 var(--mn-gutter); list-style: none; color: var(--mn-ink-muted); font-size: var(--mn-type-caption); font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
+.mn-dtrack__dots li { padding-top: 0.6rem; border-top: 2px solid var(--mn-line-strong); transition: color 250ms ease, border-color 250ms ease; }
+.mn-dtrack__dots li[data-on="true"] { color: var(--mn-ink-primary); border-color: var(--mn-signal-active); }
+.mn-dtrack__rail { scroll-padding-inline: var(--mn-gutter); }
+.mn-dtrack:not([data-wide="true"]) .mn-dtrack__intro { align-self: center; }
+.mn-dtrack:not([data-wide="true"]) .mn-dtrack__render { max-width: 18rem; margin: auto auto 0; }
+.mn-dtrack:not([data-wide="true"]) .mn-dtrack__panel { align-content: space-between; }

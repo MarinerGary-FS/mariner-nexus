@@ -1,12 +1,11 @@
 import { Container } from "@/components/foundation/Container";
 import { Grid } from "@/components/foundation/Grid";
-import { SectionLink } from "@/components/corporate/SectionLink";
 import { MarkClip } from "@/components/motion/MarkClip";
 import { SystemsFilm } from "@/components/systems/SystemsFilm";
 import { NexusExperience } from "@/components/nexus/NexusExperience";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
 import { WhatAreYouBuilding } from "@/components/home/WhatAreYouBuilding";
-import { disciplines } from "@/content/disciplines";
+import { DisciplineTrack } from "@/components/home/DisciplineTrack";
 
 export default function CorporateHome() {
   return (
@@ -33,28 +32,7 @@ export default function CorporateHome() {
 
       <WhatAreYouBuilding />
 
-      <section className="mn-discipline-model mn-environment-dark" data-navigation-context="Systems">
-        <Container>
-          <Grid>
-            <div className="mn-discipline-heading">
-              <p className="mn-kicker">One connected model</p>
-              <h2>We think beyond the website.</h2>
-            </div>
-          </Grid>
-          <div aria-label="The four disciplines" className="mn-discipline-flow" role="region" tabIndex={0}>
-            {disciplines.map((discipline) => (
-              <article data-discipline={discipline.id} key={discipline.id}>
-                <span>{discipline.number}</span>
-                <h3>{discipline.name}</h3>
-                <p>{discipline.homeStatement}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mn-discipline-footer">
-            <SectionLink href="/capabilities">Explore capabilities</SectionLink>
-          </div>
-        </Container>
-      </section>
+      <DisciplineTrack />
 
       <section className="mn-home-systems" data-navigation-context="Systems">
         <div className="mn-systems-descent">
