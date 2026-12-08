@@ -29,7 +29,7 @@ export const jacobMarinerProject: ProjectRecord = {
   transformation: "The athlete’s public presence moved from a set of scattered posts and records to one evolving, source-aware recruiting environment.",
   liveUrl: "https://www.jacobmariner.com/",
   visualIdentity: {
-    primary: "#ef3340",
+    primary: "#ff4f5a",
     secondary: "#d0202c",
     surface: "#0a0b0b",
     surfaceStrong: "#171817",

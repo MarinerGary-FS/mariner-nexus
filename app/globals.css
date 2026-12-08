@@ -7834,3 +7834,63 @@ body:has(.foundation-preview) > footer {
   .mn-site-walk[data-enhanced="true"] .mn-site-walk__frame { height: calc(100svh - 12rem); }
 }
 .mn-project-identity-boundary[data-project="jacob-mariner"] .mn-jacob-opening .mn-jacob-opening__identity h1 { line-height: 0.9; letter-spacing: -0.005em; }
+
+/* ─── ML-03E — Start: the homepage's last scene (DEC-055) ─── */
+.mn-start-arrival { position: relative; overflow: hidden; padding-block: clamp(4rem, 9vw, 7rem) clamp(2rem, 5vw, 4rem); }
+.mn-start-arrival__copy { position: relative; z-index: 1; max-width: 40rem; }
+.mn-start-arrival__copy h1 { margin-top: var(--mn-space-4); font-size: clamp(2.8rem, 1.5rem + 5vw, 6.25rem); font-weight: 560; letter-spacing: -0.06em; line-height: 0.94; text-wrap: balance; }
+.mn-start-arrival__copy > p:last-child { max-width: 30rem; margin-top: var(--mn-space-5); color: var(--mn-ink-secondary); font-size: var(--mn-type-lead); line-height: 1.5; }
+.mn-start-arrival__mark { width: min(70vw, 20rem); margin: var(--mn-space-5) auto 0; }
+.mn-start-inquiry { padding-block: clamp(3rem, 7vw, 6rem); background: var(--mn-env-subtle); }
+.mn-start-inquiry__grid { display: grid; gap: var(--mn-space-6); }
+.mn-start-next .mn-start-next__lead { margin-top: var(--mn-space-3); color: var(--mn-ink-primary); font-size: var(--mn-type-lead); line-height: 1.45; }
+.mn-start-next__title { margin-top: var(--mn-space-6); font-size: var(--mn-type-caption); font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mn-ink-muted); }
+.mn-start-next ol { display: grid; gap: var(--mn-space-4); margin: var(--mn-space-4) 0 0; padding: 0; list-style: none; border-left: 1px solid var(--mn-line-strong); }
+.mn-start-next li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.5rem; padding-left: var(--mn-space-3); }
+.mn-start-next li > span { color: var(--mn-signal-active); font-size: var(--mn-type-caption); font-weight: 700; letter-spacing: 0.08em; padding-top: 0.2rem; }
+.mn-start-next li h3 { font-size: 1.02rem; font-weight: 650; }
+.mn-start-next li p { margin-top: 0.3rem; color: var(--mn-ink-secondary); font-size: var(--mn-type-body-sm); line-height: 1.6; }
+.mn-start-next .mn-start-next__terms { margin-top: var(--mn-space-5); color: var(--mn-ink-secondary); font-size: var(--mn-type-body-sm); }
+.mn-start-next > a { display: inline-block; margin-top: var(--mn-space-3); font-size: 0.86rem; font-weight: 620; text-decoration: underline; text-underline-offset: 0.25em; }
+.mn-start-form-surface { padding: clamp(1.25rem, 3vw, 2.75rem); border-radius: 0.75rem; background: var(--mn-env-surface); box-shadow: 0 1.5rem 4rem rgba(11, 16, 14, 0.08), 0 0 0 1px var(--mn-line-subtle); }
+.mn-start-form-surface .mn-guided-inquiry, .mn-start-form-surface .mn-inquiry-form, .mn-start-form-surface .mn-inquiry-confirmation { margin-top: 0; }
+.mn-start-proof { padding-block: clamp(4rem, 8vw, 7rem); color: var(--mn-ink-inverse); background: var(--mn-env-depth); }
+.mn-start-proof .mn-kicker { color: var(--mn-signal); }
+.mn-start-proof__head h2 { max-width: 30ch; margin-top: var(--mn-space-3); font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); font-weight: 560; letter-spacing: -0.04em; line-height: 1.08; }
+.mn-start-proof ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 1fr); gap: var(--mn-space-3); margin: var(--mn-space-5) 0 0; padding: 0 0 var(--mn-space-2); list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+.mn-start-proof li { scroll-snap-align: start; }
+.mn-start-proof a { display: grid; gap: 0; overflow: hidden; border-radius: 0.5rem; color: var(--p-text); background: var(--p-surface); box-shadow: 0 0 0 1px var(--mn-line-inverse); transition: transform 300ms ease; }
+.mn-start-proof a:hover { transform: translateY(-0.25rem); }
+.mn-start-proof a:focus-visible { outline: 2px solid var(--mn-signal); outline-offset: 4px; }
+.mn-start-proof__shot { position: relative; aspect-ratio: 16 / 10; }
+.mn-start-proof__shot img { object-fit: cover; object-position: top center; }
+.mn-start-proof__name { padding: 0.85rem 1rem; font-weight: 650; font-size: var(--mn-type-body-sm); }
+@media (min-width: 64rem) {
+  .mn-start-arrival { min-height: min(46rem, 72svh); display: flex; align-items: center; }
+  .mn-start-arrival__mark { position: absolute; top: 50%; right: max(0rem, calc((100vw - 90rem) / 2)); width: min(40vw, 36rem); margin: 0; transform: translateY(-48%); }
+  .mn-start-inquiry__grid { grid-template-columns: minmax(18rem, 4fr) 7fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .mn-start-next { position: sticky; top: 7rem; }
+  .mn-start-proof ul { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .mn-start-proof a { transition: none; } .mn-start-proof a:hover { transform: none; } }
+.mn-start-inquiry .mn-start-inquiry__grid > aside, .mn-start-inquiry .mn-start-inquiry__grid > .mn-start-form-surface { grid-column: auto; }
+.mn-start-inquiry .mn-start-form-surface .mn-guided-inquiry { grid-column: auto; width: 100%; margin-top: 0; }
+@media (min-width: 64rem) { .mn-start-inquiry .mn-start-inquiry__grid > aside { grid-column: 1; } .mn-start-inquiry .mn-start-inquiry__grid > .mn-start-form-surface { grid-column: 2; } }
+/* Record buttons: the client's ink on the client's surface, always readable whatever the identity (DEC-054 fix). */
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-external-project-link:not(.mn-jacob-opening .mn-external-project-link) {
+  border-color: var(--project-text);
+  color: var(--project-surface);
+  background: var(--project-text);
+}
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-external-project-link:not(.mn-jacob-opening .mn-external-project-link):hover {
+  color: var(--project-text);
+  background: transparent;
+}
+/* Record contrast pass: legacy per-client rules were written for the old palettes. */
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-opening-meta > p,
+.mn-project-identity-boundary[data-takeover-variant="record"] :is(ol, ul) > li > span,
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-transformation > .mn-container > p:last-child,
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-live > .mn-container > p:last-child { color: var(--mn-ink-secondary); }
+.mn-project-identity-boundary[data-project="jacob-mariner"] :is(.mn-jacob-challenge, .mn-jacob-product-details, .mn-jacob-state-boundary) .mn-kicker { color: #b3121d; }
+.mn-project-identity-boundary[data-project="jacob-mariner"] .mn-jacob-provenance .mn-kicker { color: #ffffff; }
+.mn-project-identity-boundary[data-project="jacob-mariner"] .mn-jacob-provenance :is(ol, ul) > li > span { color: rgba(255, 255, 255, 0.86); }
