@@ -298,3 +298,17 @@ HTML and CSS preserve type, semantics and the existing visual vocabulary without
 **Access and fallback:** Without JavaScript, with reduced motion, or below a 34rem viewport height, the section renders three stills (closed, opened, lit) with all copy and every workflow step in document order. Text is semantic HTML over the image.
 
 **Release boundary:** Protected Preview only. Production, its aliases and the ML-01/ML-01B candidates are untouched. Creative acceptance and any release are **HUMAN REVIEW REQUIRED**.
+
+## DEC-050 — ML-03 The Nexus reassembles the mark
+
+**Owner approval (2026-12-08):** Leo rejected the "Live architecture · Settled" graph and its crescendo, asked for the rest of the homepage to reach the Systems film's quality, and approved the plan "Homepage Plan: One Object, Every Scene" starting with the Nexus (Phase A).
+
+**Concept:** The parts of the mark are the architecture. Each Nexus node keeps one fixed part (Objective = core, Strategy = top frame, Experience = blades, Systems = pillars, Intelligence = chevrons, Content = side frames, Audience = bottom frame, Platform or Operation = base block, Data = chamber). Choosing an objective gathers the parts into the closed mark and opens them into that objective's arrangement, placed from the existing node coordinates in `content/nexus.ts`. Parts an objective does not need stay inside the mark. The outcome is a point of light, not a part. Relationships are hairlines behind the parts.
+
+**Supersedes:** the graph presentation of DEC-032 and the crescendo and release band of DEC-041, on this branch only. The Nexus objective, node, connection, description and outcome data are unchanged.
+
+**Rendering:** Pre-rendered offline from the approved v2 model: a hub frame plus 13 frames per objective, 16:9 and portrait cuts, WebP with alpha, drawn to a 2D canvas over live SVG connections. No WebGL or animation dependency ships.
+
+**Access and fallback:** Labels are buttons with the node description as their accessible name; the relationship sequence is an ordered list for assistive technology; changes are announced politely. Reduced motion shows each objective's final frame with no transition. Without JavaScript the existing static objective list renders.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**

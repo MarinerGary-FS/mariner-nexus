@@ -7467,3 +7467,159 @@ body:has(.foundation-preview) > footer {
 @media (min-width: 62.5rem) and (min-aspect-ratio: 6/5) {
   .mn-film[data-enhanced="true"] .mn-film-poster img { transform: translateX(14%) scale(.94); }
 }
+
+/* ML-03 — The Nexus: the mark reassembles around the objective (DEC-050). */
+
+.mn-home-nexus {
+  overflow: clip;
+  padding-block: clamp(5rem, 9vw, 9rem) clamp(7rem, 12vw, 12rem);
+  background: linear-gradient(to bottom, var(--mn-env-depth) 0%, var(--mn-env-depth) calc(100% - 9rem), var(--mn-env-canvas) 100%);
+}
+
+.mn-home-nexus::before { content: none; }
+
+.mn-nx {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.6fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  color: var(--mn-ink-inverse);
+}
+
+.mn-nx-objectives { display: grid; border-top: 1px solid rgba(213, 228, 222, 0.12); }
+
+.mn-nx-objectives button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  align-items: baseline;
+  padding: 1rem 0 1rem 1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(213, 228, 222, 0.12);
+  background: none;
+  color: rgba(213, 228, 222, 0.56);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mn-nx-objectives button::before {
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  left: 0;
+  width: 2px;
+  background: var(--mn-signal-active);
+  content: "";
+  transform: scaleY(0);
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+.mn-nx-objectives button span { font-size: 0.72rem; letter-spacing: 0.08em; }
+.mn-nx-objectives button strong { font-size: 1.05rem; font-weight: 520; letter-spacing: -0.01em; }
+.mn-nx-objectives button:hover,
+.mn-nx-objectives button[aria-pressed="true"] { color: var(--mn-ink-inverse); }
+.mn-nx-objectives button[aria-pressed="true"]::before { transform: scaleY(1); }
+.mn-nx-objectives button[aria-pressed="true"] span { color: var(--mn-signal-active); }
+.mn-nx-objectives button:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 2px; }
+
+.mn-nx-detail { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.mn-nx-summary { color: rgba(213, 228, 222, 0.7); font-size: 0.95rem; line-height: 1.6; }
+.mn-nx-selected { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(213, 228, 222, 0.12); }
+.mn-nx-selected span { color: var(--mn-signal-active); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.mn-nx-selected p { margin-top: 0.5rem; font-size: 1rem; line-height: 1.55; }
+
+.mn-nx-stage {
+  --nx-drop: 5.4cqi;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.mn-nx-stage > svg,
+.mn-nx-stage > canvas,
+.mn-nx-still,
+.mn-nx-still img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mn-nx-still { display: block; }
+.mn-nx-canvas { display: none; }
+.mn-nx[data-enhanced="true"] .mn-nx-still { display: none; }
+.mn-nx[data-enhanced="true"] .mn-nx-canvas { display: block; }
+
+.mn-nx-connections { overflow: visible; }
+
+.mn-nx-connections path {
+  fill: none;
+  stroke: rgba(88, 213, 178, 0.38);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.7s ease calc(var(--nx-order, 0) * 40ms);
+}
+
+.mn-nx-connections path[data-active="false"] { opacity: 0.18; }
+.mn-nx:not([data-nexus-phase="settled"]) .mn-nx-connections path { opacity: 0; transition: none; }
+
+.mn-nx-node {
+  position: absolute;
+  top: var(--nx-y);
+  left: var(--nx-x);
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--mn-ink-inverse);
+  font: inherit;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, var(--nx-drop));
+  transition: opacity 0.5s ease;
+}
+
+.mn-nx-node span { color: rgba(213, 228, 222, 0.5); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.mn-nx-node strong { font-size: 0.84rem; font-weight: 540; letter-spacing: -0.005em; }
+.mn-nx-node[data-kind="objective"] span { color: var(--mn-signal-active); }
+.mn-nx-node:hover strong,
+.mn-nx-node[aria-pressed="true"] strong { color: var(--mn-signal-active); }
+.mn-nx-node:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 2px; }
+
+.mn-nx-node[data-kind="outcome"] { transform: translate(-50%, -0.6rem); }
+.mn-nx-node[data-kind="outcome"]::before {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-bottom: 0.45rem;
+  border: 1.5px solid var(--mn-signal-active);
+  border-radius: 50%;
+  box-shadow: 0 0 1.2rem rgba(88, 213, 178, 0.45);
+  content: "";
+}
+
+.mn-nx:not([data-nexus-phase="settled"]) .mn-nx-node { opacity: 0; pointer-events: none; transition: none; }
+
+@media (max-width: 47.99rem) {
+  .mn-nx { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .mn-nx-objectives { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; border-top: 0; }
+  .mn-nx-objectives button { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.8rem 0.85rem; border: 1px solid rgba(213, 228, 222, 0.14); }
+  .mn-nx-objectives button::before { display: none; }
+  .mn-nx-objectives button[aria-pressed="true"] { border-color: var(--mn-signal-active); }
+  .mn-nx-objectives button strong { font-size: 0.95rem; }
+  .mn-nx-panel { display: contents; }
+  .mn-nx-objectives { order: 1; }
+  .mn-nx-stage { --nx-drop: 7.6cqi; order: 2; aspect-ratio: 720 / 1100; }
+  .mn-nx-detail { order: 3; margin-top: 0; }
+  .mn-nx-node span { display: none; }
+  .mn-nx-node strong { font-size: 0.74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-nx-connections path,
+  .mn-nx-node,
+  .mn-nx-objectives button::before { transition: none; }
+}
+.mn-nx-node[data-kind="part"] span { opacity: 0; transition: opacity 0.25s ease; }
+.mn-nx-node[data-kind="part"]:hover span,
+.mn-nx-node[data-kind="part"]:focus-visible span,
+.mn-nx-node[data-kind="part"][aria-pressed="true"] span { opacity: 1; }
