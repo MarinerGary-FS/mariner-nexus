@@ -312,3 +312,15 @@ HTML and CSS preserve type, semantics and the existing visual vocabulary without
 **Access and fallback:** Labels are buttons with the node description as their accessible name; the relationship sequence is an ordered list for assistive technology; changes are announced politely. Reduced motion shows each objective's final frame with no transition. Without JavaScript the existing static objective list renders.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-051 — ML-03B The mark at rest and the mark closing
+
+**Owner approval (2026-12-08):** Leo approved the full-site plan ("everything on the site is selling") and Phase B.
+
+**Concept:** The homepage opens on the closed mark at rest in the light studio, settling into place once on load (about 0.8 s, never repeated, skipped when the visitor arrives mid-page). Every page's closing scene shows the mark's parts closing into the finished mark as the visitor scrolls in, in the light studio on light closings and the graphite studio on dark ones: the page ends where the homepage began.
+
+**Rendering:** Pre-rendered from the approved v2 model: Arrival 24 frames, closing 30 frames per tone, 720 px square WebP with alpha so the contact shadow sits on any light surface. Drawn to a 2D canvas; the final frame is the static image. No new dependency.
+
+**Access and fallback:** Decorative (`aria-hidden`); reduced motion and no JavaScript show the finished mark. Headline text renders before the image and stays the largest element.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**

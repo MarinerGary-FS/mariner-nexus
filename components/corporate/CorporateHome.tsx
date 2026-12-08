@@ -2,6 +2,7 @@ import { Container } from "@/components/foundation/Container";
 import { Grid } from "@/components/foundation/Grid";
 import { SectionLink } from "@/components/corporate/SectionLink";
 import { MarinerThread } from "@/components/foundation/MarinerThread";
+import { MarkClip } from "@/components/motion/MarkClip";
 import { SystemsFilm } from "@/components/systems/SystemsFilm";
 import { NexusExperience } from "@/components/nexus/NexusExperience";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
@@ -34,6 +35,7 @@ export default function CorporateHome() {
             </div>
           </Grid>
         </Container>
+        <MarkClip className="mn-home-arrival-mark" clip="arrival-light" mode="play" priority />
       </section>
 
       <section className="mn-recognition" data-navigation-context="Experience" id="explore">
@@ -120,7 +122,7 @@ export default function CorporateHome() {
 
       <section className="mn-home-release-conversion" data-navigation-context="Corporate">
         <Container>
-          <div className="mn-release-silence" aria-hidden="true"><span /><i /></div>
+          <MarkClip className="mn-mark-close" clip="close-light" mode="scrub" />
           <Grid>
             <p className="mn-kicker">Possibility</p>
             <div className="mn-release-question">

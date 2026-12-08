@@ -6,6 +6,7 @@ import { MarinerThread } from "@/components/foundation/MarinerThread";
 import { ProjectIdentityBoundary } from "@/components/work/ProjectIdentityBoundary";
 import { workIndexProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
+import { MarkClip } from "@/components/motion/MarkClip";
 
 export const metadata: Metadata = createMetadata({ title: "Work", description: "See selected Mariner Nexus work, understand the transformation behind it, and experience the finished project live.", path: "/work", image: "/og/work", imageAlt: "Mariner Nexus selected work: transformation made visible." });
 
@@ -34,6 +35,6 @@ export default function WorkPage() {
         return <ProjectIdentityBoundary experience={project.experienceProfile} identity={project.visualIdentity} key={project.slug} project={project.slug} variant="index"><article className="mn-work-entry mn-work-portal"><MarinerThread label={`Mariner Nexus leads into ${project.clientName} project proof`} nodes={2} tone="project" /><Link aria-label={`Enter ${project.clientName} transformation record`} className="mn-work-media" href={`/work/${project.slug}`}><Image alt={project.media.card.alt} height={project.media.card.height} loading="lazy" sizes="(max-width: 768px) calc(100vw - 40px), calc(100vw - 116px)" src={project.media.card.src} width={project.media.card.width} /></Link><div className="mn-work-entry-meta"><div><p>{project.presentation.recordNumber} / Transformation Record</p><h2>{project.clientName}</h2></div><div><p>{project.shortTransformation}</p><Link href={`/work/${project.slug}`}>Enter the Transformation Record</Link></div></div></article></ProjectIdentityBoundary>;
       })}
     </Container></section>
-    <section className="mn-work-close" data-navigation-context="Begin"><Container><p>Different identities. Different objectives. One standard of rigor.</p><div><Link href="/approach">Explore Approach</Link><Link href="/start">Start a Project</Link></div></Container></section>
+    <section className="mn-work-close" data-navigation-context="Begin"><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Container><p>Different identities. Different objectives. One standard of rigor.</p><div><Link href="/approach">Explore Approach</Link><Link href="/start">Start a Project</Link></div></Container></section>
   </div>;
 }

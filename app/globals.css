@@ -7623,3 +7623,27 @@ body:has(.foundation-preview) > footer {
 .mn-nx-node[data-kind="part"]:hover span,
 .mn-nx-node[data-kind="part"]:focus-visible span,
 .mn-nx-node[data-kind="part"][aria-pressed="true"] span { opacity: 1; }
+
+/* ML-03B — The mark at rest (Arrival) and the mark closing (every page's closing scene) (DEC-051). */
+
+.mn-mark-clip { position: relative; aspect-ratio: 1; pointer-events: none; }
+.mn-mark-clip img,
+.mn-mark-clip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mn-mark-clip canvas { opacity: 0; }
+.mn-mark-clip[data-enhanced="true"] canvas { opacity: 1; }
+.mn-mark-clip[data-enhanced="true"] img { opacity: 0; }
+
+.mn-home-arrival { position: relative; overflow: clip; flex-direction: column; align-items: stretch; justify-content: center; }
+.mn-home-arrival > .mn-container { position: relative; z-index: 1; }
+.mn-home-arrival-mark { width: min(78vw, 24rem); margin: var(--mn-space-6) auto 0; }
+
+@media (min-width: 68.75rem) {
+  .mn-home-arrival-title { grid-column: 1 / span 7; }
+  .mn-home-arrival { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .mn-home-arrival-intro { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: var(--mn-space-5); }
+  .mn-home-arrival-mark { position: absolute; top: 50%; right: max(0rem, calc((100vw - 90rem) / 2)); z-index: 0; width: min(46vw, 44rem); margin: 0; transform: translateY(-46%); }
+}
+
+.mn-mark-close { width: clamp(12rem, 24vw, 20rem); margin: 0 auto clamp(1.5rem, 3vw, 2.5rem); }
+.mn-home-release-conversion .mn-mark-close { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.mn-work-close > .mn-mark-close { margin-top: var(--mn-space-4); }

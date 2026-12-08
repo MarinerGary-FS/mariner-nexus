@@ -12,6 +12,7 @@ import { UnduguLivingExperience } from "@/components/work/UnduguLivingExperience
 import { JacobIntelligenceRecord, JacobProductEvidence } from "@/components/work/JacobIntelligenceRecord";
 import { getPublishedProject, publishedProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata, siteName } from "@/lib/seo";
+import { MarkClip } from "@/components/motion/MarkClip";
 
 type ProjectPageProps = { params: Promise<{ project: string }> };
 
@@ -70,6 +71,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <section className="mn-project-live"><Container><p className="mn-kicker">Live Experience</p><h2>Don’t take our word for it. See it for yourself.</h2><ExternalProjectLink href={project.liveUrl}>{project.presentation.liveCta}</ExternalProjectLink><p>The case study remains complete even if the external website is temporarily unavailable.</p></Container></section>
 
     </article></ProjectIdentityBoundary>
-    <footer className="mn-project-continuation" data-navigation-context="Begin"><Container><Grid><div><p className="mn-kicker">Continue exploring</p><h2>What could Mariner Nexus do with yours?</h2></div><div><Link href="/capabilities">Explore capabilities</Link><Link href="/start">Start a Project</Link></div></Grid></Container></footer>
+    <footer className="mn-project-continuation" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-light" mode="scrub" /><Grid><div><p className="mn-kicker">Continue exploring</p><h2>What could Mariner Nexus do with yours?</h2></div><div><Link href="/capabilities">Explore capabilities</Link><Link href="/start">Start a Project</Link></div></Grid></Container></footer>
   </ProjectFrame>;
 }

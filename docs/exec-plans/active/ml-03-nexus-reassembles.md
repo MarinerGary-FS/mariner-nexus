@@ -22,3 +22,10 @@ Typecheck, lint and 12 site tests pass; production build serves locally with zer
 Frame payload: desktop 53 frames (1.4 MB), portrait 53 frames (0.9 MB), requested only within about one viewport of the section.
 
 Release boundary: protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## Phase B — Arrival and closing scenes (DEC-051)
+- Homepage Arrival: the closed mark in the light studio beside the headline; plays a 24-frame settle once on load, still otherwise. Intro and actions move under the headline on desktop.
+- Closing scenes: the mark's parts close as the visitor scrolls in, on the homepage conversion, Capabilities, Work index, Approach, Company and every work record. Light and dark tones; 720 px square WebP with alpha.
+- Payload: arrival 0.9 MB, light close 1.4 MB, dark close 0.4 MB, loaded only near each scene; final frame doubles as the static image.
+- Checked at 1440×900 and 390×844 with zero console errors; reduced motion keeps the still.
+- The Undugu record is unchanged: the owner confirmed the main site is live; only Undugu Speaks is held back from being presented as complete.
