@@ -47,7 +47,7 @@ export const sereneOriginsProject: ProjectRecord = {
     ogImage: "/case-studies/serene-origins/og.webp",
   },
   presentation: {
-    recordNumber: "02",
+    recordNumber: "04",
     situationHeading: "A first product had to earn trust before it could ask for it.",
     objectiveHeading: "Every ingredient and every amount, in plain view.",
     strategyHeading: "Show the label before the price.",

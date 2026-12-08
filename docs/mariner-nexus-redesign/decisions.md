@@ -445,3 +445,8 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Status: Built on preview for owner review
 - Decision: The Work index intro is a graphite scene with the finished mark at rest (public/mark/close-dark/f30.webp). On wide screens, native scroll moves the view into the mark's hexagonal core: the mark scales around the core and fades, leaving the core outline at exactly the size of the first chapter's hexagon window; the intro then clears and the first chapter's window rises into that outline and opens (components/work/WorkIntro.tsx; the first chapter's opening now starts once pinned). Phones, reduced motion and no JavaScript show the mark at rest beside the headline. Nothing is pinned against the visitor's will and nothing moves sideways.
 - Company: FOUNDER_PHOTO now uses the unwatermarked original portrait Leo supplied (public/founder/gary-mariner.webp). The watermarked repo and network-page copies are not used.
+
+## DEC-065 — Record numbers follow the Work order
+
+- Date: 2026-12-08. Feedback (via Leo): the Work page opened on "05", so the numbers read out of order.
+- The record numbers now match the curated Work order, so the page reads 01 to 05: Jacob 01, Awakening 02, Gary 03, Serene Origins 04, Undugu 05. Jacob's share card says Record 01. The order itself is unchanged.

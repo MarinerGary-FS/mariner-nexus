@@ -64,7 +64,7 @@ export const unduguProject: ProjectRecord = {
     ogImage: "/case-studies/undugu/og.webp",
   },
   presentation: {
-    recordNumber: "01",
+    recordNumber: "05",
     situationHeading: "A mission-driven nonprofit needed a credible public presence.",
     objectiveHeading: "Translate the 501(c)(3) organization into a useful public platform.",
     strategyHeading: "Understand the nonprofit organization before designing pages.",
