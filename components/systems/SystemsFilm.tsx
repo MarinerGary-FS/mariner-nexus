@@ -40,7 +40,8 @@ const BEATS: Array<[number, number]> = [
 ];
 
 // Act and step windows in scroll progress.
-const ACT_WINDOWS: Array<[number, number]> = [[0, 0.2], [0.2, 0.64], [0.64, 1.01]];
+// Act 3 is the exit: copy clears so the camera can enter the core.
+const ACT_WINDOWS: Array<[number, number]> = [[0, 0.2], [0.2, 0.64], [0.64, 0.87], [0.87, 1.01]];
 const STEP_STARTS = [0.24, 0.32, 0.4, 0.48, 0.56];
 
 function createRemap(beats: Array<[number, number]>) {
@@ -143,21 +144,40 @@ export function SystemsFilm() {
       return undefined;
     };
 
-    const paint = (i: number) => {
+    const paint = (i: number, ft: number) => {
       const img = nearest(i);
       if (!img) return;
       const w = canvas.width;
       const h = canvas.height;
       // contain, so the mark is never cropped; the frames carry alpha
       // Wide stages give the copy the left column: the film sits right of centre.
+      // The film sits right of centre, recentres while the layers are open
+      // (they need the width), and centres fully as the camera enters the core.
       const wide = cut === "d" && canvas.clientWidth >= 1000;
-      const s = Math.min(w / img.naturalWidth, h / img.naturalHeight) * (wide ? 0.94 : 1);
-      const dw = img.naturalWidth * s;
-      const dh = img.naturalHeight * s;
-      const ox = wide ? w * 0.14 : 0;
+      const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+      const open = clamp01((ft - 0.22) / 0.2) * (1 - clamp01((ft - 0.66) / 0.14));
+      const push = clamp01((ft - 0.86) / 0.14);
+      const fit = wide ? (0.94 - 0.08 * open) * (1 - push) + push : 1;
+      const s0 = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+      const s = s0 * fit;
+      let dw = img.naturalWidth * s;
+      let dh = img.naturalHeight * s;
+      let x = (w - dw) / 2 + (wide ? w * 0.14 * (1 - 0.3 * open) * (1 - push) : 0);
+      let y = (h - dh) / 2;
+      if (cut === "m") {
+        // Portrait: enlarge the mark around its own centre (upper third of
+        // the stage) and ease back while the layers need the width.
+        const k = (1.38 - 0.42 * open) * (1 - push) + 1.15 * push;
+        const ax = w / 2;
+        const ay = y + dh * 0.36;
+        x = ax - (ax - x) * k;
+        y = ay - (ay - y) * k;
+        dw *= k;
+        dh *= k;
+      }
       ctx.fillStyle = "#0b100e";
       ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, (w - dw) / 2 + ox, (h - dh) / 2, dw, dh);
+      ctx.drawImage(img, x, y, dw, dh);
     };
 
     const load = () => {
@@ -190,9 +210,10 @@ export function SystemsFilm() {
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - vh)));
 
-      const frame = Math.min(FRAME_COUNT - 1, Math.round(remap(p) * (FRAME_COUNT - 1)));
+      const ft = remap(p);
+      const frame = Math.min(FRAME_COUNT - 1, Math.round(ft * (FRAME_COUNT - 1)));
       if (frame !== lastFrame) {
-        paint(frame);
+        paint(frame, ft);
         if (nearest(frame)) lastFrame = frame;
       }
 
@@ -303,8 +324,8 @@ export function SystemsFilm() {
           <article className="mn-film-act" data-for="2" aria-labelledby="mn-film-convergence">
             <figure className="mn-film-still">
               <picture>
-                <source media="(max-aspect-ratio: 4/5)" srcSet={frameUrl("m", FRAME_COUNT - 1)} />
-                <img alt="The mark closed again with its core lit in Mineral Teal." src={frameUrl("d", FRAME_COUNT - 1)} loading="lazy" decoding="async" />
+                <source media="(max-aspect-ratio: 4/5)" srcSet={frameUrl("m", 112)} />
+                <img alt="The mark closed again with its core lit in Mineral Teal." src={frameUrl("d", 112)} loading="lazy" decoding="async" />
               </picture>
             </figure>
             <p className="mn-film-index">03 · Convergence</p>

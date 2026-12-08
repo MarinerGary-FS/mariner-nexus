@@ -7406,7 +7406,8 @@ body:has(.foundation-preview) > footer {
 .mn-film-act-name { display: none; color: var(--mn-signal); }
 .mn-film[data-act="0"] .mn-film-act-name[data-for="0"],
 .mn-film[data-act="1"] .mn-film-act-name[data-for="1"],
-.mn-film[data-act="2"] .mn-film-act-name[data-for="2"] { display: inline; }
+.mn-film[data-act="2"] .mn-film-act-name[data-for="2"],
+.mn-film[data-act="3"] .mn-film-act-name[data-for="2"] { display: inline; }
 
 .mn-film[data-enhanced="true"] .mn-film-act {
   position: absolute;
