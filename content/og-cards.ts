@@ -1,4 +1,4 @@
-export const ogCardIds = ["home", "capabilities", "work", "jacob-mariner"] as const;
+export const ogCardIds = ["home", "capabilities", "work", "jacob-mariner", "student-athletes"] as const;
 
 export type OgCardId = (typeof ogCardIds)[number];
 
@@ -32,17 +32,25 @@ export const ogCards: Record<OgCardId, OgCard> = {
     brand: "MARINER NEXUS",
     eyebrow: "Selected Work",
     headline: "Transformation, made visible.",
-    architecture: "Six transformation records · Distinct worlds · One standard of rigor",
+    architecture: "Five transformation records · Distinct worlds · One standard of rigor",
     supportingSentence: "Real digital systems shaped around the people, evidence, and objectives they are meant to serve.",
     index: "03",
   },
   "jacob-mariner": {
     brand: "MARINER NEXUS",
-    eyebrow: "Transformation Record 06",
+    eyebrow: "Transformation Record 05",
     headline: "Jacob Mariner",
     architecture: "Athlete Intelligence Platform",
     supportingSentence: "From recruiting website to living performance system.",
-    index: "06",
+    index: "05",
+  },
+  "student-athletes": {
+    brand: "MARINER NEXUS",
+    eyebrow: "Student athletes",
+    headline: "The athlete, the film and the facts.",
+    architecture: "Recruiting-first websites · Film first · Every fact sourced",
+    supportingSentence: "One place where a recruiter sees the athlete clearly, built to grow every season.",
+    index: "07",
   },
 };
 

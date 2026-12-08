@@ -394,3 +394,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - The inquiry form only prefills an editable first line of the objective when that parameter is present. Validation, submission, Workspace persistence and email notification are unchanged.
 - A dedicated student-athlete service page is proposed separately and is not built until Leo approves it.
 - 2026-12-08 addendum: the pattern now covers Undugu, Serene Origins, Gary Mariner and Awakening as well (`RecordBefore/Idea/Built/Changed`). Records run about 6,600 to 7,600 px on desktop, down from 12,900 to 22,000. Undugu's long living-experience sequence (~8,700 px) is replaced by the live site walk; `UnduguLivingExperience.tsx` is kept in the repo, so it can come back. On light identities the inverted close uses the client's text colour as its background.
+
+## DEC-059 — Student-athlete recruiting sites page
+
+- Date: 2026-12-08. Leo approved the plan in the Claude Doc "Student-athlete sites: proposed page".
+- New route `/student-athletes` with seven scenes: arrival, the scattered problem, six things the athlete gets, Jacob Mariner's live site walk in Jacob's identity, three steps, what we will not do, and the consultation close. CTAs go to `/start?for=student-athlete` (DEC-058).
+- The doc's recommended defaults apply: no main-navigation item (linked from Jacob's record, the Work close and the Capabilities close); no pricing; no ongoing-updates promise ("Grow" step dropped); all sports, with Jacob as the only proof. Added to the sitemap with its own OG card.
+- Also corrected stale OG cards left from the Sovereign removal: Work now says five records, and Jacob's card says Record 05.

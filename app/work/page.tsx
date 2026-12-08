@@ -53,6 +53,6 @@ export default function WorkPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(workListJsonLd) }} />
     <section className="mn-work-intro" data-navigation-context="Work"><Container><p className="mn-kicker">Selected Work</p><h1>The finished work gets the first word.</h1><p>Same rigor. Different worlds.</p></Container></section>
     <section aria-label="Selected work" className="mn-work-projects" data-navigation-context="Work"><WorkShowcase chapters={chapters} /></section>
-    <section className="mn-work-close" data-navigation-context="Begin"><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Container><p>Different identities. Different objectives. One standard of rigor.</p><div><Link href="/approach">Explore Approach</Link><Link href="/start">Start a Project</Link></div></Container></section>
+    <section className="mn-work-close" data-navigation-context="Begin"><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Container><p>Different identities. Different objectives. One standard of rigor.</p><div><Link href="/approach">Explore Approach</Link><Link href="/student-athletes">Student-athlete sites</Link><Link href="/start">Start a Project</Link></div></Container></section>
   </div>;
 }

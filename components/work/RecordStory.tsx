@@ -145,7 +145,7 @@ export function StudentAthleteOffer() {
           </div>
           <div className="mn-athlete-offer__body">
             <p>We build recruiting-first sites that lead with film, keep every claim tied to its source, and grow with each season. Tell us about the athlete and we’ll set up a consultation.</p>
-            <Link className="mn-athlete-offer__cta" href="/start?for=student-athlete">Request a consultation <span aria-hidden="true">→</span></Link>
+            <div className="mn-athlete-offer__links"><Link className="mn-athlete-offer__cta" href="/start?for=student-athlete">Request a consultation <span aria-hidden="true">→</span></Link><Link className="mn-athlete-offer__more" href="/student-athletes">How it works for student athletes</Link></div>
           </div>
         </div>
       </Container>

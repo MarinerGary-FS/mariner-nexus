@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { publishedProjects } from "@/content/projects";
 import { siteUrl } from "@/lib/seo";
 
-const routes = ["/", "/capabilities", "/work", ...publishedProjects.map(({ slug }) => `/work/${slug}`), "/approach", "/company", "/start", "/privacy", "/terms"];
+const routes = ["/", "/capabilities", "/work", ...publishedProjects.map(({ slug }) => `/work/${slug}`), "/student-athletes", "/approach", "/company", "/start", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
