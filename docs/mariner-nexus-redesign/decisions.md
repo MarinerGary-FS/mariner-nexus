@@ -417,3 +417,18 @@ Every record gains a **site walk** after its opening: the full-length capture of
   - **Generic gradients removed** from the Range-to-Systems bands, the Systems depth and the Nexus close. They are now solid environment colours with clean cuts.
   - **Shadow edge removed.** The closing mark clips had a cropped shadow edge; they are now feathered with a mask.
 - Still flat, by plan: Approach and Company are the next phases in Leo's chosen order.
+
+## DEC-062 — Approach: the method assembles the mark
+
+- Date: 2026-12-08. This builds the approved concept (concept-4-approach) and follows Leo's order (Approach after records).
+- The eight steps sit beside a sticky stage. As each step reaches the reading line, one part of the mark lands:
+  - Understand → the core
+  - Define → the chamber
+  - Architect → the pillars and base
+  - Create → the blades
+  - Connect → the chevrons
+  - Refine → the frame sides
+  - Launch → the frame closes and the mark is complete
+  - Evolve → the mark comes alive
+- The film is 64 pre-rendered frames: `public/approach-film/{d,m}`, rendered by `/mnt/project-files/ml-03/approach_film.py`. Native scroll scrubs a canvas, with no WebGL.
+- Step text is unchanged. With reduced motion or without JavaScript, the page shows the finished mark beside the ordinary list. The film runs about 4,100 px on desktop and 3,400 px on phone.

@@ -8126,3 +8126,41 @@ body:has(.foundation-preview) > footer {
 .mn-systems-depth, .mn-home-systems .mn-systems-depth { background: var(--mn-env-depth); }
 .mn-home-nexus { background: var(--mn-env-depth); }
 .mn-mark-close { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }
+
+/* ML-03I Approach assembly film (DEC-062) */
+.mn-approach-film__lede { margin-bottom: var(--mn-space-5); color: var(--mn-ink-secondary); font-size: 0.78rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; }
+.mn-approach-film { display: grid; }
+.mn-approach-film__stage { position: sticky; top: 4.5rem; z-index: 1; display: grid; justify-items: center; padding-block: 0.5rem 0.75rem; background: var(--mn-env-canvas); }
+.mn-approach-film__mark { position: relative; width: min(62vw, 36svh); aspect-ratio: 1; }
+.mn-approach-film__mark img, .mn-approach-film__mark canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mn-approach-film__mark canvas { opacity: 0; }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__mark canvas { opacity: 1; }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__mark img { opacity: 0; }
+.mn-approach-film__caption { display: flex; gap: 0.6rem; align-items: baseline; min-height: 1.2em; color: var(--mn-ink-secondary); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
+.mn-approach-film__caption span { color: var(--mn-ink-primary); }
+.mn-approach-film:not([data-enhanced="true"]) .mn-approach-film__caption { display: none; }
+.mn-approach-sequence--film .mn-approach-film__steps { border-top: 1px solid var(--mn-line-strong); }
+.mn-approach-sequence--film .mn-approach-film__steps li { transition: opacity 400ms ease; }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li { min-height: 46svh; align-content: center; opacity: 0.38; }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li[data-done="true"] { opacity: 0.62; }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li[data-active="true"] { opacity: 1; }
+@media (min-width: 64rem) {
+  .mn-approach-film { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); }
+  .mn-approach-film__stage { order: 2; top: 0; height: 100svh; align-content: center; background: transparent; }
+  .mn-approach-film__mark { width: min(100%, 72svh, 38rem); }
+  .mn-approach-film__steps { order: 1; }
+  .mn-approach-sequence--film .mn-approach-film__steps li { grid-template-columns: 3rem 1fr; }
+  .mn-approach-sequence--film .mn-approach-film__steps p { grid-column: 2; }
+  .mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li { min-height: 52svh; }
+  .mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li:first-child { margin-top: 18svh; }
+  .mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li:last-child { margin-bottom: 20svh; }
+}
+@media (prefers-reduced-motion: reduce) { .mn-approach-sequence--film .mn-approach-film__steps li { transition: none; } }
+.mn-approach-film .mn-approach-film__stage { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; justify-items: center; gap: 0.75rem; }
+.mn-approach-film .mn-approach-film__mark { width: min(62vw, 36svh); }
+@media (min-width: 64rem) { .mn-approach-film .mn-approach-film__mark { width: min(100%, 74svh, 40rem); } }
+.mn-approach-sequence--film .mn-approach-film > .mn-approach-film__stage { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mn-approach-sequence--film .mn-approach-film > .mn-approach-film__stage > .mn-approach-film__mark { flex: none; }
+@media (min-width: 64rem) { .mn-approach-sequence--film .mn-approach-film > .mn-approach-film__stage > .mn-approach-film__mark { width: min(100%, 74svh, 40rem); } }
+.mn-approach-film__mark { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+.mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li:last-child { margin-bottom: 22svh; }
