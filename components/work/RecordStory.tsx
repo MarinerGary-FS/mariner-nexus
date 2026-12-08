@@ -119,7 +119,7 @@ export function JacobBuilt({ project, record, walk }: { project: ProjectRecord; 
 export function JacobChanged({ project, record }: { project: ProjectRecord; record: ProjectIntelligenceRecord }) {
   return (
     <Beat id="changed" name="What changed" number="04" tone="inverse">
-      <blockquote className="mn-beat-quote" id="changed-title">{project.transformation}</blockquote>
+      <blockquote className="mn-beat-quote" data-long={project.transformation.length > 170} id="changed-title">{project.transformation}</blockquote>
       <div className="mn-beat-compare">
         <article><h3>Before: an athlete website</h3><ul>{record.traditionalWebsite.map((i) => <li key={i}>{i}</li>)}</ul></article>
         <article><h3>Now: a living athlete record</h3><ul>{record.intelligencePlatform.map((i) => <li key={i}>{i}</li>)}</ul></article>
@@ -150,5 +150,86 @@ export function StudentAthleteOffer() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/* DEC-057 for every other record: the same four beats from the record's own fields. */
+export function RecordBefore({ project }: { project: ProjectRecord }) {
+  return (
+    <Beat id="before" name="Before" number="01">
+      <div className="mn-beat__grid">
+        <div className="mn-beat__copy">
+          <h2 id="before-title">{project.presentation.situationHeading}</h2>
+          <p>{project.situation}</p>
+        </div>
+        <div className="mn-beat-client">
+          <p className="mn-beat__label">The client</p>
+          <p>{project.client}</p>
+        </div>
+      </div>
+    </Beat>
+  );
+}
+
+export function RecordIdea({ project }: { project: ProjectRecord }) {
+  return (
+    <Beat id="idea" name="The idea" number="02" tone="strong">
+      <div className="mn-beat__grid">
+        <div className="mn-beat__copy">
+          <h2 id="idea-title">{project.presentation.objectiveHeading}</h2>
+          <p>{project.objective}</p>
+        </div>
+        <div className="mn-beat-ladder">
+          <p className="mn-beat__label">{project.presentation.strategyHeading}</p>
+          <ol>{project.strategy.map((s, i) => <li key={s}><span>{String(i + 1).padStart(2, "0")}</span>{s}</li>)}</ol>
+        </div>
+      </div>
+    </Beat>
+  );
+}
+
+export function RecordBuilt({ project, walk }: { project: ProjectRecord; walk: ReactNode }) {
+  return (
+    <>
+      <Beat id="built" name="What we built" number="03">
+        <div className="mn-beat__copy mn-beat__copy--wide">
+          <h2 id="built-title">{project.presentation.experienceHeading}</h2>
+          <p>{project.presentation.experienceIntro}</p>
+        </div>
+        <ol className="mn-beat-journey" aria-label="The visitor's path">{project.presentation.journey.map((step, i) => <li key={step}><span>{String(i + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
+      </Beat>
+      {walk}
+      <section aria-label="Inside the work" className="mn-beat mn-beat--continued" data-tone="base">
+        <Container>
+          <div className="mn-beat-built">
+            <figure className="mn-beat-built__shot"><Image alt={project.media.card.alt} height={project.media.card.height} loading="lazy" sizes="(max-width: 767px) 92vw, 44vw" src={project.media.card.src} width={project.media.card.width} /></figure>
+            <div>
+              <p className="mn-beat__label">The experience</p>
+              <ul className="mn-beat-list">{project.experience.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+          </div>
+          <div className="mn-beat__grid mn-beat__grid--ledger">
+            <div className="mn-beat__copy">
+              <h3>{project.presentation.systemsHeading}</h3>
+              <p>{project.presentation.systemsIntro}</p>
+            </div>
+            <ol className="mn-beat-ledger mn-beat-ledger--plain">{project.systems.map((s, i) => <li key={s}><p className="mn-beat-ledger__class">{String(i + 1).padStart(2, "0")}</p><p className="mn-beat-ledger__claim">{s}</p></li>)}</ol>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+export function RecordChanged({ project }: { project: ProjectRecord }) {
+  return (
+    <Beat id="changed" name="What changed" number="04" tone="inverse">
+      <blockquote className="mn-beat-quote" data-long={project.transformation.length > 170} id="changed-title">{project.transformation}</blockquote>
+      <div className="mn-beat-close">
+        <p>Our role: {project.presentation.roles.join(" · ")}.</p>
+        <p>No fabricated metrics. The live site is the proof.</p>
+        <ExternalProjectLink href={project.liveUrl}>{project.presentation.liveCta}</ExternalProjectLink>
+      </div>
+    </Beat>
   );
 }

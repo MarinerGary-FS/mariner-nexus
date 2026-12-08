@@ -393,3 +393,4 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - `StudentAthleteOffer` (components/work/RecordStory.tsx) follows beat 04 and links to `/start?for=student-athlete`.
 - The inquiry form only prefills an editable first line of the objective when that parameter is present. Validation, submission, Workspace persistence and email notification are unchanged.
 - A dedicated student-athlete service page is proposed separately and is not built until Leo approves it.
+- 2026-12-08 addendum: the pattern now covers Undugu, Serene Origins, Gary Mariner and Awakening as well (`RecordBefore/Idea/Built/Changed`). Records run about 6,600 to 7,600 px on desktop, down from 12,900 to 22,000. Undugu's long living-experience sequence (~8,700 px) is replaced by the live site walk; `UnduguLivingExperience.tsx` is kept in the repo, so it can come back. On light identities the inverted close uses the client's text colour as its background.

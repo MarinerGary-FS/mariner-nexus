@@ -8,8 +8,7 @@ import { MarinerThread } from "@/components/foundation/MarinerThread";
 import { ExternalProjectLink } from "@/components/work/ExternalProjectLink";
 import { ProjectFrame } from "@/components/work/ProjectFrame";
 import { ProjectIdentityBoundary } from "@/components/work/ProjectIdentityBoundary";
-import { UnduguLivingExperience } from "@/components/work/UnduguLivingExperience";
-import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea, StudentAthleteOffer } from "@/components/work/RecordStory";
+import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea, RecordBefore, RecordBuilt, RecordChanged, RecordIdea, StudentAthleteOffer } from "@/components/work/RecordStory";
 import { getPublishedProject, publishedProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata, siteName } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
@@ -59,27 +58,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <JacobChanged project={project} record={project.intelligenceRecord} />
         <StudentAthleteOffer />
       </> : <>
-        {project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null}
-        <section className="mn-project-client"><Container><Grid><p className="mn-kicker">Client</p><div><h2>{project.clientName}</h2><p>{project.client}</p></div></Grid></Container></section>
-
-        <section className="mn-project-context-story"><Container><Grid><article><p className="mn-kicker">Situation</p><h2>{project.presentation.situationHeading}</h2><p>{project.situation}</p></article><article><p className="mn-kicker">Objective</p><h2>{project.presentation.objectiveHeading}</h2><p>{project.objective}</p></article></Grid></Container></section>
-
-        <section className="mn-project-strategy"><Container><Grid><div><p className="mn-kicker">Strategy</p><h2>{project.presentation.strategyHeading}</h2></div><ol>{project.strategy.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></Grid></Container></section>
-
-        <section className="mn-project-journey"><Container><p className="mn-kicker">Experience architecture</p><ol>{project.presentation.journey.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></Container></section>
-
-        <section className="mn-project-experience"><Container><div className="mn-project-section-heading"><p className="mn-kicker">Experience</p><h2>{project.presentation.experienceHeading}</h2><p>{project.presentation.experienceIntro}</p></div></Container>{project.slug === "undugu" ? <UnduguLivingExperience /> : <Container><figure className="mn-project-authentic-fragment"><Image alt={project.media.card.alt} height={project.media.card.height} loading="lazy" sizes="(max-width: 768px) calc(100vw - 40px), calc(100vw - 116px)" src={project.media.card.src} width={project.media.card.width} /><figcaption>Authentic production evidence from the finished {project.clientName} experience.</figcaption></figure></Container>}<Container><ul>{project.experience.map((item) => <li key={item}>{item}</li>)}</ul></Container></section>
-
-        <section className="mn-project-systems" data-navigation-context="Systems"><Container><Grid><div><p className="mn-kicker">Systems</p><h2>{project.presentation.systemsHeading}</h2><p>{project.presentation.systemsIntro}</p></div><ol>{project.systems.map((item, index) => <li key={item}><span>0{index + 1}</span><p>{item}</p></li>)}</ol></Grid></Container></section>
-      </>}
-
-      {isJacob ? null : <>
-      <section className="mn-project-roles"><Container><p className="mn-kicker">Mariner Nexus role</p><ul>{project.presentation.roles.map((role) => <li key={role}>{role}</li>)}</ul></Container></section>
-
-      <section className="mn-project-transformation"><Container><p className="mn-kicker">Transformation</p><blockquote>{project.transformation}</blockquote><p>No fabricated metrics. The visible qualitative change is the proof.</p></Container></section>
-
-      <section className="mn-project-live"><Container><p className="mn-kicker">Live Experience</p><h2>Don’t take our word for it. See it for yourself.</h2><ExternalProjectLink href={project.liveUrl}>{project.presentation.liveCta}</ExternalProjectLink><p>The case study remains complete even if the external website is temporarily unavailable.</p></Container></section>
-
+        <RecordBefore project={project} />
+        <RecordIdea project={project} />
+        <RecordBuilt project={project} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
+        <RecordChanged project={project} />
       </>}
     </article></ProjectIdentityBoundary>
     <footer className="mn-project-continuation" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-light" mode="scrub" /><Grid><div><p className="mn-kicker">Continue exploring</p><h2>What could Mariner Nexus do with yours?</h2></div><div><Link href="/capabilities">Explore capabilities</Link><Link href="/start">Start a Project</Link></div></Grid></Container></footer>

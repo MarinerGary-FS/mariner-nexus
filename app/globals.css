@@ -8045,3 +8045,16 @@ body:has(.foundation-preview) > footer {
 .mn-athlete-offer__cta { justify-self: start; display: inline-flex; gap: 0.6rem; align-items: center; min-height: 3.25rem; padding: 0 1.4rem; background: var(--project-secondary); color: #fff; font-weight: 650; border: 1px solid var(--project-primary); }
 .mn-athlete-offer__cta:hover { background: transparent; color: var(--b-text); }
 .mn-athlete-offer .mn-beat__copy h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem); }
+.mn-beat-client p:last-child { color: var(--b-text); font-size: 1.05rem; line-height: 1.6; max-width: 34rem; }
+.mn-beat-journey { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--mn-space-6); }
+.mn-beat-journey li { display: inline-flex; gap: 0.6rem; align-items: baseline; padding: 0.55rem 0.9rem; border: 1px solid var(--b-line); font-size: 0.95rem; }
+.mn-beat-built { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.mn-beat-built__shot img { width: 100%; height: auto; border: 1px solid var(--b-line); }
+.mn-beat-list { border-top: 1px solid var(--b-line); }
+.mn-beat-list li { padding-block: 0.9rem; border-bottom: 1px solid var(--b-line); line-height: 1.5; color: var(--b-text); }
+.mn-beat-ledger--plain li { grid-template-columns: 3rem 1fr !important; }
+@media (min-width: 64rem) { .mn-beat-built { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-opening:not(.mn-jacob-opening) figure { max-width: 60rem; margin-inline: auto; }
+.mn-beat-quote[data-long="true"] { max-width: 34ch; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem); line-height: 1.05; }
+.mn-project-identity-boundary[data-identity-tone="light"] .mn-beat[data-tone="inverse"] { --b-signal: var(--project-surface-strong); }
+.mn-project-identity-boundary[data-identity-tone="light"][data-takeover-variant="record"] .mn-beat[data-tone="inverse"] .mn-external-project-link { border-color: var(--project-surface); background: var(--project-surface); color: var(--project-text); }
