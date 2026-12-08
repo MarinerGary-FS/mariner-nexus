@@ -2,7 +2,6 @@ import { awakeningProject } from "@/content/projects/awakening";
 import { garyMarinerProject } from "@/content/projects/gary-mariner";
 import { jacobMarinerProject } from "@/content/projects/jacob-mariner";
 import { sereneOriginsProject } from "@/content/projects/serene-origins";
-import { sovereignBlueprintProject } from "@/content/projects/sovereign-blueprint-consulting";
 import { unduguProject } from "@/content/projects/undugu";
 import type { ProjectRecord, ProjectRegistryEntry } from "@/content/projects/types";
 
@@ -119,32 +118,6 @@ export const projectRegistry = [
     project: sereneOriginsProject,
   },
   {
-    slug: "sovereign-blueprint-consulting",
-    name: "Sovereign Blueprint Consulting",
-    liveUrl: "https://www.sovereignblueprintconsulting.com/",
-    liveStatus: "live",
-    classification: "PUBLISHED",
-    publicDisplayAuthorization: "authorized",
-    caseStudyAuthorization: "authorized",
-    currentImplementationCredit: "verified",
-    experienceProfileId: sovereignBlueprintProject.experienceProfile.id,
-    narrativeAvailable: true,
-    metadataAvailable: true,
-    preview: {
-      eyebrow: "Credit · Capital · Structure",
-      headline: "Build the financial structure your vision requires.",
-      summary: "An authority-led consulting experience that routes purpose-driven entrepreneurs toward qualification and readiness.",
-      identity: sovereignBlueprintProject.visualIdentity,
-      experience: sovereignBlueprintProject.experienceProfile,
-    },
-    media: {
-      card: "/case-studies/sovereign-blueprint-consulting/card.webp",
-      desktop: "/case-studies/sovereign-blueprint-consulting/live-desktop.webp",
-      og: "/case-studies/sovereign-blueprint-consulting/og.webp",
-    },
-    project: sovereignBlueprintProject,
-  },
-  {
     slug: "awakening",
     name: "Awakening",
     liveUrl: "https://www.awakening.fyi/",
@@ -183,7 +156,7 @@ export const publishedProjects: ProjectRecord[] = projectRegistry.flatMap((entry
 
 export const workIndexProjects = projectRegistry.filter(
   (entry) => entry.publicDisplayAuthorization === "authorized" && entry.project,
-).sort((a, b) => ["jacob-mariner", "awakening", "gary-mariner", "sovereign-blueprint-consulting", "serene-origins", "undugu"].indexOf(a.slug) - ["jacob-mariner", "awakening", "gary-mariner", "sovereign-blueprint-consulting", "serene-origins", "undugu"].indexOf(b.slug));
+).sort((a, b) => ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu"].indexOf(a.slug) - ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu"].indexOf(b.slug));
 
 export function getPublishedProject(slug: string) {
   return publishedProjects.find((project) => project.slug === slug);

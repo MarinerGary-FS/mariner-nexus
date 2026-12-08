@@ -46,7 +46,7 @@ export const awakeningProject: ProjectRecord = {
     ogImage: "/case-studies/althea-awakening-conference/og.webp",
   },
   presentation: {
-    recordNumber: "04",
+    recordNumber: "03",
     situationHeading: "The experience had to begin before the retreat did.",
     objectiveHeading: "The website became part of the invitation.",
     strategyHeading: "The first correct decision was recognizing that the first visual answer was not enough.",

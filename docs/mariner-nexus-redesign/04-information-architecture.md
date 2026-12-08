@@ -33,7 +33,6 @@ Current canonical public route inventory (14):
 - `/work/jacob-mariner`
 - `/work/awakening`
 - `/work/gary-mariner`
-- `/work/sovereign-blueprint-consulting`
 - `/work/serene-origins`
 - `/work/undugu`
 - `/approach`

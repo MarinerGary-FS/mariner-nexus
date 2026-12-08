@@ -1,7 +1,7 @@
 const origin = process.env.QA_ORIGIN ?? "http://localhost:3000";
 const cdp = process.env.QA_CDP ?? "http://127.0.0.1:9223";
 const widths = [1600, 1440, 1366, 1280, 1100, 1024, 834, 768, 430, 390, 375, 360, 320];
-const routes = ["/", "/capabilities", "/work", "/work/undugu", "/work/serene-origins", "/work/sovereign-blueprint-consulting", "/work/awakening", "/work/gary-mariner", "/work/jacob-mariner", "/approach", "/company", "/start", "/privacy", "/terms"];
+const routes = ["/", "/capabilities", "/work", "/work/undugu", "/work/serene-origins", "/work/awakening", "/work/gary-mariner", "/work/jacob-mariner", "/approach", "/company", "/start", "/privacy", "/terms"];
 
 async function openTarget(url) {
   return fetch(`${cdp}/json/new?${encodeURIComponent(url)}`, { method: "PUT" }).then((response) => response.json());
@@ -240,7 +240,7 @@ for (const { width, state, phase, reducedMotion = false } of releaseStates) {
 }
 
 const rangeStates = [
-  ...["jacob-mariner", "serene-origins", "sovereign-blueprint-consulting", "awakening", "gary-mariner"].flatMap((project) => [
+  ...["jacob-mariner", "serene-origins", "awakening", "gary-mariner"].flatMap((project) => [
     { width: 1440, project, state: "influence" },
     { width: 1440, project, state: "takeover" },
     { width: 834, project, state: "takeover" },
