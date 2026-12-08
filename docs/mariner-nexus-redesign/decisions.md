@@ -438,3 +438,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Date: 2026-12-08. Leo chose to show a founder photo on Company.
 - Company now runs: arrival, then a founder scene ("Led by Gary Mariner", existing copy, linking to Gary's record), then philosophy, then the operating model, each principle paired with a lit render of the mark. After that comes "Five clients. Five different worlds." (live captures linking to each record), and the dark close.
 - The repo's existing `public/founder/gary-mariner-ii.png` carries a "Remini, Generated with AI" watermark, so it is not used. Until Leo supplies or picks the photo, the founder scene shows the complete mark. Set `FOUNDER_PHOTO` in `app/company/page.tsx` once the photo arrives.
+
+## DEC-064 — Work opens on the mark's core; founder photo placed
+
+- Date: 2026-12-08
+- Status: Built on preview for owner review
+- Decision: The Work index intro is a graphite scene with the finished mark at rest (public/mark/close-dark/f30.webp). On wide screens, native scroll moves the view into the mark's hexagonal core: the mark scales around the core and fades, leaving the core outline at exactly the size of the first chapter's hexagon window; the intro then clears and the first chapter's window rises into that outline and opens (components/work/WorkIntro.tsx; the first chapter's opening now starts once pinned). Phones, reduced motion and no JavaScript show the mark at rest beside the headline. Nothing is pinned against the visitor's will and nothing moves sideways.
+- Company: FOUNDER_PHOTO now uses the unwatermarked original portrait Leo supplied (public/founder/gary-mariner.webp). The watermarked repo and network-page copies are not used.

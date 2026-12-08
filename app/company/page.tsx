@@ -10,8 +10,8 @@ import { MarkClip } from "@/components/motion/MarkClip";
 export const metadata: Metadata = createMetadata({ title: "Company", description: "Mariner Nexus brings strategy, experience, systems, and intelligence together around the objective they are meant to serve.", path: "/company" });
 
 /* DEC-063: Company leads with the founder (Leo chose a founder photo, 2026-12-08) and the mark.
-   FOUNDER_PHOTO stays null until Leo supplies or picks the photo; the scene then shows the complete mark. */
-const FOUNDER_PHOTO: { src: string; width: number; height: number } | null = null;
+   FOUNDER_PHOTO is the unwatermarked original Leo supplied on 2026-12-08; set it to null to show the complete mark instead. */
+const FOUNDER_PHOTO: { src: string; width: number; height: number } | null = { src: "/founder/gary-mariner.webp", width: 1000, height: 1614 };
 
 const model = [
   { n: "01", t: "Experience-based", d: "The work is shaped around what people need to understand, feel, and do.", img: "experience" },

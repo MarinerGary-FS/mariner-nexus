@@ -36,7 +36,7 @@ const ease = (value: number) => value * value * (3 - 2 * value);
 const HEX = [-90, -30, 30, 90, 150, 210].map((degrees) => [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)]);
 const RECT = [[50, 0], [100, 0], [100, 100], [50, 100], [0, 100], [0, 0]];
 
-export function WorkShowcase({ chapters }: { chapters: WorkChapter[] }) {
+export function WorkShowcase({ chapters, afterIntro = false }: { chapters: WorkChapter[]; afterIntro?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
 
@@ -58,8 +58,10 @@ export function WorkShowcase({ chapters }: { chapters: WorkChapter[] }) {
         if (!screen || !stage) continue;
         const pinned = getComputedStyle(stage).position === "sticky";
         // Pinned (wide screens): the chapter holds while the window opens. Stacked (phones): it opens as it enters.
+        // The first chapter waits until it is pinned, so its window starts exactly where the intro's core outline ends.
+        const lead = article === articles[0] && root.dataset.afterIntro === "true" ? 0 : viewport * 0.15;
         const progress = pinned
-          ? (-rect.top + viewport * 0.15) / (Math.max(1, rect.height - viewport) * 0.62)
+          ? (-rect.top + lead) / (Math.max(1, rect.height - viewport) * 0.62)
           : (viewport * 0.92 - rect.top) / (viewport * 0.55);
         const open = ease(clamp(progress));
         // The window starts centred on the stage and settles into the screen's own place.
@@ -93,7 +95,7 @@ export function WorkShowcase({ chapters }: { chapters: WorkChapter[] }) {
   }, []);
 
   return (
-    <div className="mn-work-show" data-enhanced={enhanced} ref={rootRef}>
+    <div className="mn-work-show" data-after-intro={afterIntro} data-enhanced={enhanced} ref={rootRef}>
       {chapters.map((chapter, index) => (
         <article aria-labelledby={`work-${chapter.slug}`} className="mn-work-chapter" data-chapter data-open={enhanced ? "false" : "true"} id={chapter.slug} key={chapter.slug} data-cta={chapter.display.cta} data-display={chapter.display.family} style={{
           "--c-primary": chapter.identity.primary,

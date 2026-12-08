@@ -8200,3 +8200,40 @@ body:has(.foundation-preview) > footer {
 .mn-co-model li { border-top-color: var(--mn-line-strong); }
 .mn-co-model li span, .mn-co-model li p { color: var(--mn-ink-secondary); }
 .mn-co-model li img { filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 18%)); }
+
+/* ─── ML-03K — Work opens on the mark (DEC-064) ─── */
+.mn-work-aperture { padding: 0; color: var(--mn-ink-inverse); background: var(--mn-env-depth); }
+.mn-work-aperture-stage { background: var(--mn-env-depth); }
+.mn-work-aperture-stage { position: relative; display: grid; gap: var(--mn-space-5); padding: clamp(6.5rem, 16vw, 9rem) var(--mn-gutter) var(--mn-space-7); overflow: hidden; }
+.mn-work-aperture-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--mn-space-4); }
+.mn-work-aperture .mn-kicker { color: #7fd8c0; }
+.mn-work-intro.mn-work-aperture h1 { max-width: 11ch; margin: 0; color: var(--mn-ink-inverse); font-size: clamp(2.8rem, 1.6rem + 4vw, 5rem); }
+.mn-work-aperture-copy > p:last-child { max-width: 26rem; color: rgba(236, 239, 241, 0.74); font-size: var(--mn-type-lead); line-height: 1.5; }
+.mn-work-aperture-object { position: relative; width: min(82vw, 26rem); margin: 0 auto; }
+.mn-work-aperture-object img { display: block; width: 100%; height: auto; will-change: transform; }
+.mn-work-aperture-hex { position: absolute; width: calc(min(100svh, 100vw) * 0.2 * 1.732); height: auto; overflow: visible; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); }
+.mn-work-aperture-hex polygon { fill: none; stroke: #7fd8c0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mn-work-aperture-cue { display: none; }
+
+@media (min-width: 64rem) {
+  /* The intro overlaps the first chapter's first screen: its background clears as the chapter's window rises into the core outline. */
+  .mn-work-aperture { position: relative; z-index: 2; height: 190svh; }
+  .mn-work-aperture[data-enhanced="true"] { margin-bottom: -100svh; background: transparent; pointer-events: none; }
+  .mn-work-aperture[data-enhanced="true"] .mn-work-aperture-stage { background: color-mix(in srgb, var(--mn-env-depth) calc((1 - clamp(0, (var(--p, 0) - 0.84) * 6.25, 1)) * 100%), transparent); }
+  .mn-work-aperture-stage { position: sticky; top: 0; height: 100svh; padding: 0 var(--mn-gutter); }
+  .mn-work-aperture-copy { position: absolute; top: 50%; left: var(--mn-gutter); width: min(30vw, 30rem); transform: translateY(-46%); }
+  .mn-work-aperture-object { position: absolute; top: 50%; left: 50%; width: min(64svh, 38vw, 40rem); margin: 0; transform: translate(-51.1%, -50%); }
+  .mn-work-aperture-cue { position: absolute; bottom: clamp(1.5rem, 4svh, 2.5rem); left: 50%; display: block; color: rgba(236, 239, 241, 0.56); font-size: var(--mn-type-caption); letter-spacing: 0.16em; text-transform: uppercase; transform: translateX(-50%); }
+  .mn-work-aperture[data-enhanced="true"] .mn-work-aperture-copy,
+  .mn-work-aperture[data-enhanced="true"] .mn-work-aperture-cue { opacity: calc(1 - var(--zoom, 0) * 3); }
+  .mn-work-aperture[data-enhanced="true"] .mn-work-aperture-object img { opacity: calc(1 - max(0, var(--zoom, 0) - 0.45) * 1.9); }
+  .mn-work-aperture[data-enhanced="true"] .mn-work-aperture-hex { opacity: min(clamp(0, (var(--zoom, 0) - 0.35) * 2.5, 1), clamp(0, (1 - var(--p, 0)) * 25, 1)); }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+  .mn-work-aperture { height: 100svh; margin-bottom: 0; }
+  .mn-work-aperture-stage { position: relative; }
+}
+@media (min-width: 64rem) {
+  /* Only the overlapping last screen clears; the intro's own length stays graphite. */
+  .mn-work-aperture[data-enhanced="true"]::before { content: ""; position: absolute; inset: 0 0 100svh; z-index: -1; background: var(--mn-env-depth); }
+}
