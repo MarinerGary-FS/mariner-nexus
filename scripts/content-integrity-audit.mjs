@@ -38,6 +38,11 @@ async function audit(target, width, setupExpression, setupWait = 800, reducedMot
   }
   const expression = `(() => {
     const selector = 'h1,h2,h3,p,a,button,label,legend,li,dt,dd,.mn-kicker';
+    const visuallyHidden = (element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.clipPath === 'inset(50%)' && rect.width <= 1 && rect.height <= 1;
+    };
     const elements = [...document.querySelectorAll(selector)].filter((element) => {
       const style = getComputedStyle(element);
       const rect = element.getBoundingClientRect();
@@ -47,14 +52,14 @@ async function audit(target, width, setupExpression, setupWait = 800, reducedMot
         if (getComputedStyle(ancestor).opacity === '0') { transparent = true; break; }
         ancestor = ancestor.parentElement;
       }
-      return style.display !== 'none' && style.visibility !== 'hidden' && !transparent && rect.width > 0 && rect.height > 0 && !element.closest('[aria-hidden="true"],.mn-honeypot,details:not([open])');
+      return style.display !== 'none' && style.visibility !== 'hidden' && !transparent && rect.width > 0 && rect.height > 0 && !visuallyHidden(element) && !element.closest('[aria-hidden="true"],.mn-honeypot,details:not([open])');
     });
     const textRect = (element) => {
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       const rects = [];
       while (walker.nextNode()) {
         const node = walker.currentNode;
-        if (!node.textContent.trim() || node.parentElement.closest('[aria-hidden="true"],.sr-only,.mn-sr-only,.mn-honeypot')) continue;
+        if (!node.textContent.trim() || visuallyHidden(node.parentElement) || node.parentElement.closest('[aria-hidden="true"],.sr-only,.mn-sr-only,.mn-honeypot')) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         rects.push(...range.getClientRects());

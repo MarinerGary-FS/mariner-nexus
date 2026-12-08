@@ -22,4 +22,10 @@ Chromium and headless WebKit rendered the three viewport sizes. Desktop and tabl
 
 Local production build, type generation, typecheck, lint, 75 tests and dependency audit passed. Keyboard operation, reduced-motion and JavaScript-free fallbacks, a Nexus objective change and Start a Project navigation passed. Chromium recorded zero runtime exceptions and zero long tasks during checkpoint traversal. Observed CLS was under 0.001 at all three measured viewports. The visual change adds no runtime packages or media requests.
 
-The completed creative review and any release decision require human judgment.
+The 297-state integrity sweep reported four clipped-text findings from screen-reader-only descriptions and four Undugu overlap measurements. The audit now distinguishes visually clipped descriptions from rendered copy, and all 19 Systems states passed the corrected targeted run. The Undugu measurements did not reproduce in isolated checks at the four affected widths on either baseline or candidate.
+
+## Protected Preview
+
+[Implementation Preview](https://mariner-nexus-hswyflsqt-garymariner-7562s-projects.vercel.app) is READY at deployment `dpl_GkgrKDSW3vCP24YTQ4msNv5yf5vu` from `924d38d33fcbf523bb9a2aa44b62c0fb6324ef81`. An unauthenticated request redirected to Vercel authentication. An authenticated request returned HTTP 200 with the ML-01B content and a noindex header. The public production origin served deployment `dpl_D7ckiKngdbxydCcjMhJSayDjgZRg`.
+
+**HUMAN REVIEW REQUIRED** for creative acceptance and any release decision.
