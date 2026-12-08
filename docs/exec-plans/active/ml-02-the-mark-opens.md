@@ -14,4 +14,13 @@ Replace the ML-01B Systems acts with a scroll-played film of the Mariner Nexus m
 - Work-card morph and headline reveals (parked on `codex/ux-01-morph-and-reveals`).
 
 ## Review evidence
-To be recorded after checkpoint review.
+Local production build, typecheck, lint, 12 site tests and 63 WDS tests passed. Checkpoints at 0–100% through the stage were captured at 1725×962 and 390×844 and reviewed visually; zero runtime or console errors across a full down-and-up traversal. Reduced motion and JavaScript-free delivery render the three-still layout with all copy and every workflow step.
+
+| Viewport | ML-01B Systems | ML-02 Systems | Page total |
+| --- | ---: | ---: | ---: |
+| 1725 × 962 | 3,207 px | 3,398 px | 14,197 px |
+| 390 × 844 | 1,816 px | 2,851 px | 14,062 px |
+
+Frame payload: desktop 132 × ~19 KB (2.5 MB), portrait 132 × ~11 KB (1.4 MB), loaded only near the section.
+
+Protected Preview: https://mariner-nexus-mll4p2qxf-garymariner-7562s-projects.vercel.app (commit `5da0300`). **HUMAN REVIEW REQUIRED.**
