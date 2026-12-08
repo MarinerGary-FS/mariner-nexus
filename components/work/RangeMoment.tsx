@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/foundation/Container";
 
 /* Leo 2026-12-08: impact first. Each world is shown whole, in its own colours, never cropped behind a label. */
-const worlds = [
+export const worlds = [
   { id: "jacob-mariner", name: "Jacob Mariner", signal: "Athlete · Recruiting · Evidence", image: "/case-studies/jacob-mariner/card-2612.jpg", bg: "#0a0b0b", fg: "#ffffff", accent: "#ff4f5a" },
   { id: "undugu", name: "Undugu", signal: "Nonprofit · Brotherhood · Movement", image: "/case-studies/undugu/card-2612.webp", bg: "#241636", fg: "#ffffff", accent: "#cbb8ef" },
   { id: "serene-origins", name: "Serene Origins", signal: "Botanical blend · Ingredient clarity", image: "/case-studies/serene-origins/card-2612.webp", bg: "#e8eddf", fg: "#25382b", accent: "#4c5f40" },

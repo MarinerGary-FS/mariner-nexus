@@ -8268,3 +8268,68 @@ body:has(.foundation-preview) > footer {
 /* ─── ML-04E — Accessibility pass (DEC-066): WCAG 2.2 AA target size and focus ─── */
 .mn-site-footer a, .mn-beat-ledger a, .mn-start-next a { display: inline-flex; min-height: 1.5rem; align-items: center; }
 .mn-guided-inquiry input:not([type="radio"]):focus-visible, .mn-guided-inquiry textarea:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 4px; }
+
+/* ─── ML-04 A+B+D — Homepage: less scrolling, more to do (DEC-067) ─── */
+/* D: What are you building? */
+.mn-wayb { padding: clamp(4rem, 8vw, 6.5rem) var(--mn-gutter); color: var(--mn-ink-primary); background: var(--mn-env-subtle); }
+.mn-wayb__inner { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); max-width: var(--mn-container); margin: 0 auto; }
+.mn-wayb__ask h2 { margin-top: var(--mn-space-3); font-size: clamp(2.4rem, 1.4rem + 4vw, 4.75rem); font-weight: 560; letter-spacing: -0.055em; line-height: 0.96; }
+.mn-wayb__answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--mn-space-5); }
+.mn-wayb__answer { min-height: 2.75rem; padding: 0.55rem 1rem; border: 1px solid var(--mn-line-strong); border-radius: 999px; color: var(--mn-ink-primary); background: var(--mn-env-canvas); font: inherit; font-size: var(--mn-type-body-sm); font-weight: 600; cursor: pointer; transition: background-color var(--mn-transition), border-color var(--mn-transition), color var(--mn-transition); }
+.mn-wayb__answer:hover { border-color: var(--mn-ink-secondary); }
+.mn-wayb__answer[aria-selected="true"] { border-color: var(--mn-ink-primary); color: var(--mn-env-canvas); background: var(--mn-ink-primary); }
+.mn-wayb__answer:focus-visible, .mn-wayb__panel:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 3px; }
+.mn-wayb__hint { margin-top: var(--mn-space-4); color: var(--mn-ink-secondary); font-size: var(--mn-type-body-sm); }
+.mn-wayb__hint a { display: inline-flex; min-height: 1.5rem; align-items: center; color: var(--mn-ink-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.mn-wayb__panel { display: grid; overflow: hidden; border-radius: 0.6rem; color: var(--w-fg); background: var(--w-bg); touch-action: pan-y; transition: background-color 360ms ease, color 360ms ease; }
+.mn-wayb__shot { padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.25rem) 0; animation: mn-wayb-in 420ms ease both; }
+.mn-wayb__shot img { display: block; width: 100%; height: auto; border-radius: 0.35rem; box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.25); }
+.mn-wayb__copy { display: flex; flex-direction: column; gap: var(--mn-space-3); padding: clamp(1.25rem, 3vw, 2rem); }
+.mn-wayb__who { font-size: var(--mn-type-caption); font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
+.mn-wayb__who span { opacity: 0.78; font-weight: 500; }
+.mn-wayb__line { max-width: 24ch; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 560; letter-spacing: -0.03em; line-height: 1.12; }
+.mn-wayb__actions { display: flex; flex-wrap: wrap; gap: var(--mn-space-2) var(--mn-space-4); margin-top: var(--mn-space-2); }
+.mn-wayb__actions a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; font-weight: 650; }
+.mn-wayb__start { padding: 0 1.2rem; border-radius: 999px; color: var(--w-bg); background: var(--w-fg); }
+.mn-wayb__see { border-bottom: 1px solid currentColor; }
+.mn-wayb__actions a:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 4px; }
+.mn-wayb__count { margin-top: auto; opacity: 0.7; font-size: var(--mn-type-caption); font-variant-numeric: tabular-nums; }
+@keyframes mn-wayb-in { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mn-wayb__shot { animation: none; } .mn-wayb__panel { transition: none; } }
+@media (min-width: 64rem) {
+  .mn-wayb__inner { grid-template-columns: minmax(18rem, 0.8fr) 1.6fr; align-items: center; }
+  .mn-wayb__answers { flex-direction: column; align-items: flex-start; }
+  .mn-wayb__panel { grid-template-columns: 1.55fr 1fr; align-items: stretch; }
+  .mn-wayb__shot { align-self: center; padding: 1.5rem 0 1.5rem 1.5rem; }
+}
+
+/* B: the four disciplines become a swipe deck on phones; on wide screens they already sit side by side. */
+.mn-discipline-model { padding-block: clamp(4.5rem, 8vw, 6.5rem); }
+.mn-discipline-flow { margin-top: var(--mn-space-5); }
+.mn-discipline-footer { margin-top: var(--mn-space-4); }
+.mn-discipline-flow:focus-visible { outline: 2px solid var(--mn-signal); outline-offset: 4px; }
+@media (max-width: 47.99rem) {
+  .mn-discipline-flow { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: var(--mn-grid-gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; border: 0; padding-bottom: var(--mn-space-2); scrollbar-width: thin; }
+  .mn-discipline-flow article { padding: var(--mn-space-4); border: 1px solid var(--mn-line-strong); border-radius: 0.5rem; scroll-snap-align: start; }
+  .mn-discipline-flow article:last-child { border-bottom: 1px solid var(--mn-line-strong); }
+  .mn-discipline-flow h3 { margin-top: var(--mn-space-4); font-size: 2rem; }
+  .mn-discipline-footer::before { content: "Swipe for all four →"; color: var(--mn-ink-muted); font-size: var(--mn-type-caption); letter-spacing: 0.08em; }
+}
+
+/* A: shorter Systems film and close. */
+.mn-film[data-enhanced="true"] { height: 220svh; }
+.mn-systems-descent { padding-block: clamp(4rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem); }
+.mn-home-release-conversion { padding-block: clamp(4.5rem, 8vw, 7rem); }
+.mn-release-decision { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.mn-release-decision a { margin-top: var(--mn-space-4); }
+.mn-corporate-home .mn-systems-descent { color: var(--mn-ink-inverse); background: var(--mn-env-depth); border-top: 1px solid var(--mn-line-inverse); }
+.mn-corporate-home .mn-systems-descent .mn-grid > p { color: rgb(245 248 246 / 72%); }
+@media (max-width: 63.99rem) {
+  /* Phones: the answers sit on one swipeable line so the chosen world stays on screen. */
+  .mn-wayb__answers { flex-wrap: nowrap; margin-inline: calc(var(--mn-gutter) * -1); padding: 0.25rem var(--mn-gutter) 0.5rem; overflow-x: auto; scroll-padding-inline: var(--mn-gutter); scrollbar-width: none; }
+  .mn-wayb__answers::-webkit-scrollbar { display: none; }
+  .mn-wayb__answer { flex: none; }
+  .mn-wayb__hint { display: none; }
+  .mn-wayb__ask h2 { font-size: clamp(2.2rem, 9vw, 3rem); }
+}
+.mn-wayb__inner > * { min-width: 0; }

@@ -456,3 +456,11 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Date: 2026-12-08. Leo asked for a light/dark theme and an ADA pass; plan "E" approved.
 - Theme: a header switch (components/theme/ThemeToggle.tsx). An inline script in app/layout.tsx resolves `data-theme` before first paint, from the visitor's saved choice or else the system setting, and follows system changes until the visitor chooses. Dark rules key only on `:root[data-theme="dark"]`, which re-points the light Mariner tokens to graphite. Dark scenes (films, closings) are unchanged. Records and Work chapters keep each client's identity in both themes. In dark mode, the light-lit mark clips (arrival-light, close-light) give way to the graphite close-dark render. Without JavaScript the site stays light.
 - Accessibility: axe-core (WCAG 2.0/2.1/2.2 A and AA rules) on 14 pages in both themes, plus manual checks: 320 px reflow, keyboard focus and target size. Fixes: film step numbers' contrast, the Nexus button names now include their visible text, 24 px minimum targets for footer, ledger and Start links, and visible focus on form fields. Result: no axe violations on any page in either theme.
+
+## DEC-067 — Homepage: less scrolling, more to do (plan A + B + D)
+
+- Date: 2026-12-08. Feedback from Leo's wife: too much scrolling and reading, and nothing that involves the visitor. Leo chose "E, then A + B + D".
+- D: "What are you building?" (components/home/WhatAreYouBuilding.tsx) replaces the Recognition list and the Range of Worlds. It offers five answers (student athlete, event, professional presence, product launch, nonprofit). Each answer brings forward the client we built that for, shown whole in their colours, with "Start yours" (/start?for=…, the DEC-060 prefill) and "See what we built". It uses accessible tabs (arrow keys, Home and End), panel swipe on touch, and a one-line swipeable answer row on phones. It is skippable.
+- B: the four disciplines are a swipe deck on phones (scroll-snap, with no takeover of page scroll); intro and footer paragraphs removed.
+- A: the Systems film runs over 220svh instead of 300svh. The descent and close are tightened.
+- Result: the homepage goes from about 10,800 to about 7,250 px on desktop, and from about 12,000 to about 7,600 px on phones. axe is still clean in both themes.

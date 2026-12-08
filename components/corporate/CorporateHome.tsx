@@ -1,19 +1,12 @@
 import { Container } from "@/components/foundation/Container";
 import { Grid } from "@/components/foundation/Grid";
 import { SectionLink } from "@/components/corporate/SectionLink";
-import { MarinerThread } from "@/components/foundation/MarinerThread";
 import { MarkClip } from "@/components/motion/MarkClip";
 import { SystemsFilm } from "@/components/systems/SystemsFilm";
 import { NexusExperience } from "@/components/nexus/NexusExperience";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
-import { RangeMoment } from "@/components/work/RangeMoment";
+import { WhatAreYouBuilding } from "@/components/home/WhatAreYouBuilding";
 import { disciplines } from "@/content/disciplines";
-
-const recognitionStates = [
-  ["01", "Starting something new?", "We help determine what your digital presence should become."],
-  ["02", "Ready for something better?", "We transform digital experiences that no longer reflect where you are going."],
-  ["03", "Need everything to work together?", "We connect the experience with the systems behind it."],
-];
 
 export default function CorporateHome() {
   return (
@@ -38,26 +31,7 @@ export default function CorporateHome() {
         <MarkClip className="mn-home-arrival-mark" clip="arrival-light" mode="play" priority />
       </section>
 
-      <section className="mn-recognition" data-navigation-context="Experience" id="explore">
-        <Container>
-          <Grid>
-            <div className="mn-recognition-heading">
-              <p className="mn-kicker">Where you are now</p>
-              <h2>The right next step depends on what needs to change.</h2>
-              <p>You do not need to arrive with the solution figured out.</p>
-            </div>
-            <div className="mn-recognition-list">
-              {recognitionStates.map(([number, title, description]) => (
-                <article key={number}>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-          </Grid>
-        </Container>
-      </section>
+      <WhatAreYouBuilding />
 
       <section className="mn-discipline-model mn-environment-dark" data-navigation-context="Systems">
         <Container>
@@ -66,9 +40,8 @@ export default function CorporateHome() {
               <p className="mn-kicker">One connected model</p>
               <h2>We think beyond the website.</h2>
             </div>
-            <p className="mn-discipline-intro">Strategy shapes the objective. Experience defines the human encounter. Systems connect the operation. Intelligence organizes information, context, and evidence when the work requires it.</p>
           </Grid>
-          <div className="mn-discipline-flow">
+          <div aria-label="The four disciplines" className="mn-discipline-flow" role="region" tabIndex={0}>
             {disciplines.map((discipline) => (
               <article data-discipline={discipline.id} key={discipline.id}>
                 <span>{discipline.number}</span>
@@ -77,15 +50,11 @@ export default function CorporateHome() {
               </article>
             ))}
           </div>
-          <MarinerThread label="Strategy shapes Experience, Systems, and Intelligence" nodes={4} />
           <div className="mn-discipline-footer">
-            <p>The architecture follows the objective. Intelligence belongs only where it can make the operation more useful to the humans inside it.</p>
             <SectionLink href="/capabilities">Explore capabilities</SectionLink>
           </div>
         </Container>
       </section>
-
-      <RangeMoment />
 
       <section className="mn-home-systems" data-navigation-context="Systems">
         <div className="mn-systems-descent">
