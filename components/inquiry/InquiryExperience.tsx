@@ -20,6 +20,8 @@ export function InquiryExperience() {
   const [inquiryId, setInquiryId] = useState(""); const heading = useRef<HTMLHeadingElement>(null);
   const startedAt = useRef(0); const submissionKey = useRef("");
   /* DEC-058/060: arriving from a record's offer (/start?for=<key>) starts the objective with an editable note. Submission is unchanged. */
+  // The prefill reads the URL, which only exists in the browser, so it runs once after hydration.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { const note = offerPrefill(new URLSearchParams(window.location.search).get("for")); if (note) setData(previous => previous.objective ? previous : { ...previous, objective: note }); }, []);
   const update = (field: keyof InquiryInput, value: string | number) => setData(previous => ({ ...previous, [field]: value }));
   const begin = () => { if (!startedAt.current) { startedAt.current = Date.now(); submissionKey.current = crypto.randomUUID(); trackAcquisition("start_project_begin", { entry: "start_page" }); } };
