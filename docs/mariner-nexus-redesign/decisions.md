@@ -276,3 +276,11 @@ This file prevents settled architecture and strategy from being repeatedly reope
 **Performance:** No runtime dependency, asset request, font, media sequence, scroll listener, layout-measurement loop, or continuous animation loop is introduced. Geometry changes use transform-only choreography. Production-build scroll verification recorded CLS `0.000018` desktop, `0.000033` tablet, and `0.01649` mobile with zero long tasks or runtime errors across fifteen checkpoints.
 **Security baseline:** Preview work updates exact-pinned `next` and `eslint-config-next` from `16.3.4` to `16.5.1` and refreshes in-range transitive packages because the verified production baseline became subject to critical 2026 advisories. Final `npm audit` reports zero vulnerabilities. This security patch does not change public scope, navigation, acquisition, inquiry, Nexus, or Work architecture.
 **Release boundary:** ML-01 stops at an isolated Vercel Preview. Production deployment `dpl_D7ckiKngdbxydCcjMhJSayDjgZRg`, its public aliases, and rollback deployments remain untouched. Identity, meaning, impact, and Production promotion remain **HUMAN REVIEW REQUIRED**.
+
+## DEC-048 — ML-01B Cinematic Continuity
+
+Surface, Revelation and Convergence replace the extended Systems sequence from DEC-047. The same representative inquiry moves into a single operational assembly. Its submit signal meets the workflow, and a continuous line carries the human outcome into the Nexus approach. The Nexus retains the homepage’s highest amplitude.
+
+At larger viewports, one Intersection Observer uses a viewport-relative line to choose the visible act, in either direction. The act also controls its caption. Keyboard focus reveals the operable workflow with native buttons and visible focus. Smaller and short viewports, reduced motion and JavaScript-free delivery present the same model in document order with every step explained inline.
+
+HTML and CSS preserve type, semantics and the existing visual vocabulary without a frame sequence or a GPU renderer. Delivery ends at protected Preview review.

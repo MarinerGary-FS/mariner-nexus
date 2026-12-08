@@ -100,12 +100,9 @@ export default function CorporateHome() {
         <div className="mn-systems-depth mn-environment-dark">
           <Container>
             <SystemsDeconstruction />
-            <div className="mn-systems-signature">
+            <div className="mn-bts-handoff">
               <p>The experience shouldn’t stop when someone clicks Submit.</p>
-            </div>
-            <div className="mn-systems-continuation">
-              <p>A connected flow solves one operational need. Where information and evidence must remain useful over time, an intelligence layer can preserve context and support the next human action.</p>
-              <span aria-hidden="true">Experience → Systems → Intelligence when useful → Human action</span>
+              <p>When information must stay useful over time, an intelligence layer can preserve context for the next human decision.</p>
             </div>
           </Container>
         </div>

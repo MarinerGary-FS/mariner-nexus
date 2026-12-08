@@ -2,138 +2,130 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const sequenceStages = [
-  { id: "surface", number: "00", label: "Interface", statement: "A deliberate digital interaction creates a clear signal." },
-  { id: "intent", number: "01", label: "Intent", statement: "The request is understood before the operation begins." },
-  { id: "structure", number: "02", label: "Structure", statement: "Useful information becomes an organized record." },
-  { id: "operation", number: "03", label: "Operation", statement: "Connected systems carry the record to the right place." },
-  { id: "signal", number: "04", label: "Signal", statement: "The right person receives context, not another loose message." },
-  { id: "action", number: "05", label: "Human action", statement: "A prepared human can respond with judgment and momentum." },
-  { id: "resolved", number: "06", label: "Resolution", statement: "Attention becomes a coherent business operation." },
+const acts = [
+  { id: "surface", label: "Surface", caption: "A person asks for something to change." },
+  { id: "revelation", label: "Revelation", caption: "One submission starts a connected operation." },
+  { id: "convergence", label: "Convergence", caption: "The right person has the context to act." },
 ] as const;
 
-type SequenceStage = (typeof sequenceStages)[number]["id"];
-
 const workflow = [
-  { number: "01", name: "Intent", entity: "Project objective", purpose: "A person describes what they need to change and what a useful outcome should make possible." },
-  { number: "02", name: "Validation", entity: "Input check", purpose: "Required information and safe limits are checked before anything moves forward." },
-  { number: "03", name: "Structure", entity: "Workspace record", purpose: "The inquiry becomes an organized Google Workspace record instead of an unstructured message." },
-  { number: "04", name: "Signal", entity: "Notification", purpose: "A concise notification carries the right context to the person responsible for review." },
-  { number: "05", name: "Human action", entity: "Informed follow-up", purpose: "The system supports a timely, informed response; it does not replace human judgment." },
-  { number: "06", name: "Resolution", entity: "Useful outcome", purpose: "The request reaches the organization in a form that can move the work forward." },
+  { label: "Project objective", purpose: "A person describes what needs to change and what a useful outcome would make possible." },
+  { label: "Input check", purpose: "Required information and safe limits are checked before anything moves forward." },
+  { label: "Workspace record", purpose: "The inquiry becomes a structured Google Workspace record." },
+  { label: "Notification", purpose: "The person responsible for review receives the context they need." },
+  { label: "Informed follow-up", purpose: "The reviewer uses the inquiry context to decide how to respond." },
 ] as const;
 
 export function SystemsDeconstruction() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [stage, setStage] = useState<SequenceStage>("surface");
-  const [enhanced, setEnhanced] = useState(false);
+  const [act, setAct] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [selection, setSelection] = useState<number | null>(null);
+  const visibleAct = acts[hasFocus && act === 0 ? 1 : act];
+  const selected = selection ?? (act === 2 ? 4 : 2);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !("IntersectionObserver" in window)) return;
 
-    setEnhanced(true);
-    const markers = Array.from(root.querySelectorAll<HTMLElement>("[data-bts-marker]"));
-    const observer = new IntersectionObserver((entries) => {
-      const active = entries.find((entry) => entry.isIntersecting);
-      const nextStage = active?.target.getAttribute("data-bts-marker") as SequenceStage | null;
-      if (!nextStage) return;
-      setStage(nextStage);
-      const nextIndex = sequenceStages.findIndex((item) => item.id === nextStage);
-      if (nextIndex > 0) setActiveIndex(Math.min(nextIndex - 1, workflow.length - 1));
-    }, { rootMargin: "-46% 0px -46% 0px", threshold: 0 });
+    const markers = Array.from(root.querySelectorAll("[data-bts-marker]"));
+    const layout = window.matchMedia("(min-width: 52rem) and (min-height: 47rem) and (prefers-reduced-motion: no-preference)");
+    let observer: IntersectionObserver | undefined;
 
-    markers.forEach((marker) => observer.observe(marker));
-    return () => observer.disconnect();
+    const observe = () => {
+      observer?.disconnect();
+      setReady(layout.matches);
+      if (!layout.matches) {
+        setAct(0);
+        return;
+      }
+
+      // Observe a single horizontal line so reversing direction selects the
+      // same act at the same scroll position, even after a viewport resize.
+      const line = Math.round(window.innerHeight * 0.4);
+      observer = new IntersectionObserver((entries) => {
+        const entering = entries.filter((entry) => entry.isIntersecting);
+        const marker = entering.at(-1);
+        if (marker) setAct(markers.indexOf(marker.target));
+      }, { rootMargin: `-${line}px 0px -${window.innerHeight - line - 1}px 0px` });
+      markers.forEach((marker) => observer?.observe(marker));
+    };
+
+    observe();
+    window.addEventListener("resize", observe);
+    layout.addEventListener("change", observe);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observe);
+      layout.removeEventListener("change", observe);
+    };
   }, []);
 
-  const sequenceIndex = sequenceStages.findIndex((item) => item.id === stage);
-  const activeSequence = sequenceStages[sequenceIndex];
-
   return (
-    <div className="mn-bts" data-enhanced={enhanced} data-stage={stage} ref={rootRef}>
+    <div
+      className="mn-bts"
+      data-enhanced={ready}
+      data-stage={visibleAct.id}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+      }}
+      onFocus={() => setHasFocus(true)}
+      ref={rootRef}
+    >
       <div className="mn-bts-scroll">
         <div className="mn-bts-stage">
           <div className="mn-bts-stage-head" aria-hidden="true">
             <span>Beneath the surface</span>
-            <span>{activeSequence.number} / {sequenceStages.at(-1)?.number}</span>
+            <span>{visibleAct.label}</span>
           </div>
 
           <div className="mn-bts-scene">
-            <div className="mn-bts-interface" aria-label="Representative project inquiry interaction">
+            <p className="mn-bts-inline-act">Surface</p>
+            <div className="mn-bts-interface" aria-label="Representative project inquiry">
               <div className="mn-bts-interface-bar">
-                <span>Project inquiry</span>
-                <span>Representative interaction</span>
+                <span>Project inquiry</span><span>Representative interaction</span>
               </div>
               <div className="mn-bts-interface-body">
-                <p className="mn-bts-interface-kicker">A visible interaction</p>
                 <div className="mn-bts-field"><span>Objective</span><strong>Strengthen our digital operation</strong></div>
                 <div className="mn-bts-field"><span>Current state</span><strong>The experience and follow-up are disconnected</strong></div>
-                <div className="mn-bts-submit" aria-hidden="true"><span>Submit inquiry</span><i>→</i></div>
+                <div className="mn-bts-submit"><span>Submit inquiry</span><span aria-hidden="true">→</span></div>
               </div>
             </div>
 
-            <svg aria-hidden="true" className="mn-bts-connections" viewBox="0 0 1200 720">
-              <path className="mn-bts-path mn-bts-path--base" d="M600 194 C600 270 198 244 198 382 C198 496 400 482 400 560 C400 632 522 626 600 626 C678 626 800 632 800 560 C800 482 1002 496 1002 382 C1002 244 600 270 600 194" />
-              <path className="mn-bts-path mn-bts-path--signal" d="M600 194 C600 270 198 244 198 382 C198 496 400 482 400 560 C400 632 522 626 600 626 C678 626 800 632 800 560 C800 482 1002 496 1002 382 C1002 244 600 270 600 194" />
-              <circle cx="600" cy="194" r="6" />
-              <circle cx="198" cy="382" r="6" />
-              <circle cx="400" cy="560" r="6" />
-              <circle cx="600" cy="626" r="6" />
-              <circle cx="800" cy="560" r="6" />
-              <circle cx="1002" cy="382" r="6" />
-            </svg>
-
-            <ol
-              aria-label="Representative connected inquiry workflow"
-              className="mn-bts-flow"
-              onFocusCapture={() => {
-                if (!(["operation", "signal", "action"] as SequenceStage[]).includes(stage)) setStage("operation");
-              }}
-            >
-              {workflow.map((item, index) => (
-                <li data-active={activeIndex === index} data-complete={index < activeIndex} data-step={index + 1} key={item.name}>
-                  <button
-                    aria-describedby={`mn-bts-step-${index}-purpose`}
-                    aria-pressed={activeIndex === index}
-                    onClick={() => setActiveIndex(index)}
-                    type="button"
-                  >
-                    <span>{item.number}</span>
-                    <strong>{item.entity}</strong>
-                    <em>{item.name}</em>
-                  </button>
-                  <p id={`mn-bts-step-${index}-purpose`}>{item.purpose}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="mn-bts-operation">
+              <div className="mn-bts-operation-head">
+                <span className="mn-bts-inline-act">Revelation</span>
+                <span>Connected inquiry</span>
+              </div>
+              <ol aria-label="Representative connected inquiry workflow" className="mn-bts-flow">
+                {workflow.map((item, index) => (
+                  <li data-active={selected === index} key={item.label}>
+                    <span className="mn-bts-step-label">{item.label}</span>
+                    <button
+                      aria-describedby={`mn-bts-purpose-${index}`}
+                      aria-pressed={selected === index}
+                      onClick={() => setSelection(index)}
+                      type="button"
+                    >{item.label}</button>
+                    <p id={`mn-bts-purpose-${index}`}>{item.purpose}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mn-bts-active-detail" aria-live={selection === null ? "off" : "polite"}>{workflow[selected].purpose}</p>
+            </div>
 
             <div className="mn-bts-resolution">
-              <span>Resolved operation</span>
-              <strong>Attention becomes momentum.</strong>
-              <p>Interface, information, systems, and human judgment move as one connected architecture.</p>
-            </div>
-
-            <div className="mn-bts-caption" aria-hidden="true">
-              <span>{activeSequence.label}</span>
-              <p>{activeSequence.statement}</p>
+              <p className="mn-bts-inline-act">Convergence</p>
+              <h3>A person can move the work forward.</h3>
             </div>
           </div>
-
-          <div className="mn-bts-progress" aria-hidden="true">
-            {sequenceStages.map((item, index) => <i data-active={index <= sequenceIndex} key={item.id} />)}
-          </div>
+          <p className="mn-bts-caption" aria-hidden="true">{visibleAct.caption}</p>
         </div>
 
         <div aria-hidden="true" className="mn-bts-markers">
-          {sequenceStages.map((item) => <span data-bts-marker={item.id} key={item.id} />)}
+          {acts.map(({ id }) => <span data-bts-marker={id} key={id} />)}
         </div>
-      </div>
-
-      <div className="mn-bts-active-detail">
-        <span>{workflow[activeIndex].name}</span>
-        <p>{workflow[activeIndex].purpose}</p>
       </div>
     </div>
   );

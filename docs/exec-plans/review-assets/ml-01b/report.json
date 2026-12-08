@@ -1,0 +1,332 @@
+{
+  "desktop": {
+    "original": {
+      "systemsHeight": 8918.59375,
+      "trackTop": 5472.109375,
+      "trackHeight": 7200,
+      "pageHeight": 19140,
+      "viewport": 1000
+    },
+    "revised": {
+      "systemsHeight": 3277.59375,
+      "trackTop": 5356.921875,
+      "trackHeight": 2520,
+      "pageHeight": 13499,
+      "viewport": 1000
+    },
+    "checkpoints": [
+      {
+        "direction": "down",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 25,
+        "act": "revelation",
+        "caption": "One submission starts a connected operation.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 50,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 75,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 100,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 100,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 75,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 50,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 25,
+        "act": "revelation",
+        "caption": "One submission starts a connected operation.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      }
+    ],
+    "keyboard": {
+      "focused": true,
+      "outline": "3px",
+      "visible": "1"
+    },
+    "perf": {
+      "cls": 0.00007503266392861103,
+      "longTasks": 0
+    },
+    "runtimeErrors": 0
+  },
+  "tablet": {
+    "original": {
+      "systemsHeight": 7896.015625,
+      "trackTop": 5348.015625,
+      "trackHeight": 6300,
+      "pageHeight": 17345,
+      "viewport": 900
+    },
+    "revised": {
+      "systemsHeight": 3044.984375,
+      "trackTop": 5302.75,
+      "trackHeight": 2268,
+      "pageHeight": 12494,
+      "viewport": 900
+    },
+    "checkpoints": [
+      {
+        "direction": "down",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 25,
+        "act": "revelation",
+        "caption": "One submission starts a connected operation.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 50,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 75,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 100,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 100,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 75,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 50,
+        "act": "convergence",
+        "caption": "The right person has the context to act.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 25,
+        "act": "revelation",
+        "caption": "One submission starts a connected operation.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      }
+    ],
+    "keyboard": {
+      "focused": true,
+      "outline": "3px",
+      "visible": "1"
+    },
+    "perf": {
+      "cls": 0.00016094968977194447,
+      "longTasks": 0
+    },
+    "runtimeErrors": 0
+  },
+  "mobile": {
+    "original": {
+      "systemsHeight": 7383.359375,
+      "trackTop": 6656.59375,
+      "trackHeight": 5908,
+      "pageHeight": 18594,
+      "viewport": 844
+    },
+    "revised": {
+      "systemsHeight": 1815.546875,
+      "trackTop": 6633.375,
+      "trackHeight": 1112.125,
+      "pageHeight": 13027,
+      "viewport": 844
+    },
+    "checkpoints": [
+      {
+        "direction": "down",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 25,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 50,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 75,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "down",
+        "percent": 100,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 100,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 75,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 50,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 25,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      },
+      {
+        "direction": "up",
+        "percent": 0,
+        "act": "surface",
+        "caption": "A person asks for something to change.",
+        "submit": "Submit inquiry→",
+        "overflow": 0
+      }
+    ],
+    "keyboard": "inline workflow text",
+    "perf": {
+      "cls": 0.00005187428836521399,
+      "longTasks": 0
+    },
+    "runtimeErrors": 0
+  },
+  "reduced-motion": {
+    "enhanced": "false",
+    "steps": 5,
+    "outcome": "A person can move the work forward."
+  },
+  "no-javascript": {
+    "enhanced": "false",
+    "steps": 5,
+    "outcome": "A person can move the work forward."
+  }
+}
