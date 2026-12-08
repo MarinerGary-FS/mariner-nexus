@@ -29,16 +29,17 @@ export const garyMarinerProject: ProjectRecord = {
   transformation: "GaryMariner.com moved from documenting one part of Gary's past to representing the professional identity he operates through today. The result is one digital destination capable of supporting personal discovery, professional networking, and a deliberate pathway into Mariner Nexus.",
   liveUrl: "https://www.garymariner.com/",
   visualIdentity: {
-    primary: "#7aa7ff", secondary: "#0a101c", surface: "#0d1422", surfaceStrong: "#070b12", text: "#f2f5fa", textMuted: "#a9b2c2", signal: "#7aa7ff", border: "#2a3850",
+    primary: "#9db0ff", secondary: "#05070a", surface: "#0a0f16", surfaceStrong: "#05070a", text: "#f3f1ec", textMuted: "#a7afbd", signal: "#5b7fff", border: "#1e2838",
   },
   experienceProfile: {
-    id: "gary-individual-command-surface", displayFamily: "serif", displayWeight: 500, displayTracking: "-0.04em", sectionSpacing: "clamp(6.5rem, 13vw, 12rem)", surfaceRadius: "0", ctaShape: "square", imageScale: "dominant", transitionDuration: "850ms", takeoverIntensity: 0.9,
+    id: "gary-individual-command-surface", displayFamily: "serif", displayFont: "var(--font-client-newsreader), Georgia, serif", displayWeight: 600, displayTracking: "-0.015em", sectionSpacing: "clamp(6.5rem, 13vw, 12rem)", surfaceRadius: "0", ctaShape: "square", imageScale: "dominant", transitionDuration: "850ms", takeoverIntensity: 0.9,
   },
   media: {
     card: { src: "/case-studies/gary-mariner-ii/card.webp", alt: "GaryMariner.com personal digital identity and executive command surface.", width: 1600, height: 1000 },
-    desktop: { src: "/case-studies/gary-mariner-ii/live-desktop.webp", alt: "GaryMariner.com desktop experience organizing Gary's current professional identity through an editorial systems narrative.", width: 1600, height: 1000 },
-    tablet: { src: "/case-studies/gary-mariner-ii/live-desktop.webp", alt: "GaryMariner.com personal identity experience composed for tablet.", width: 1600, height: 1000 },
-    mobile: { src: "/case-studies/gary-mariner-ii/live-mobile.webp", alt: "GaryMariner.com mobile experience continuing Gary's personal identity across professional encounters.", width: 900, height: 1400 },
+    desktop: { src: "/case-studies/gary-mariner-ii/live-desktop-2612.webp", alt: "GaryMariner.com desktop experience organizing Gary's current professional identity through an editorial systems narrative.", width: 1600, height: 1000 },
+    tablet: { src: "/case-studies/gary-mariner-ii/live-desktop-2612.webp", alt: "GaryMariner.com personal identity experience composed for tablet.", width: 1600, height: 1000 },
+    siteWalk: { src: "/case-studies/gary-mariner-ii/site-walk.webp", alt: "The full GaryMariner.com homepage, from Vision needs intelligent execution through the ecosystem to the closing invitation.", width: 1200, height: 6000 },
+    mobile: { src: "/case-studies/gary-mariner-ii/live-mobile-2612.webp", alt: "GaryMariner.com mobile experience continuing Gary's personal identity across professional encounters.", width: 900, height: 1400 },
   },
   metadata: {
     title: "GaryMariner.com Transformation Record",

@@ -350,3 +350,15 @@ HTML and CSS preserve type, semantics and the existing visual vocabulary without
 **Unchanged:** record content, order, routes, metadata and the Nexus data model.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-054 — Show the live sites as they are today, and how they flow
+
+**Owner feedback (2026-12-08):** Leo: showcase the real websites, which have changed (Serene Origins, GaryMariner.com), and make each record flow like the client's actual site.
+
+**Decision:** All five live homepages were captured fresh on 8 December 2026 (desktop 1600×1000, phone 900×1400, full length) and replace the old captures (new file names so no cache serves the old ones). Each client's identity was re-read from the live site: Serene Origins is now light cream and sage with Cormorant Garamond; GaryMariner.com near-black with #5B7FFF and Newsreader; Jacob Mariner dark with Impact (Anton where Impact is not installed); Undugu white and deep purple with Playfair Display; Awakening blush and plum with Fraunces. The client display faces load only on Work and record pages (`lib/client-fonts.ts`).
+
+Every record gains a **site walk** after its opening: the full-length capture of the live homepage travels through a browser frame as the visitor scrolls (native scroll, transform only), so the record shows the real site's flow from top to bottom, with the capture date and a link to the live site. Reduced motion and no JavaScript turn the frame into an ordinary scrollable window.
+
+**Open:** Serene Origins' live site now presents a seven-ingredient botanical blend, while its record text still describes a private support membership. The record copy needs Leo's facts before it is rewritten.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**

@@ -50,6 +50,8 @@ export type ProjectVisualIdentity = {
 export type ProjectExperienceProfile = {
   id: string;
   displayFamily: "serif" | "sans";
+  /** The client's own display face, as a CSS font stack (loaded in lib/client-fonts.ts). */
+  displayFont?: string;
   displayWeight: number;
   displayTracking: string;
   sectionSpacing: string;
@@ -151,6 +153,8 @@ export type ProjectRecord = {
     desktop: ProjectMedia;
     tablet: ProjectMedia;
     mobile: ProjectMedia;
+    /** Full-length capture of the live homepage, for the record's site walk. */
+    siteWalk?: ProjectMedia;
   };
   metadata: ProjectMetadata;
   presentation: ProjectPresentation;

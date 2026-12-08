@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/foundation/Container";
 import { WorkShowcase, type WorkChapter } from "@/components/work/WorkShowcase";
+import { clientFontVariables } from "@/lib/client-fonts";
 import { workIndexProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
@@ -40,7 +41,7 @@ const chapters: WorkChapter[] = workIndexProjects.flatMap((entry) => {
     summary: entry.preview.summary,
     built,
     identity: project.visualIdentity,
-    display: { family: project.experienceProfile.displayFamily, weight: project.experienceProfile.displayWeight, tracking: project.experienceProfile.displayTracking, cta: project.experienceProfile.ctaShape },
+    display: { font: project.experienceProfile.displayFont, family: project.experienceProfile.displayFamily, weight: project.experienceProfile.displayWeight, tracking: project.experienceProfile.displayTracking, cta: project.experienceProfile.ctaShape },
     desktop: { src: entry.media.desktop, alt: project.media.desktop.alt },
     mobile,
     liveUrl: entry.liveUrl,
@@ -48,7 +49,7 @@ const chapters: WorkChapter[] = workIndexProjects.flatMap((entry) => {
 });
 
 export default function WorkPage() {
-  return <div className="mn-work-index mn-environment-light">
+  return <div className={`mn-work-index mn-environment-light ${clientFontVariables}`}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(workListJsonLd) }} />
     <section className="mn-work-intro" data-navigation-context="Work"><Container><p className="mn-kicker">Selected Work</p><h1>The finished work gets the first word.</h1><p>Same rigor. Different worlds.</p></Container></section>
     <section aria-label="Selected work" className="mn-work-projects" data-navigation-context="Work"><WorkShowcase chapters={chapters} /></section>

@@ -29,16 +29,17 @@ export const sereneOriginsProject: ProjectRecord = {
   transformation: "Serene Origins moved from having no digital presence to presenting a sensitive, deeply personal offering through an experience built around privacy, structure, and confidence.",
   liveUrl: "https://www.serene-origins.com/",
   visualIdentity: {
-    primary: "#ede5d6", secondary: "#0b0d0a", surface: "#10130f", surfaceStrong: "#080a08", text: "#f4efe6", textMuted: "#b9b3aa", signal: "#a8b49e", border: "#44483f",
+    primary: "#25382b", secondary: "#1c2b21", surface: "#f7f6f0", surfaceStrong: "#e8eddf", text: "#25382b", textMuted: "#56665a", signal: "#647a54", border: "#d3dac6",
   },
   experienceProfile: {
-    id: "serene-private-structure", displayFamily: "serif", displayWeight: 400, displayTracking: "-0.025em", sectionSpacing: "clamp(6rem, 12vw, 11rem)", surfaceRadius: "0.25rem", ctaShape: "square", imageScale: "dominant", transitionDuration: "900ms", takeoverIntensity: 0.82,
+    id: "serene-private-structure", displayFamily: "serif", displayFont: "var(--font-client-cormorant), Georgia, serif", displayWeight: 400, displayTracking: "-0.02em", sectionSpacing: "clamp(6rem, 12vw, 11rem)", surfaceRadius: "0.25rem", ctaShape: "square", imageScale: "dominant", transitionDuration: "900ms", takeoverIntensity: 0.82,
   },
   media: {
     card: { src: "/case-studies/serene-origins/card.webp", alt: "Serene Origins private support experience in a calm dark environment.", width: 1200, height: 750 },
-    desktop: { src: "/case-studies/serene-origins/live-desktop.webp", alt: "Serene Origins desktop experience introducing private structured support with calm editorial typography.", width: 1600, height: 1000 },
+    desktop: { src: "/case-studies/serene-origins/live-desktop-2612.webp", alt: "Serene Origins desktop website opening: A closer look. A clearer choice., with the jar in a garden setting", width: 1600, height: 1000 },
     tablet: { src: "/case-studies/serene-origins/card.webp", alt: "Serene Origins experience composed for a compact viewport.", width: 1200, height: 750 },
-    mobile: { src: "/case-studies/serene-origins/card.webp", alt: "Serene Origins private support experience represented on mobile.", width: 1200, height: 750 },
+    mobile: { src: "/case-studies/serene-origins/live-mobile-2612.webp", alt: "Serene Origins mobile website opening with a closer look at its blend.", width: 900, height: 1400 },
+    siteWalk: { src: "/case-studies/serene-origins/site-walk.webp", alt: "The full Serene Origins homepage, from the opening through the ingredients, the complete picture and the jar.", width: 1200, height: 3204 },
   },
   metadata: {
     title: "Serene Origins Transformation Record",

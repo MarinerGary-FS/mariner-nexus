@@ -13,6 +13,8 @@ import { JacobIntelligenceRecord, JacobProductEvidence } from "@/components/work
 import { getPublishedProject, publishedProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata, siteName } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
+import { SiteWalk } from "@/components/work/SiteWalk";
+import { clientFontVariables } from "@/lib/client-fonts";
 
 type ProjectPageProps = { params: Promise<{ project: string }> };
 
@@ -44,11 +46,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     mainEntityOfPage: absoluteUrl(`/work/${project.slug}`),
   };
 
-  return <ProjectFrame identity={project.visualIdentity}>
+  return <div className={clientFontVariables}><ProjectFrame identity={project.visualIdentity}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <div className="mn-project-context" data-navigation-context="Work"><Container><Link href="/work">← Return to Work</Link><p>Mariner Nexus / Transformation Record {project.presentation.recordNumber}</p></Container></div>
     <ProjectIdentityBoundary experience={project.experienceProfile} identity={project.visualIdentity} project={project.slug} variant="record"><article>
       <header className={`mn-project-opening${isJacob ? " mn-jacob-opening" : ""}`} data-navigation-context="Work"><Container>{isJacob ? <><div className="mn-jacob-opening__identity"><div><p>{project.presentation.recordNumber} / Transformation Record</p><p>{project.presentation.taxonomy}</p></div><h1>{project.clientName}</h1></div><div className="mn-jacob-opening__statement"><h2>{project.shortTransformation}</h2><p>{project.presentation.heroSummary}</p><ExternalProjectLink href={project.liveUrl}>{project.presentation.heroCta}</ExternalProjectLink></div><MarinerThread label="Jacob Mariner’s identity leads into the operating athlete intelligence experience" nodes={3} tone="project" /><JacobProductEvidence media={project.media} /></> : <><div className="mn-project-opening-meta"><p>{project.clientName}</p><h1>{project.shortTransformation}</h1></div><MarinerThread label={`The ${project.clientName} identity leads into finished project proof`} nodes={2} tone="project" /><figure><Image alt={project.media.desktop.alt} fetchPriority="high" height={project.media.desktop.height} loading="eager" priority sizes="(max-width: 768px) calc(100vw - 40px), calc(100vw - 116px)" src={project.media.desktop.src} width={project.media.desktop.width} /><figcaption>The finished {project.clientName} digital experience.</figcaption></figure></>}</Container></header>
+
+      {project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null}
 
       {isJacob && project.intelligenceRecord ? <JacobIntelligenceRecord record={project.intelligenceRecord} /> : <>
         <section className="mn-project-client"><Container><Grid><p className="mn-kicker">Client</p><div><h2>{project.clientName}</h2><p>{project.client}</p></div></Grid></Container></section>
@@ -72,5 +76,5 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     </article></ProjectIdentityBoundary>
     <footer className="mn-project-continuation" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-light" mode="scrub" /><Grid><div><p className="mn-kicker">Continue exploring</p><h2>What could Mariner Nexus do with yours?</h2></div><div><Link href="/capabilities">Explore capabilities</Link><Link href="/start">Start a Project</Link></div></Grid></Container></footer>
-  </ProjectFrame>;
+  </ProjectFrame></div>;
 }

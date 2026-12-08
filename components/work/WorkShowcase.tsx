@@ -23,7 +23,7 @@ export type WorkChapter = {
   summary: string;
   built: string[];
   identity: { primary: string; surface: string; surfaceStrong: string; text: string; textMuted: string; signal: string; border: string };
-  display: { family: "serif" | "sans"; weight: number; tracking: string; cta: "pill" | "square" };
+  display: { font?: string; family: "serif" | "sans"; weight: number; tracking: string; cta: "pill" | "square" };
   desktop: { src: string; alt: string };
   mobile?: { src: string; alt: string };
   liveUrl: string;
@@ -103,6 +103,7 @@ export function WorkShowcase({ chapters }: { chapters: WorkChapter[] }) {
           "--c-muted": chapter.identity.textMuted,
           "--c-signal": chapter.identity.signal,
           "--c-border": chapter.identity.border,
+          "--c-font": chapter.display.font,
           "--c-weight": chapter.display.weight,
           "--c-tracking": chapter.display.tracking,
         } as CSSProperties}>
@@ -132,7 +133,7 @@ export function WorkShowcase({ chapters }: { chapters: WorkChapter[] }) {
             </div>
             {chapter.mobile && (
               <div className="mn-work-phone">
-                <Image alt={chapter.mobile.alt} height={844} loading="lazy" sizes="12rem" src={chapter.mobile.src} width={390} />
+                <Image alt={chapter.mobile.alt} height={1400} loading="lazy" sizes="12rem" src={chapter.mobile.src} width={900} />
               </div>
             )}
           </div>

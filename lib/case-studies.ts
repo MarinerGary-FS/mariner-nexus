@@ -68,7 +68,7 @@ export const caseStudies: CaseStudyMeta[] = [
     outcome: "Subscription infrastructure + conversion-focused redesign",
     evolutionLayers: ["Brand Perception", "Customer Experience", "Operational Scalability"],
     tags: ["Brand Redesign", "Stripe", "Conversion Design"],
-    mockupImage: "/case-studies/serene-origins/live-desktop.webp",
+    mockupImage: "/case-studies/serene-origins/live-desktop-2612.webp",
     cardImage: "/case-studies/serene-origins/card.webp",
     ogImage: "/case-studies/serene-origins/og.webp",
     proofAlt:
@@ -114,7 +114,7 @@ export const caseStudies: CaseStudyMeta[] = [
     outcome: "Executive digital presence + briefing integration",
     evolutionLayers: ["Digital Authority", "Brand Perception", "Communication Systems"],
     tags: ["Personal Brand", "Positioning System", "Cal.com"],
-    mockupImage: "/case-studies/gary-mariner-ii/live-desktop.webp",
+    mockupImage: "/case-studies/gary-mariner-ii/live-desktop-2612.webp",
     cardImage: "/case-studies/gary-mariner-ii/card.webp",
     ogImage: "/case-studies/gary-mariner-ii/og.webp",
     proofAlt:
@@ -140,7 +140,7 @@ export const caseStudies: CaseStudyMeta[] = [
     outcome: "CRM-ready workflows + operational infrastructure",
     evolutionLayers: ["Digital Authority", "Community Experience", "Communication Systems"],
     tags: ["GoHighLevel", "CRM Architecture", "Community Platform"],
-    mockupImage: "/case-studies/undugu/live-desktop.webp",
+    mockupImage: "/case-studies/undugu/live-desktop-2612.webp",
     cardImage: "/case-studies/undugu/card.webp",
     ogImage: "/case-studies/undugu/og.webp",
     proofAlt:
@@ -202,7 +202,7 @@ export const additionalProjectRecords: ProjectRecord[] = [
     outcome: "Cinematic event identity + registration-ready experience",
     evolutionLayers: ["Customer Experience", "Communication Systems", "Digital Authority"],
     tags: ["Event Ecosystem", "Registration Path", "Storytelling"],
-    mockupImage: "/case-studies/althea-awakening-conference/live-desktop.webp",
+    mockupImage: "/case-studies/althea-awakening-conference/live-desktop-2612.webp",
     cardImage: "/case-studies/althea-awakening-conference/card.webp",
     ogImage: "/case-studies/althea-awakening-conference/og.webp",
     proofAlt:

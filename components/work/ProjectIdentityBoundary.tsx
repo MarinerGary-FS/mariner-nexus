@@ -76,6 +76,7 @@ export function ProjectIdentityBoundary({ children, experience, identity, initia
     "--project-text-muted": identity.textMuted,
     "--project-signal": identity.signal,
     "--project-border": identity.border,
+    "--project-display-font": experience.displayFont,
     "--project-display-weight": experience.displayWeight,
     "--project-display-tracking": experience.displayTracking,
     "--project-section-spacing": experience.sectionSpacing,
