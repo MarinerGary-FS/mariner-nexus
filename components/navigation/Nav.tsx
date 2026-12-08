@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -119,6 +120,7 @@ export default function Nav() {
         </nav>
 
         <div className="mn-nav-actions">
+          <ThemeToggle />
           <Link aria-current={isActive("/start") ? "page" : undefined} className="mn-nav-start" href="/start">
             Start a Project <Arrow />
           </Link>

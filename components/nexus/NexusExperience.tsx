@@ -222,7 +222,7 @@ export function NexusExperience() {
           const style = { "--nx-x": `${anchor[0]}%`, "--nx-y": `${anchor[1]}%` } as CSSProperties;
           return (
             <button
-              aria-label={`${node.label}, ${node.category}. ${node.description}${node.scoped ? " Scoped capability." : ""}`}
+              aria-label={`${node.category}${node.scoped ? " · when useful" : ""} ${node.label}. ${node.description}`}
               aria-pressed={selectedNodeId === node.id}
               className="mn-nx-node"
               data-kind={node.id === "objective" ? "objective" : node.id === "outcome" ? "outcome" : "part"}
@@ -233,7 +233,7 @@ export function NexusExperience() {
               style={style}
               type="button"
             >
-              <span>{node.category}{node.scoped ? " · when useful" : ""}</span>
+              <span>{node.category}{node.scoped ? " · when useful" : ""}</span>{" "}
               <strong>{node.label}</strong>
             </button>
           );

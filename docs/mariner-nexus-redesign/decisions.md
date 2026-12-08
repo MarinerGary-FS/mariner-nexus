@@ -450,3 +450,9 @@ Every record gains a **site walk** after its opening: the full-length capture of
 
 - Date: 2026-12-08. Feedback (via Leo): the Work page opened on "05", so the numbers read out of order.
 - The record numbers now match the curated Work order, so the page reads 01 to 05: Jacob 01, Awakening 02, Gary 03, Serene Origins 04, Undugu 05. Jacob's share card says Record 01. The order itself is unchanged.
+
+## DEC-066 — Light and dark theme; WCAG 2.2 AA pass
+
+- Date: 2026-12-08. Leo asked for a light/dark theme and an ADA pass; plan "E" approved.
+- Theme: a header switch (components/theme/ThemeToggle.tsx). An inline script in app/layout.tsx resolves `data-theme` before first paint, from the visitor's saved choice or else the system setting, and follows system changes until the visitor chooses. Dark rules key only on `:root[data-theme="dark"]`, which re-points the light Mariner tokens to graphite. Dark scenes (films, closings) are unchanged. Records and Work chapters keep each client's identity in both themes. In dark mode, the light-lit mark clips (arrival-light, close-light) give way to the graphite close-dark render. Without JavaScript the site stays light.
+- Accessibility: axe-core (WCAG 2.0/2.1/2.2 A and AA rules) on 14 pages in both themes, plus manual checks: 320 px reflow, keyboard focus and target size. Fixes: film step numbers' contrast, the Nexus button names now include their visible text, 24 px minimum targets for footer, ledger and Start links, and visible focus on form fields. Result: no axe violations on any page in either theme.

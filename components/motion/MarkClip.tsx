@@ -15,11 +15,26 @@ const src = (clip: MarkClipName, frame: number) => `/mark/${clip}/f${String(fram
 
 type MarkClipProps = { clip: MarkClipName; mode: "play" | "scrub"; className?: string; priority?: boolean };
 
-export function MarkClip({ clip, mode, className, priority = false }: MarkClipProps) {
+// In the dark theme the light-lit clips give way to the graphite render of the same mark (DEC-066).
+const isDarkTheme = () => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
+
+export function MarkClip({ clip: requested, mode, className, priority = false }: MarkClipProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enhanced, setEnhanced] = useState(false);
+  const [dark, setDark] = useState(false);
+  const themed = requested.endsWith("-light");
+  const clip: MarkClipName = themed && dark ? "close-dark" : requested;
   const count = FRAME_COUNT[clip];
+
+  useEffect(() => {
+    if (!themed) return;
+    const sync = () => setDark(isDarkTheme());
+    sync();
+    const watcher = new MutationObserver(sync);
+    watcher.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => watcher.disconnect();
+  }, [themed]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -106,7 +121,9 @@ export function MarkClip({ clip, mode, className, priority = false }: MarkClipPr
   return (
     <div aria-hidden="true" className={["mn-mark-clip", className].filter(Boolean).join(" ")} data-enhanced={enhanced} ref={rootRef}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" decoding="async" fetchPriority={priority ? "high" : "auto"} height={720} loading={priority ? "eager" : "lazy"} src={src(clip, count)} width={720} />
+      <img alt="" className={themed ? "mn-mark-still-light" : undefined} decoding="async" fetchPriority={priority ? "high" : "auto"} height={720} loading={priority ? "eager" : "lazy"} src={src(requested, FRAME_COUNT[requested])} width={720} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {themed && <img alt="" className="mn-mark-still-dark" decoding="async" height={720} loading="lazy" src={src("close-dark", FRAME_COUNT["close-dark"])} width={720} />}
       <canvas ref={canvasRef} />
     </div>
   );

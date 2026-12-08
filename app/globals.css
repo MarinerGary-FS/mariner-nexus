@@ -925,7 +925,7 @@
 /* ─── Mariner Nexus semantic foundation ───────────────────── */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --mn-env-canvas: #f7f8f6;
   --mn-env-surface: #ffffff;
@@ -7358,7 +7358,7 @@ body:has(.foundation-preview) > footer {
   padding-block: .8rem;
   border-top: 1px solid rgba(174, 187, 182, .16);
 }
-.mn-film-step-no { grid-row: span 2; color: var(--mn-signal-rest); font-size: .78rem; font-variant-numeric: tabular-nums; padding-top: .2rem; }
+.mn-film-step-no { grid-row: span 2; color: #849a91; font-size: .78rem; font-variant-numeric: tabular-nums; padding-top: .2rem; }
 .mn-film-steps strong { font-size: 1.02rem; font-weight: 560; }
 .mn-film-step-purpose { color: var(--mn-ink-inverse-muted); font-size: .92rem; line-height: 1.5; }
 
@@ -8237,3 +8237,34 @@ body:has(.foundation-preview) > footer {
   /* Only the overlapping last screen clears; the intro's own length stays graphite. */
   .mn-work-aperture[data-enhanced="true"]::before { content: ""; position: absolute; inset: 0 0 100svh; z-index: -1; background: var(--mn-env-depth); }
 }
+
+/* ─── ML-04E — Dark theme (DEC-066) ───
+ * data-theme is always resolved to light or dark by the inline script in app/layout.tsx (system setting unless the
+ * visitor chose), so every dark rule keys on :root[data-theme="dark"] alone. Without JavaScript the site stays light.
+ * The light Mariner environment re-points to graphite. Dark scenes (films, closings) already sit on
+ * --mn-env-depth and stay as they are. Records keep the client's own identity in both themes, because
+ * their boundary re-points these tokens at --project-* values. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mn-env-canvas: #101613; --mn-env-surface: #161e1a; --mn-env-subtle: #19221e; --mn-env-strong: #242b28;
+  --mn-ink-primary: #eef2ef; --mn-ink-secondary: #b6c2bd; --mn-ink-muted: #9ba8a2;
+  --mn-line-subtle: rgba(238, 245, 241, 0.12); --mn-line-strong: rgba(238, 245, 241, 0.26);
+  --mn-signal-rest: #8fa79e; --mn-signal-active: #58d5b2; --mn-signal: #77e2c3; --mn-signal-settle: #17352c; --mn-signal-on-active: #08110e;
+  --mn-shadow-float: 0 1.5rem 4rem rgba(0, 0, 0, 0.4);
+}
+.mn-theme-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--mn-line-strong); border-radius: 999px; color: var(--mn-ink-primary); background: transparent; cursor: pointer; transition: border-color var(--mn-transition), background-color var(--mn-transition); }
+.mn-theme-toggle:hover { border-color: var(--mn-ink-secondary); }
+.mn-theme-toggle:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 3px; }
+
+/* Dark theme: sections that carried a fixed light colour. */
+:root[data-theme="dark"] .mn-home-range { background: var(--mn-env-surface); }
+:root[data-theme="dark"] .mn-cap-proof { background: var(--mn-env-surface); }
+:root[data-theme="dark"] .mn-sa-scatter li { background: var(--mn-env-surface); }
+.mn-mark-clip .mn-mark-still-dark { display: none; }
+:root[data-theme="dark"] .mn-mark-clip .mn-mark-still-light { display: none; }
+:root[data-theme="dark"] .mn-mark-clip .mn-mark-still-dark { display: block; }
+
+/* ─── ML-04E — Accessibility pass (DEC-066): WCAG 2.2 AA target size and focus ─── */
+.mn-site-footer a, .mn-beat-ledger a, .mn-start-next a { display: inline-flex; min-height: 1.5rem; align-items: center; }
+.mn-guided-inquiry input:not([type="radio"]):focus-visible, .mn-guided-inquiry textarea:focus-visible { outline: 2px solid var(--mn-signal-active); outline-offset: 4px; }

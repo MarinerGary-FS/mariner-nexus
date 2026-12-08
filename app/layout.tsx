@@ -3,6 +3,7 @@ import { Geist, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/navigation/Nav";
 import Footer from "@/components/footer/Footer";
+import { themeScript } from "@/components/theme/ThemeToggle";
 import { absoluteUrl, defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -118,7 +119,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${sourceSerif.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
         <script
           type="application/ld+json"
