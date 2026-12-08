@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/navigation/Nav";
+import { RevealController } from "@/components/motion/RevealController";
 import Footer from "@/components/footer/Footer";
 import { absoluteUrl, defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 
@@ -118,7 +119,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${sourceSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${sourceSerif.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"
@@ -127,6 +128,7 @@ export default function RootLayout({
         <Nav />
         <main id="main-content">{children}</main>
         <Footer />
+        <RevealController />
       </body>
     </html>
   );

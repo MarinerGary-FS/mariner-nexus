@@ -15,7 +15,7 @@ export function JacobProductEvidence({ media }: { media: ProjectRecord["media"] 
   return (
     <div className="mn-jacob-product-evidence">
       <figure className="mn-jacob-product-evidence__desktop">
-        <Image alt={media.desktop.alt} fetchPriority="high" height={media.desktop.height} loading="eager" priority sizes="(max-width: 767px) calc(100vw - 40px), calc(100vw - 116px)" src={media.desktop.src} width={media.desktop.width} />
+        <Image alt={media.desktop.alt} data-reveal="sharpen" fetchPriority="high" height={media.desktop.height} loading="eager" priority sizes="(max-width: 767px) calc(100vw - 40px), calc(100vw - 116px)" src={media.desktop.src} width={media.desktop.width} />
         <figcaption>Recruiting-first desktop experience.</figcaption>
       </figure>
       <div className="mn-jacob-product-evidence__responsive">
@@ -42,7 +42,7 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-section-heading">
             <p className="mn-kicker">The challenge</p>
-            <h2>{record.challengeHeading}</h2>
+            <h2 data-reveal="lines">{record.challengeHeading}</h2>
             <p>{record.challenge}</p>
           </div>
           <div className="mn-jacob-source-field">
@@ -62,7 +62,7 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-section-heading">
             <p className="mn-kicker">Intelligence architecture</p>
-            <h2>{record.architectureHeading}</h2>
+            <h2 data-reveal="lines">{record.architectureHeading}</h2>
             <p>{record.architectureIntro}</p>
           </div>
           <div className="mn-jacob-architecture-model">
@@ -94,7 +94,7 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-provenance__statement">
             <p className="mn-kicker">Provenance is a feature</p>
-            <h2>{record.provenanceHeading}</h2>
+            <h2 data-reveal="lines">{record.provenanceHeading}</h2>
             <p>{record.provenanceIntro}</p>
           </div>
           <ol className="mn-jacob-evidence-ledger">
@@ -113,20 +113,20 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-section-heading">
             <p className="mn-kicker">Product evidence</p>
-            <h2>The system explains itself at the point of use.</h2>
+            <h2 data-reveal="lines">The system explains itself at the point of use.</h2>
             <p>Film hierarchy, current-run provenance, and published performance are visible in the live experience—not hidden inside a case-study claim.</p>
           </div>
           <div className="mn-jacob-detail-grid">
             <figure>
-              <Image alt={record.media.film.alt} height={record.media.film.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 58vw" src={record.media.film.src} width={record.media.film.width} />
+              <Image alt={record.media.film.alt} data-reveal="sharpen" height={record.media.film.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 58vw" src={record.media.film.src} width={record.media.film.width} />
               <figcaption>Film is ordered and source context remains attached.</figcaption>
             </figure>
             <figure>
-              <Image alt={record.media.provenance.alt} height={record.media.provenance.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 38vw" src={record.media.provenance.src} width={record.media.provenance.width} />
+              <Image alt={record.media.provenance.alt} data-reveal="sharpen" height={record.media.provenance.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 38vw" src={record.media.provenance.src} width={record.media.provenance.width} />
               <figcaption>Current game evidence states what was published and what was not inferred.</figcaption>
             </figure>
             <figure>
-              <Image alt={record.media.performance.alt} height={record.media.performance.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 38vw" src={record.media.performance.src} width={record.media.performance.width} />
+              <Image alt={record.media.performance.alt} data-reveal="sharpen" height={record.media.performance.height} loading="lazy" sizes="(max-width: 767px) calc(100vw - 40px), 38vw" src={record.media.performance.src} width={record.media.performance.width} />
               <figcaption>Recognition retains its team-published classification.</figcaption>
             </figure>
           </div>
@@ -137,7 +137,7 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-comparison__heading">
             <p className="mn-kicker">From website to system</p>
-            <h2>Same public purpose. More useful structure.</h2>
+            <h2 data-reveal="lines">Same public purpose. More useful structure.</h2>
           </div>
           <div className="mn-jacob-comparison__grid">
             <article>
@@ -156,7 +156,7 @@ export function JacobIntelligenceRecord({ record }: { record: ProjectIntelligenc
         <Container>
           <div className="mn-jacob-state-boundary__heading">
             <p className="mn-kicker">Current versus future</p>
-            <h2>Credibility depends on keeping the line visible.</h2>
+            <h2 data-reveal="lines">Credibility depends on keeping the line visible.</h2>
           </div>
           <div className="mn-jacob-state-boundary__grid">
             <article>

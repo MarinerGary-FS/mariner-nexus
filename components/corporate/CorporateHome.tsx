@@ -23,7 +23,7 @@ export default function CorporateHome() {
             <div className="mn-home-arrival-title">
               <div className="mn-signal-line" />
               <p className="mn-kicker">Mariner Nexus</p>
-              <h1>We build intelligent digital systems.</h1>
+              <h1 data-reveal="headline">We build intelligent digital systems.</h1>
             </div>
             <div className="mn-home-arrival-intro">
               <p>We design connected digital environments where experience, operation, information, and intelligence work as one architecture.</p>
@@ -41,10 +41,10 @@ export default function CorporateHome() {
           <Grid>
             <div className="mn-recognition-heading">
               <p className="mn-kicker">Where you are now</p>
-              <h2>The right next step depends on what needs to change.</h2>
+              <h2 data-reveal="lines">The right next step depends on what needs to change.</h2>
               <p>You do not need to arrive with the solution figured out.</p>
             </div>
-            <div className="mn-recognition-list">
+            <div className="mn-recognition-list" data-reveal="wipe">
               {recognitionStates.map(([number, title, description]) => (
                 <article key={number}>
                   <span>{number}</span>
@@ -62,11 +62,11 @@ export default function CorporateHome() {
           <Grid>
             <div className="mn-discipline-heading">
               <p className="mn-kicker">One connected model</p>
-              <h2>We think beyond the website.</h2>
+              <h2 data-reveal="lines">We think beyond the website.</h2>
             </div>
             <p className="mn-discipline-intro">Strategy shapes the objective. Experience defines the human encounter. Systems connect the operation. Intelligence organizes information, context, and evidence when the work requires it.</p>
           </Grid>
-          <div className="mn-discipline-flow">
+          <div className="mn-discipline-flow" data-reveal="wipe">
             {disciplines.map((discipline) => (
               <article data-discipline={discipline.id} key={discipline.id}>
                 <span>{discipline.number}</span>
@@ -91,7 +91,7 @@ export default function CorporateHome() {
             <Grid>
               <div className="mn-systems-descent-heading">
                 <p className="mn-kicker">Experience → Systems → Intelligence</p>
-                <h2>What becomes possible after the interface?</h2>
+                <h2 data-reveal="lines">What becomes possible after the interface?</h2>
               </div>
               <p>A polished interaction creates attention. A connected operation determines what that attention can become.</p>
             </Grid>
@@ -113,7 +113,7 @@ export default function CorporateHome() {
           <Grid>
             <div className="mn-nexus-heading">
               <p className="mn-kicker">The Nexus</p>
-              <h2>Different objectives require different digital architectures.</h2>
+              <h2 data-reveal="lines">Different objectives require different digital architectures.</h2>
             </div>
             <div className="mn-nexus-intro">
               <p>What are you trying to create?</p>
