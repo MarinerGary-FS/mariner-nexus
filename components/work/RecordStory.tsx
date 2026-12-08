@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/foundation/Container";
 import { ExternalProjectLink } from "@/components/work/ExternalProjectLink";
 import type { ProjectIntelligenceRecord, ProjectRecord } from "@/content/projects/types";
+import { recordOffers } from "@/lib/record-offers";
 
 /*
  * DEC-057 — A transformation record told in four beats: Before, The idea, What we built, What changed.
@@ -133,19 +134,21 @@ export function JacobChanged({ project, record }: { project: ProjectRecord; reco
   );
 }
 
-/* DEC-058: Leo's ask — invite families with a student athlete to a consultation. */
-export function StudentAthleteOffer() {
+/* DEC-058/060: each record offers the visitor what was done for that client. */
+export function RecordOfferBlock({ slug }: { slug: string }) {
+  const offer = recordOffers[slug];
+  if (!offer) return null;
   return (
-    <section aria-labelledby="athlete-offer-title" className="mn-beat mn-athlete-offer" data-tone="strong">
+    <section aria-labelledby="record-offer-title" className="mn-beat mn-athlete-offer" data-tone="strong">
       <Container>
         <div className="mn-beat__grid">
           <div className="mn-beat__copy">
-            <p className="mn-beat__label">For families and athletes</p>
-            <h2 id="athlete-offer-title">Have a student athlete who deserves a page like this?</h2>
+            <p className="mn-beat__label">{offer.label}</p>
+            <h2 id="record-offer-title">{offer.headline}</h2>
           </div>
           <div className="mn-athlete-offer__body">
-            <p>We build recruiting-first sites that lead with film, keep every claim tied to its source, and grow with each season. Tell us about the athlete and we’ll set up a consultation.</p>
-            <div className="mn-athlete-offer__links"><Link className="mn-athlete-offer__cta" href="/start?for=student-athlete">Request a consultation <span aria-hidden="true">→</span></Link><Link className="mn-athlete-offer__more" href="/student-athletes">How it works for student athletes</Link></div>
+            <p>{offer.body}</p>
+            <div className="mn-athlete-offer__links"><Link className="mn-athlete-offer__cta" href={`/start?for=${offer.key}`}>Request a consultation <span aria-hidden="true">→</span></Link>{offer.more ? <Link className="mn-athlete-offer__more" href={offer.more.href}>{offer.more.label}</Link> : null}</div>
           </div>
         </div>
       </Container>

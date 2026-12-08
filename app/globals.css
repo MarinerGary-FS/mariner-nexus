@@ -8102,3 +8102,5 @@ body:has(.foundation-preview) > footer {
 .mn-sa-gets li span, .mn-sa-how li span { color: var(--mn-ink-secondary); }
 /* Leo 2026-12-08: the opening shows the client's whole live homepage, never cropped. */
 .mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-opening:not(.mn-jacob-opening) figure img { min-height: 0; height: auto; width: 100%; object-fit: contain; aspect-ratio: auto; }
+.mn-project-identity-boundary[data-project="gary-mariner"] .mn-athlete-offer__cta { background: var(--project-text); color: var(--project-surface); border-color: var(--project-text); }
+.mn-project-identity-boundary[data-project="gary-mariner"] .mn-athlete-offer__cta:hover { background: transparent; color: var(--project-text); }

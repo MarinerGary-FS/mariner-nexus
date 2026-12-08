@@ -401,3 +401,9 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - New route `/student-athletes` with seven scenes: arrival, the scattered problem, six things the athlete gets, Jacob Mariner's live site walk in Jacob's identity, three steps, what we will not do, and the consultation close. CTAs go to `/start?for=student-athlete` (DEC-058).
 - The doc's recommended defaults apply: no main-navigation item (linked from Jacob's record, the Work close and the Capabilities close); no pricing; no ongoing-updates promise ("Grow" step dropped); all sports, with Jacob as the only proof. Added to the sitemap with its own OG card.
 - Also corrected stale OG cards left from the Sovereign removal: Work now says five records, and Jacob's card says Record 05.
+
+## DEC-060 — Every record offers what was done for that client
+
+- Date: 2026-12-08. Leo's standing direction: visitors connect with a record and may want the same done for them, so every record should offer it.
+- Each record ends with a tailored offer after beat 04 (`lib/record-offers.ts`, `RecordOfferBlock`): Jacob → student athletes, Undugu → nonprofits and movements, Serene Origins → product launches, Awakening → retreats and events, Gary Mariner → leaders and professionals. Each offer opens `/start?for=<key>`, which pre-fills an editable first line of the objective. Submission, persistence and notification are unchanged.
+- Record openings now show the client's whole live homepage. Leo flagged that the cropped Undugu hero lost its impact.

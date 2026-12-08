@@ -1,0 +1,13 @@
+/* DEC-060 (Leo's standing direction): every record ends by offering the visitor what was done for that client.
+   `key` travels as /start?for=<key>; the inquiry form only pre-fills an editable first line from `prefill`. */
+export type RecordOffer = { key: string; label: string; headline: string; body: string; prefill: string; more?: { href: string; label: string } };
+
+export const recordOffers: Record<string, RecordOffer> = {
+  "jacob-mariner": { key: "student-athlete", label: "For families and athletes", headline: "Have a student athlete who deserves a page like this?", body: "We build recruiting-first sites that lead with film, keep every claim tied to its source, and grow with each season. Tell us about the athlete and we’ll set up a consultation.", prefill: "I have a student athlete and would like a recruiting page like Jacob Mariner’s. ", more: { href: "/student-athletes", label: "How it works for student athletes" } },
+  undugu: { key: "nonprofit", label: "For nonprofits and movements", headline: "Leading a mission that deserves to be seen this clearly?", body: "We build sites that turn real gatherings, programs and people into a credible public presence, with clear paths to attend, join and give. Tell us about the organization and we’ll set up a consultation.", prefill: "I lead a nonprofit or community organization and would like a site like Undugu’s. " },
+  "serene-origins": { key: "product-launch", label: "For product launches", headline: "Launching a product that has to earn trust first?", body: "We build launch sites that show exactly what is inside, keep every claim honest, and make the next step obvious. Tell us about the product and we’ll set up a consultation.", prefill: "I’m launching a product and would like a launch site like Serene Origins’. " },
+  awakening: { key: "event", label: "For retreats and events", headline: "Hosting something people should feel before they arrive?", body: "We build event sites that carry the atmosphere and still lead people to the schedule, registration and next step. Tell us about the event and we’ll set up a consultation.", prefill: "I’m hosting a retreat or event and would like a site like Awakening’s. " },
+  "gary-mariner": { key: "personal-brand", label: "For leaders and professionals", headline: "Has your work outgrown the way you show up online?", body: "We build personal sites that bring every part of your professional life into one place, with clear paths to connect. Tell us where you are now and we’ll set up a consultation.", prefill: "I’d like a personal professional site like Gary Mariner’s. " },
+};
+
+export const offerPrefill = (key: string | null) => Object.values(recordOffers).find((o) => o.key === key)?.prefill;

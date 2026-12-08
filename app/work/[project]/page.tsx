@@ -8,7 +8,7 @@ import { MarinerThread } from "@/components/foundation/MarinerThread";
 import { ExternalProjectLink } from "@/components/work/ExternalProjectLink";
 import { ProjectFrame } from "@/components/work/ProjectFrame";
 import { ProjectIdentityBoundary } from "@/components/work/ProjectIdentityBoundary";
-import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea, RecordBefore, RecordBuilt, RecordChanged, RecordIdea, StudentAthleteOffer } from "@/components/work/RecordStory";
+import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea, RecordBefore, RecordBuilt, RecordChanged, RecordIdea, RecordOfferBlock } from "@/components/work/RecordStory";
 import { getPublishedProject, publishedProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata, siteName } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
@@ -56,12 +56,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <JacobIdea project={project} record={project.intelligenceRecord} />
         <JacobBuilt project={project} record={project.intelligenceRecord} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
         <JacobChanged project={project} record={project.intelligenceRecord} />
-        <StudentAthleteOffer />
+        <RecordOfferBlock slug={project.slug} />
       </> : <>
         <RecordBefore project={project} />
         <RecordIdea project={project} />
         <RecordBuilt project={project} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
         <RecordChanged project={project} />
+        <RecordOfferBlock slug={project.slug} />
       </>}
     </article></ProjectIdentityBoundary>
     <footer className="mn-project-continuation" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-light" mode="scrub" /><Grid><div><p className="mn-kicker">Continue exploring</p><h2>What could Mariner Nexus do with yours?</h2></div><div><Link href="/capabilities">Explore capabilities</Link><Link href="/start">Start a Project</Link></div></Grid></Container></footer>
