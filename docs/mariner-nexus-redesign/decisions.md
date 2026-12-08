@@ -379,3 +379,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Capabilities is rebuilt as four discipline scenes beside a sticky stage that crossfades the mark to the part each discipline owns: Strategy the frame, Experience the blades, Systems the pillars and base, Intelligence the chevrons and core. Renders are pre-rendered stills in `public/disciplines/` (render script `/mnt/project-files/ml-03/disciplines.py`). Native scroll only; no WebGL.
 - Each scene: the existing capability statement, three plain outcomes, the full capability list on demand (`details`), and one real proof linking to a live record (Serene Origins, Jacob Mariner film, Undugu, Jacob Mariner provenance). Proof lines restate only what each record already says.
 - The intelligence boundary note, the systems map, the thread and the dark close are kept. Desktop scene sequence ~3,400 px. Phones show each part inline; short viewports and reduced motion drop the sticky stage and transitions.
+
+## DEC-057 — Records told in four beats, Jacob first (ML-03G)
+
+- Date: 2026-12-08. Status: Jacob Mariner built on `claude/project-thread-0hd2a9`, awaiting Leo's review; the other four records follow once the pattern is approved.
+- Each record becomes four beats after the opening: 01 Before, 02 The idea, 03 What we built (including the live site walk), 04 What changed (transformation, before/now comparison, role, live link). Components in `components/work/RecordStory.tsx`; the client's identity colours and display font carry every beat, with beat 04 inverted.
+- No record facts were added or removed. For Jacob, all seven evidence sources remain (three behind "more sources"); the future architecture stays explicitly labelled "not operating now" behind a disclosure; the opening's duplicate device captures were dropped because the site walk shows the live homepage.
+- Jacob's record went from ~17,000 px of article to ~7,500 px on desktop. The site walk inside a record is 170svh.
