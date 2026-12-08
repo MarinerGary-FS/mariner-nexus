@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/foundation/Container";
 import { ExternalProjectLink } from "@/components/work/ExternalProjectLink";
@@ -129,5 +130,25 @@ export function JacobChanged({ project, record }: { project: ProjectRecord; reco
         <ExternalProjectLink href={project.liveUrl}>{project.presentation.liveCta}</ExternalProjectLink>
       </div>
     </Beat>
+  );
+}
+
+/* DEC-058: Leo's ask — invite families with a student athlete to a consultation. */
+export function StudentAthleteOffer() {
+  return (
+    <section aria-labelledby="athlete-offer-title" className="mn-beat mn-athlete-offer" data-tone="strong">
+      <Container>
+        <div className="mn-beat__grid">
+          <div className="mn-beat__copy">
+            <p className="mn-beat__label">For families and athletes</p>
+            <h2 id="athlete-offer-title">Have a student athlete who deserves a page like this?</h2>
+          </div>
+          <div className="mn-athlete-offer__body">
+            <p>We build recruiting-first sites that lead with film, keep every claim tied to its source, and grow with each season. Tell us about the athlete and we’ll set up a consultation.</p>
+            <Link className="mn-athlete-offer__cta" href="/start?for=student-athlete">Request a consultation <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }

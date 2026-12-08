@@ -8040,3 +8040,8 @@ body:has(.foundation-preview) > footer {
 .mn-jacob-opening .mn-jacob-opening__identity { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
 .mn-jacob-opening .mn-jacob-opening__statement { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .mn-beat-quote { max-width: 26ch; font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4.4rem); }
+.mn-athlete-offer__body { display: grid; gap: 1.5rem; align-content: start; }
+.mn-athlete-offer__body p { color: var(--b-muted); font-size: 1.1rem; line-height: 1.6; max-width: 34rem; }
+.mn-athlete-offer__cta { justify-self: start; display: inline-flex; gap: 0.6rem; align-items: center; min-height: 3.25rem; padding: 0 1.4rem; background: var(--project-secondary); color: #fff; font-weight: 650; border: 1px solid var(--project-primary); }
+.mn-athlete-offer__cta:hover { background: transparent; color: var(--b-text); }
+.mn-athlete-offer .mn-beat__copy h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem); }

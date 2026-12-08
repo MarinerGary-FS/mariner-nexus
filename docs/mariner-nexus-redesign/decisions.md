@@ -386,3 +386,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Each record becomes four beats after the opening: 01 Before, 02 The idea, 03 What we built (including the live site walk), 04 What changed (transformation, before/now comparison, role, live link). Components in `components/work/RecordStory.tsx`; the client's identity colours and display font carry every beat, with beat 04 inverted.
 - No record facts were added or removed. For Jacob, all seven evidence sources remain (three behind "more sources"); the future architecture stays explicitly labelled "not operating now" behind a disclosure; the opening's duplicate device captures were dropped because the site walk shows the live homepage.
 - Jacob's record went from ~17,000 px of article to ~7,500 px on desktop. The site walk inside a record is 170svh.
+
+## DEC-058 — Student-athlete consultation invitation on Jacob's record
+
+- Date: 2026-12-08. Leo's ask: after Jacob's record, ask visitors whether they have a student athlete who should have a page like this, and offer a consultation.
+- `StudentAthleteOffer` (components/work/RecordStory.tsx) follows beat 04 and links to `/start?for=student-athlete`.
+- The inquiry form only prefills an editable first line of the objective when that parameter is present. Validation, submission, Workspace persistence and email notification are unchanged.
+- A dedicated student-athlete service page is proposed separately and is not built until Leo approves it.

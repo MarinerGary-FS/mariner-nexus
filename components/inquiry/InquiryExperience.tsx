@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, MouseEvent, useRef, useState } from "react";
+import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackAcquisition } from "@/lib/analytics";
 import type { InquiryErrors, InquiryInput, InquirySituation } from "@/lib/inquiry/schema";
@@ -18,6 +18,8 @@ export function InquiryExperience() {
   const [errors, setErrors] = useState<InquiryErrors>({}); const [message, setMessage] = useState("");
   const [inquiryId, setInquiryId] = useState(""); const heading = useRef<HTMLHeadingElement>(null);
   const startedAt = useRef(0); const submissionKey = useRef("");
+  /* DEC-058: arriving from a student-athlete invitation (/start?for=student-athlete) starts the objective with an editable note. Submission is unchanged. */
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("for") === "student-athlete") setData(previous => previous.objective ? previous : { ...previous, objective: "I have a student athlete and would like a recruiting page like Jacob Mariner’s. " }); }, []);
   const update = (field: keyof InquiryInput, value: string | number) => setData(previous => ({ ...previous, [field]: value }));
   const begin = () => { if (!startedAt.current) { startedAt.current = Date.now(); submissionKey.current = crypto.randomUUID(); trackAcquisition("start_project_begin", { entry: "start_page" }); } };
   const go = (next: number) => { setStep(next); setErrors({}); trackAcquisition("start_project_step", { step: steps[next].toLowerCase() }); requestAnimationFrame(() => heading.current?.focus()); };

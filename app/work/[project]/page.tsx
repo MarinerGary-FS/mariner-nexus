@@ -9,7 +9,7 @@ import { ExternalProjectLink } from "@/components/work/ExternalProjectLink";
 import { ProjectFrame } from "@/components/work/ProjectFrame";
 import { ProjectIdentityBoundary } from "@/components/work/ProjectIdentityBoundary";
 import { UnduguLivingExperience } from "@/components/work/UnduguLivingExperience";
-import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea } from "@/components/work/RecordStory";
+import { JacobBefore, JacobBuilt, JacobChanged, JacobIdea, StudentAthleteOffer } from "@/components/work/RecordStory";
 import { getPublishedProject, publishedProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata, siteName } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
@@ -57,6 +57,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <JacobIdea project={project} record={project.intelligenceRecord} />
         <JacobBuilt project={project} record={project.intelligenceRecord} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
         <JacobChanged project={project} record={project.intelligenceRecord} />
+        <StudentAthleteOffer />
       </> : <>
         {project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null}
         <section className="mn-project-client"><Container><Grid><p className="mn-kicker">Client</p><div><h2>{project.clientName}</h2><p>{project.client}</p></div></Grid></Container></section>
