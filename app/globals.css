@@ -8164,3 +8164,39 @@ body:has(.foundation-preview) > footer {
 @media (min-width: 64rem) { .mn-approach-sequence--film .mn-approach-film > .mn-approach-film__stage > .mn-approach-film__mark { width: min(100%, 74svh, 40rem); } }
 .mn-approach-film__mark { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
 .mn-approach-film[data-enhanced="true"] .mn-approach-film__steps li:last-child { margin-bottom: 22svh; }
+
+/* ML-03J Company (DEC-063) */
+.mn-co-founder { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--mn-line-subtle); }
+.mn-co-founder__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.mn-co-founder__photo { position: relative; overflow: hidden; background: var(--mn-env-subtle); }
+.mn-co-founder__photo img { display: block; width: 100%; height: auto; }
+.mn-co-founder__photo[data-photo="true"] { aspect-ratio: 4 / 5; }
+.mn-co-founder__photo[data-photo="true"] img { height: 100%; object-fit: cover; object-position: center 20%; }
+.mn-co-founder__photo[data-photo="false"] { background: transparent; max-width: 30rem; justify-self: center; }
+.mn-co-founder__copy h2 { margin-top: var(--mn-space-3); font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.8rem); font-weight: 560; letter-spacing: -0.055em; line-height: 0.95; }
+.mn-co-founder__copy p { margin-top: var(--mn-space-4); max-width: 34rem; color: var(--mn-ink-secondary); font-size: 1.1rem; line-height: 1.6; }
+.mn-co-founder__links { margin-top: var(--mn-space-5); }
+.mn-co-founder__links a, .mn-co-work__head a { font-weight: 560; border-bottom: 1px solid var(--mn-line-strong); }
+.mn-co a:focus-visible { outline: 2px solid var(--mn-signal, currentColor); outline-offset: 3px; }
+.mn-co-model { padding-block: clamp(4rem, 9vw, 7rem); background: var(--mn-env-depth); color: var(--mn-ink-inverse); }
+.mn-co-model ol { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: var(--mn-space-5); }
+.mn-co-model li { display: grid; gap: 0.5rem; align-content: start; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 16%); }
+.mn-co-model li img { width: min(70%, 16rem); height: auto; margin: 0 auto var(--mn-space-3); filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / 35%)); }
+.mn-co-model li span { color: var(--mn-ink-inverse-secondary); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; }
+.mn-co-model h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); font-weight: 560; letter-spacing: -0.04em; }
+.mn-co-model li p { color: var(--mn-ink-inverse-secondary); line-height: 1.55; }
+.mn-co-work { padding-block: clamp(4rem, 9vw, 7rem); }
+.mn-co-work__head { display: grid; gap: var(--mn-space-3); justify-items: start; }
+.mn-co-work__head h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); font-weight: 560; letter-spacing: -0.05em; line-height: 1; }
+.mn-co-work ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: var(--mn-space-6); }
+.mn-co-work li a { display: grid; gap: 0.6rem; }
+.mn-co-work__shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; border: 1px solid var(--mn-line-subtle); transition: transform 400ms ease; }
+.mn-co-work li a:hover .mn-co-work__shot img { transform: translateY(-3px); }
+.mn-co-work__name { font-weight: 560; }
+@media (min-width: 48rem) { .mn-co-model ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mn-co-work ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .mn-co-founder__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+@media (prefers-reduced-motion: reduce) { .mn-co-work__shot img { transition: none; } .mn-co-work li a:hover .mn-co-work__shot img { transform: none; } }
+.mn-co-model { background: var(--mn-env-subtle); color: var(--mn-ink-primary); }
+.mn-co-model li { border-top-color: var(--mn-line-strong); }
+.mn-co-model li span, .mn-co-model li p { color: var(--mn-ink-secondary); }
+.mn-co-model li img { filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 18%)); }

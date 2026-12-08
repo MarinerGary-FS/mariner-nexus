@@ -432,3 +432,9 @@ Every record gains a **site walk** after its opening: the full-length capture of
   - Evolve → the mark comes alive
 - The film is 64 pre-rendered frames: `public/approach-film/{d,m}`, rendered by `/mnt/project-files/ml-03/approach_film.py`. Native scroll scrubs a canvas, with no WebGL.
 - Step text is unchanged. With reduced motion or without JavaScript, the page shows the finished mark beside the ordinary list. The film runs about 4,100 px on desktop and 3,400 px on phone.
+
+## DEC-063 — Company leads with the founder
+
+- Date: 2026-12-08. Leo chose to show a founder photo on Company.
+- Company now runs: arrival, then a founder scene ("Led by Gary Mariner", existing copy, linking to Gary's record), then philosophy, then the operating model, each principle paired with a lit render of the mark. After that comes "Five clients. Five different worlds." (live captures linking to each record), and the dark close.
+- The repo's existing `public/founder/gary-mariner-ii.png` carries a "Remini, Generated with AI" watermark, so it is not used. Until Leo supplies or picks the photo, the founder scene shows the complete mark. Set `FOUNDER_PHOTO` in `app/company/page.tsx` once the photo arrives.
