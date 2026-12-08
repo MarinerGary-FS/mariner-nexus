@@ -8104,3 +8104,25 @@ body:has(.foundation-preview) > footer {
 .mn-project-identity-boundary[data-takeover-variant="record"] .mn-project-opening:not(.mn-jacob-opening) figure img { min-height: 0; height: auto; width: 100%; object-fit: contain; aspect-ratio: auto; }
 .mn-project-identity-boundary[data-project="gary-mariner"] .mn-athlete-offer__cta { background: var(--project-text); color: var(--project-surface); border-color: var(--project-text); }
 .mn-project-identity-boundary[data-project="gary-mariner"] .mn-athlete-offer__cta:hover { background: transparent; color: var(--project-text); }
+
+/* QA pass 2026-12-08 (Leo: impact first) */
+.mn-range-worlds { display: grid; gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.mn-range-worlds li > a { display: grid; height: 100%; background: var(--w-bg); color: var(--w-fg); text-decoration: none; overflow: hidden; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+.mn-range-worlds li > a:hover { transform: translateY(-4px); }
+.mn-range-worlds li > a:focus-visible { outline: 2px solid var(--mn-signal, currentColor); outline-offset: 4px; }
+.mn-range-worlds__shot { display: block; padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(0.75rem, 1.5vw, 1.25rem) 0; }
+.mn-range-worlds__shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 22%); }
+.mn-range-worlds__label { display: grid; gap: 0.35rem; padding: clamp(1rem, 2vw, 1.4rem) clamp(0.9rem, 1.6vw, 1.35rem) clamp(1.1rem, 2vw, 1.5rem); }
+.mn-range-worlds__label > span { color: var(--w-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.mn-range-worlds__label strong { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 560; letter-spacing: -0.03em; }
+.mn-range-worlds__all { display: inline-block; margin-top: var(--mn-space-6); font-weight: 560; border-bottom: 1px solid var(--mn-line-strong); }
+@media (min-width: 48rem) { .mn-range-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mn-range-worlds li:first-child { grid-column: span 2; } }
+@media (min-width: 64rem) { .mn-range-worlds { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mn-range-worlds li { grid-column: span 2; } .mn-range-worlds li:first-child, .mn-range-worlds li:nth-child(2) { grid-column: span 3; } }
+@media (prefers-reduced-motion: reduce) { .mn-range-worlds li > a { transition: none; } .mn-range-worlds li > a:hover { transform: none; } }
+/* No generic gradients: clean cut from the light Range into the dark Systems scene */
+.mn-home-range__reconvergence { background: var(--mn-env-depth); }
+.mn-home-range + .mn-home-systems .mn-systems-descent { background: var(--mn-env-depth); }
+.mn-systems-descent { background: var(--mn-env-subtle); }
+.mn-systems-depth, .mn-home-systems .mn-systems-depth { background: var(--mn-env-depth); }
+.mn-home-nexus { background: var(--mn-env-depth); }
+.mn-mark-close { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }

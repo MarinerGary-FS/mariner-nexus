@@ -407,3 +407,13 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Date: 2026-12-08. Leo's standing direction: visitors connect with a record and may want the same done for them, so every record should offer it.
 - Each record ends with a tailored offer after beat 04 (`lib/record-offers.ts`, `RecordOfferBlock`): Jacob → student athletes, Undugu → nonprofits and movements, Serene Origins → product launches, Awakening → retreats and events, Gary Mariner → leaders and professionals. Each offer opens `/start?for=<key>`, which pre-fills an editable first line of the objective. Submission, persistence and notification are unchanged.
 - Record openings now show the client's whole live homepage. Leo flagged that the cropped Undugu hero lost its impact.
+
+## DEC-061 — Visual QA pass: impact first
+
+- Date: 2026-12-08. Leo's standing direction: anything that weakens visual impact is a failure.
+- Every page was checked at 1440×900 and 390×844 for cropping, overflow, broken images and contrast.
+- Fixes:
+  - **Homepage Range of Worlds rebuilt.** It shows all five worlds, including the missing Gary Mariner, as whole 16:10 captures in each client's colours, with labels below the image instead of over it. Each card links to its record. The stale Serene "Privacy · Calm" label is replaced.
+  - **Generic gradients removed** from the Range-to-Systems bands, the Systems depth and the Nexus close. They are now solid environment colours with clean cuts.
+  - **Shadow edge removed.** The closing mark clips had a cropped shadow edge; they are now feathered with a mask.
+- Still flat, by plan: Approach and Company are the next phases in Leo's chosen order.
