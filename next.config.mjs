@@ -21,6 +21,7 @@ const nextConfig = {
       { source: "/about", destination: "/company", permanent: true },
       { source: "/contact", destination: "/start", permanent: true },
       { source: "/case-studies", destination: "/work", permanent: true },
+      { source: "/work/sovereign-blueprint-consulting", destination: "/work", permanent: true },
       { source: "/case-studies/undugu", destination: "/work/undugu", permanent: true },
     ];
   },

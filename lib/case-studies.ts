@@ -210,25 +210,6 @@ export const additionalProjectRecords: ProjectRecord[] = [
     liveUrl: "https://althea-awakening-conference.vercel.app/",
   },
   {
-    slug: "sovereign-blueprint-consulting",
-    title: "Sovereign Blueprint Consulting",
-    categoryGroup: "Authority",
-    category: "Authority · Consulting",
-    industry: "Financial Consulting",
-    transformationType: "Consulting authority system for private structured support",
-    description:
-      "A consulting offer positioned through strategic authority, privacy, and clarity for high-trust financial conversations.",
-    outcome: "Authority-led consulting entry + trust-centered positioning",
-    evolutionLayers: ["Digital Authority", "Brand Perception", "Communication Systems"],
-    tags: ["Consulting UX", "Authority Positioning", "Trust Architecture"],
-    mockupImage: "/case-studies/sovereign-blueprint-consulting/live-desktop.webp",
-    cardImage: "/case-studies/sovereign-blueprint-consulting/card.webp",
-    ogImage: "/case-studies/sovereign-blueprint-consulting/og.webp",
-    proofAlt:
-      "Sovereign Blueprint Consulting homepage showing private financial consulting positioning and mentorship entry.",
-    liveUrl: "https://sovereign-blueprint-consulting.vercel.app/",
-  },
-  {
     slug: "mariner-inventory-opportunity",
     title: "Mariner Inventory Opportunity",
     categoryGroup: "Systems",

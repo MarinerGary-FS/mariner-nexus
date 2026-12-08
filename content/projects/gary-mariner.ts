@@ -46,7 +46,7 @@ export const garyMarinerProject: ProjectRecord = {
     ogImage: "/case-studies/gary-mariner-ii/og.webp",
   },
   presentation: {
-    recordNumber: "05",
+    recordNumber: "04",
     situationHeading: "The website was representing a version of Gary that was no longer complete.",
     objectiveHeading: "One destination for a professional identity that no longer fits inside one title.",
     strategyHeading: "The person had evolved. His digital identity needed to evolve with him.",
