@@ -372,3 +372,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 **Unchanged:** the inquiry steps, fields, validation, Google Workspace persistence, email notification, confirmation copy and privacy notice.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-056 — Capabilities: one mark, four lit parts (ML-03F)
+
+- Date: 2026-12-08. Status: built on `claude/project-thread-0hd2a9`, awaiting Leo's review.
+- Capabilities is rebuilt as four discipline scenes beside a sticky stage that crossfades the mark to the part each discipline owns: Strategy the frame, Experience the blades, Systems the pillars and base, Intelligence the chevrons and core. Renders are pre-rendered stills in `public/disciplines/` (render script `/mnt/project-files/ml-03/disciplines.py`). Native scroll only; no WebGL.
+- Each scene: the existing capability statement, three plain outcomes, the full capability list on demand (`details`), and one real proof linking to a live record (Serene Origins, Jacob Mariner film, Undugu, Jacob Mariner provenance). Proof lines restate only what each record already says.
+- The intelligence boundary note, the systems map, the thread and the dark close are kept. Desktop scene sequence ~3,400 px. Phones show each part inline; short viewports and reduced motion drop the sticky stage and transitions.
