@@ -24,6 +24,7 @@ export const sereneOriginsProject: ProjectRecord = {
     "An ingredient guide carries each ingredient beyond the homepage for visitors who want to go deeper.",
     "The pre-launch offer states an expected price and first-release status instead of taking orders early.",
     "The research note travels with the label, so every place that lists amounts also states what research does not show.",
+    "A Discord community gives visitors room to ask questions while the first release is prepared.",
   ],
   transformation: "Serene Origins now introduces its first product the way it wants to be known: rooted in nature, exact in its details, and honest about what research does and does not show.",
   liveUrl: "https://www.serene-origins.com/",
