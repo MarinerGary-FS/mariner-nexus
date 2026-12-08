@@ -284,3 +284,17 @@ Surface, Revelation and Convergence replace the extended Systems sequence from D
 At larger viewports, one Intersection Observer uses a viewport-relative line to choose the visible act, in either direction. The act also controls its caption. Keyboard focus reveals the operable workflow with native buttons and visible focus. Smaller and short viewports, reduced motion and JavaScript-free delivery present the same model in document order with every step explained inline.
 
 HTML and CSS preserve type, semantics and the existing visual vocabulary without a frame sequence or a GPU renderer. Delivery ends at protected Preview review.
+
+## DEC-049 — ML-02 The Mark Opens
+
+**Owner approval (2026-12-08):** Leo approved the creative direction "The Mark Opens", Mineral Teal for the core, the Codex-built v2 model of the mark, and the v2 look-development stills, and authorized a prototype at protected Preview.
+
+**Supersedes:** DEC-041's retirement of the 3D mark and its blue `hero-loop.mp4` treatment, for this sequence only. The retired video stays unused. The mark returns as a new render: brushed steel in the graphite Systems environment with a Mineral Teal core, so the signal colour keeps its meaning. DEC-048's DOM-only Systems acts are replaced by this sequence on the ML-02 branch; ML-01 and ML-01B remain intact for comparison.
+
+**Concept:** The homepage gains one recurring object. In Systems the mark's nine machined parts separate front to back while the five representative workflow steps are named, then close around the core as it ignites and the camera enters it, handing off to the Nexus. One resolution line replaces three.
+
+**Rendering:** Pre-rendered offline (Blender Cycles) as a 132-frame sequence in a 16:9 cut and a 9:16 portrait cut, drawn to a 2D canvas from native scroll through a monotone time remap with holds. No WebGL, Three.js, WebGPU, smooth-scroll or animation dependency ships to visitors. Frames load coarse-to-fine only within about 1.5 viewports, painting stops off screen, and the first frame is a static poster.
+
+**Access and fallback:** Without JavaScript, with reduced motion, or below a 34rem viewport height, the section renders three stills (closed, opened, lit) with all copy and every workflow step in document order. Text is semantic HTML over the image.
+
+**Release boundary:** Protected Preview only. Production, its aliases and the ML-01/ML-01B candidates are untouched. Creative acceptance and any release are **HUMAN REVIEW REQUIRED**.

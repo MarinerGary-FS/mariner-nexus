@@ -2,7 +2,7 @@ import { Container } from "@/components/foundation/Container";
 import { Grid } from "@/components/foundation/Grid";
 import { SectionLink } from "@/components/corporate/SectionLink";
 import { MarinerThread } from "@/components/foundation/MarinerThread";
-import { SystemsDeconstruction } from "@/components/systems/SystemsDeconstruction";
+import { SystemsFilm } from "@/components/systems/SystemsFilm";
 import { NexusExperience } from "@/components/nexus/NexusExperience";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
 import { RangeMoment } from "@/components/work/RangeMoment";
@@ -98,13 +98,7 @@ export default function CorporateHome() {
           </Container>
         </div>
         <div className="mn-systems-depth mn-environment-dark">
-          <Container>
-            <SystemsDeconstruction />
-            <div className="mn-bts-handoff">
-              <p>The experience shouldn’t stop when someone clicks Submit.</p>
-              <p>When information must stay useful over time, an intelligence layer can preserve context for the next human decision.</p>
-            </div>
-          </Container>
+          <SystemsFilm />
         </div>
       </section>
 
