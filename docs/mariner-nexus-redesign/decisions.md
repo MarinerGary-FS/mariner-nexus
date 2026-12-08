@@ -362,3 +362,13 @@ Every record gains a **site walk** after its opening: the full-length capture of
 **Open:** Serene Origins' live site now presents a seven-ingredient botanical blend, while its record text still describes a private support membership. The record copy needs Leo's facts before it is rewritten.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-055 — Start becomes the homepage's last scene
+
+**Owner approval (2026-12-08):** Leo chose to follow the audit's full order, starting with Start.
+
+**Decision:** Start opens on the mark at rest (the homepage arrival clip). The unchanged inquiry sits on its own raised surface beside an honest account of what happens after Submit (recorded in our workspace, reviewed first, then a direct conversation; no reply-time promise), and the page ends on the five clients' live captures linking to their records. On phones the form comes first.
+
+**Unchanged:** the inquiry steps, fields, validation, Google Workspace persistence, email notification, confirmation copy and privacy notice.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**

@@ -7894,3 +7894,4 @@ body:has(.foundation-preview) > footer {
 .mn-project-identity-boundary[data-project="jacob-mariner"] :is(.mn-jacob-challenge, .mn-jacob-product-details, .mn-jacob-state-boundary) .mn-kicker { color: #b3121d; }
 .mn-project-identity-boundary[data-project="jacob-mariner"] .mn-jacob-provenance .mn-kicker { color: #ffffff; }
 .mn-project-identity-boundary[data-project="jacob-mariner"] .mn-jacob-provenance :is(ol, ul) > li > span { color: rgba(255, 255, 255, 0.86); }
+@media (max-width: 63.99rem) { .mn-start-inquiry .mn-start-inquiry__grid > .mn-start-form-surface { order: -1; } .mn-start-arrival__mark { width: min(56vw, 15rem); } }
