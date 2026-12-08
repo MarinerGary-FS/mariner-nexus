@@ -104,9 +104,9 @@ export const projectRegistry = [
     narrativeAvailable: true,
     metadataAvailable: true,
     preview: {
-      eyebrow: "Private support membership",
-      headline: "Private, structured support for living with more clarity and confidence.",
-      summary: "A discreet membership experience built around clarity, guided support, and a calm path into community.",
+      eyebrow: "Botanical blend · Ingredient clarity · First release",
+      headline: "A first product that earns trust by showing everything.",
+      summary: "A launch experience that introduces one botanical blend ingredient by ingredient, with every amount on the label in full view before anyone is asked to buy.",
       identity: sereneOriginsProject.visualIdentity,
       experience: sereneOriginsProject.experienceProfile,
     },
