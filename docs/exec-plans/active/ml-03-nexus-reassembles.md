@@ -29,3 +29,10 @@ Release boundary: protected Preview only. **HUMAN REVIEW REQUIRED.**
 - Payload: arrival 0.9 MB, light close 1.4 MB, dark close 0.4 MB, loaded only near each scene; final frame doubles as the static image.
 - Checked at 1440×900 and 390×844 with zero console errors; reduced motion keeps the still.
 - The Undugu record is unchanged: the owner confirmed the main site is live; only Undugu Speaks is held back from being presented as complete.
+
+## Phase D0 — Work page showcase (DEC-052)
+
+- `components/work/WorkShowcase.tsx` (client) renders the five chapters; `app/work/page.tsx` builds them from `workIndexProjects` and each record's `visualIdentity` and `experienceProfile`.
+- CSS block "ML-03D" in `app/globals.css`.
+- Checked at 1440×900, 1280×720, 390×844, reduced motion and keyboard (copy visible on focus).
+- Next: record pages take the client's identity fully (Phase D proper), so the record continues the chapter's world.

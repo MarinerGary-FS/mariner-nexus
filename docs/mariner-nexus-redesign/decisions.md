@@ -324,3 +324,17 @@ HTML and CSS preserve type, semantics and the existing visual vocabulary without
 **Access and fallback:** Decorative (`aria-hidden`); reduced motion and no JavaScript show the finished mark. Headline text renders before the image and stays the largest element.
 
 **Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
+
+## DEC-052 — ML-03D The work enters through the mark, in each client's own identity
+
+**Owner approval (2026-12-08):** Leo asked to better showcase the work and approved the Work page plan (hex aperture into client chapters). On review he asked that each piece of work look like the client's world, not Mariner Nexus (example: Awakening).
+
+**Concept:** Each client is a chapter. Their real site first appears through a hexagonal window, the core of the mark, centred on a Mariner graphite stage. As the visitor scrolls, the window opens into a large framed screen and the chapter leaves graphite for the client's own world: their surface, ink, signal colour, display type (serif or sans, weight, tracking) and button shape, taken from the record's existing approved `visualIdentity` and `experienceProfile`. The copy (record number, headline, summary, what we built, open the record, visit the live site) and a phone view arrive once the window is open. Five chapters, in the existing index order.
+
+**Supersedes:** the stacked world-preview list on `/work`, on this branch only. Intro, metadata, JSON-LD and the dark closing with the closing mark are unchanged. Record content and order are unchanged.
+
+**Motion:** Native scroll only. On wide screens the chapter's stage is sticky for 150svh while the window opens; on phones the stack is not pinned and the window opens as it enters. No horizontal scroll, no new dependency. Clip-path and transform only.
+
+**Access and fallback:** Each chapter is an `article` labelled by its headline; the progress marks are real anchor links with `aria-current`; the live-site link announces a new tab. Copy revealed on focus. Reduced motion and no JavaScript render every chapter open, in the client's identity, without pinning.
+
+**Release boundary:** Protected Preview only. **HUMAN REVIEW REQUIRED.**
