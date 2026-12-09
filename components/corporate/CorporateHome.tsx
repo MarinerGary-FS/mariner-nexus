@@ -6,10 +6,13 @@ import { NexusExperience } from "@/components/nexus/NexusExperience";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
 import { WhatAreYouBuilding } from "@/components/home/WhatAreYouBuilding";
 import { DisciplineTrack } from "@/components/home/DisciplineTrack";
+import { HorizontalRail, Panel } from "@/components/home/HorizontalRail";
 
 export default function CorporateHome() {
   return (
     <div className="mn-corporate-home mn-environment-light">
+      <HorizontalRail labels={["Start", "Your project", "Disciplines", "Beneath", "Systems", "Nexus", "Begin"]}>
+      <Panel>
       <section className="mn-home-arrival" data-navigation-context="Corporate">
         <Container>
           <Grid>
@@ -30,10 +33,13 @@ export default function CorporateHome() {
         <MarkClip className="mn-home-arrival-mark" clip="arrival-light" mode="play" priority />
       </section>
 
-      <WhatAreYouBuilding />
+      </Panel>
 
-      <DisciplineTrack />
+      <Panel><WhatAreYouBuilding /></Panel>
 
+      <Panel auto><DisciplineTrack inline /></Panel>
+
+      <Panel>
       <section className="mn-home-systems" data-navigation-context="Systems">
         <div className="mn-systems-descent">
           <Container>
@@ -46,11 +52,18 @@ export default function CorporateHome() {
             </Grid>
           </Container>
         </div>
+      </section>
+      </Panel>
+
+      <Panel hold>
+      <section className="mn-home-systems" data-navigation-context="Systems">
         <div className="mn-systems-depth mn-environment-dark">
           <SystemsFilm />
         </div>
       </section>
+      </Panel>
 
+      <Panel>
       <section className="mn-home-nexus mn-environment-dark" data-navigation-context="Nexus">
         <Container>
           <Grid>
@@ -67,6 +80,9 @@ export default function CorporateHome() {
         </Container>
       </section>
 
+      </Panel>
+
+      <Panel>
       <section className="mn-home-release-conversion" data-navigation-context="Corporate">
         <Container>
           <MarkClip className="mn-mark-close" clip="close-light" mode="scrub" />
@@ -83,6 +99,8 @@ export default function CorporateHome() {
           </Grid>
         </Container>
       </section>
+      </Panel>
+      </HorizontalRail>
     </div>
   );
 }

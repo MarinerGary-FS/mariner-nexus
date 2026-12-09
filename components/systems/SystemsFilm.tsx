@@ -206,9 +206,11 @@ export function SystemsFilm() {
     const tick = () => {
       raf = 0;
       if (!running) return;
+      // Inside the sideways homepage (DEC-069) the panel controller supplies progress; otherwise it is vertical scroll.
+      const external = root.dataset.hzProgress;
       const rect = root.getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - vh)));
+      const p = external !== undefined ? Number(external) : Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - vh)));
 
       const ft = remap(p);
       const frame = Math.min(FRAME_COUNT - 1, Math.round(ft * (FRAME_COUNT - 1)));
@@ -252,7 +254,7 @@ export function SystemsFilm() {
     // Load once the section is within ~1.5 viewports; draw only while visible.
     const near = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) load();
-    }, { rootMargin: "150% 0px 150% 0px" });
+    }, { rootMargin: "150%" });
     const visible = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) start();
       else stop();
@@ -271,7 +273,7 @@ export function SystemsFilm() {
   }, []);
 
   return (
-    <div className="mn-film" data-act="0" ref={rootRef}>
+    <div className="mn-film" data-act="0" data-hz-scene ref={rootRef}>
       <div className="mn-film-pin">
         <div className="mn-film-poster" aria-hidden="true">
           <picture>

@@ -470,3 +470,12 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Date: 2026-12-08. Leo asked whether the site could scroll right to left. The doctrine bans scroll hijacking and mandatory horizontal scroll, so this is a prototype of the allowed form, for Leo's review.
 - The homepage disciplines (components/home/DisciplineTrack.tsx): on wide screens with motion allowed, the section holds while the visitor's ordinary downward scroll carries five panels from right to left (sticky + transform). Wheel, keys, touch and scrollbar are never intercepted, and all content stays in reading order for assistive technology. Phones get a native swipe rail with snap points, and reduced motion gets the same rail.
 - Not applied site-wide. Records and Work keep their structure, per the feedback.
+
+## DEC-069 — The sideways homepage (owner override, preview)
+
+- Date: 2026-12-09. Leo clarified that he wants the homepage itself to travel right to left, not one section. This overrides the doctrine's horizontal-scroll ban for the homepage on wide screens, at the owner's explicit request.
+- components/home/HorizontalRail.tsx: the homepage is a row of full-screen panels (opening, What are you building?, the disciplines, Beneath, the Systems film, the Nexus, the close). The visitor's ordinary scroll (wheel, trackpad, keys, scrollbar) moves the row sideways. No input is intercepted.
+- The Systems film panel is wider than the screen: it holds while the row passes, and its film receives the progress, so it plays as before. The Nexus stays interactive.
+- A position indicator shows the panel labels and a progress bar, and jumps to any panel. Keyboard focus brings off-screen items into view. The DOM stays in reading order for screen readers. axe is clean in both themes.
+- Phones, short screens and reduced motion keep the vertical page (the swipe rail and decks from DEC-067/068). The footer follows the row.
+- The previous vertical homepage stays in history (commit before this one) for comparison.

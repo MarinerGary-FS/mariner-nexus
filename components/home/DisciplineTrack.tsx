@@ -14,19 +14,20 @@ import { disciplines } from "@/content/disciplines";
 
 const WIDE = "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
 
-export function DisciplineTrack() {
+export function DisciplineTrack({ inline = false }: { inline?: boolean }) {
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    if (inline) return;
     const media = window.matchMedia(WIDE);
     const sync = () => setWide(media.matches);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, []);
+  }, [inline]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -56,7 +57,7 @@ export function DisciplineTrack() {
   }, [wide]);
 
   return (
-    <section className="mn-dtrack" data-navigation-context="Systems" data-wide={wide} ref={rootRef}>
+    <section className="mn-dtrack" data-navigation-context="Systems" data-inline={inline || undefined} data-wide={wide} ref={rootRef}>
       <div className="mn-dtrack__pin">
         <div className="mn-dtrack__rail" ref={trackRef}>
           <div className="mn-dtrack__intro">
