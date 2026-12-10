@@ -16,12 +16,42 @@ import { useEffect, useRef, useState } from "react";
 
 const WIDE = "(min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference)";
 
-export function HorizontalRail({ labels, children }: { labels: string[]; children: ReactNode }) {
+/*
+ * ML-05B — One film, not a feature inside a page (DEC-070). Every panel now shares the Systems film's grammar:
+ * the film's scene strip runs across the whole homepage (movement, scene number, and the film's own act while it
+ * plays), copy rises into place as the row carries it in, renders light up and settle, and dims as it leaves.
+ * All of it is driven by the same native scroll that moves the row; nothing plays on a timer.
+ */
+const RISE = [
+  ".mn-home-arrival-title", ".mn-home-arrival-intro", ".mn-wayb__ask", ".mn-wayb__panel", ".mn-dtrack__intro", ".mn-dtrack__text",
+  ".mn-dtrack__end > div", ".mn-systems-descent-heading", ".mn-systems-descent .mn-grid > p", ".mn-nexus-heading", ".mn-nexus-intro",
+  ".mn-home-release-conversion .mn-kicker", ".mn-release-question", ".mn-release-decision",
+].join(",");
+const LIT = [".mn-dtrack__render", ".mn-mark-close"].join(",");
+const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+// The colour a panel actually shows: the first opaque background from its scene upward.
+function isDark(element: HTMLElement | null) {
+  for (let node = element; node; node = node.parentElement) {
+    const match = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+    if (!match) continue;
+    const [r, g, b, a = "1"] = match;
+    if (Number(a) < 0.5) continue;
+    const lum = (0.2126 * Number(r) + 0.7152 * Number(g) + 0.0722 * Number(b)) / 255;
+    return lum < 0.4;
+  }
+  return false;
+}
+
+export function HorizontalRail({ labels, movements, children }: { labels: string[]; movements: string[]; children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(false);
   const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [act, setAct] = useState<string | null>(null);
+  const [dark, setDark] = useState(false);
+  const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia(WIDE);
@@ -40,10 +70,14 @@ export function HorizontalRail({ labels, children }: { labels: string[]; childre
       root.style.height = "";
       rail.style.transform = "";
       panels.forEach((panel) => { const stage = panel.querySelector<HTMLElement>("[data-hz-stage]"); if (stage) stage.style.transform = ""; panel.querySelectorAll<HTMLElement>("[data-hz-scene]").forEach((el) => delete el.dataset.hzProgress); });
+      rail.querySelectorAll<HTMLElement>("[data-hz-move]").forEach((el) => { el.style.removeProperty("--hz-in"); el.style.removeProperty("--hz-on"); delete el.dataset.hzMove; });
       return;
     }
     let frame: number | null = null;
     let travel = 0;
+    let movers: { el: HTMLElement; left: number; width: number }[] = [];
+    let tones: boolean[] = [];
+    const film = rail.querySelector<HTMLElement>(".mn-film");
     const top = () => root.getBoundingClientRect().top + window.scrollY;
 
     const update = () => {
@@ -52,24 +86,56 @@ export function HorizontalRail({ labels, children }: { labels: string[]; childre
       const x = Math.min(travel, Math.max(0, window.scrollY - top()));
       rail.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
       let current = 0;
+      for (const mover of movers) {
+        const left = mover.left - x;
+        const enter = ease(clamp((vw - left) / (vw * 0.45)));
+        const stay = clamp(1 + left / (vw * 0.3));
+        mover.el.style.setProperty("--hz-in", enter.toFixed(3));
+        mover.el.style.setProperty("--hz-on", Math.min(enter, stay).toFixed(3));
+      }
       panels.forEach((panel, index) => {
         if (panel.offsetLeft <= x + vw * 0.5) current = index;
         if (panel.dataset.hzPanel !== "hold") return;
         const span = Math.max(1, panel.offsetWidth - vw);
         const offset = Math.min(span, Math.max(0, x - panel.offsetLeft));
         const stage = panel.querySelector<HTMLElement>("[data-hz-stage]");
-        if (stage) stage.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+        if (stage) {
+          stage.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+          // The film fades up out of the dark as it arrives and back into it as the next scene takes over.
+          const left = panel.offsetLeft + offset - x;
+          stage.style.setProperty("--hz-on", Math.min(clamp((vw * 0.7 - left) / (vw * 0.6)), clamp((left + vw * 0.7) / (vw * 0.6))).toFixed(3));
+        }
         panel.querySelectorAll<HTMLElement>("[data-hz-scene]").forEach((el) => { el.dataset.hzProgress = (offset / span).toFixed(4); });
       });
       setActive(current);
-      setProgress(travel ? x / travel : 0);
+      setDark(tones[current] ?? false);
+      if (barRef.current) barRef.current.style.transform = `scaleX(${(travel ? x / travel : 0).toFixed(4)})`;
+      const inFilm = film && panels[current]?.contains(film);
+      if (inFilm) {
+        const index = Math.min(2, Number(film.dataset.act ?? 0));
+        setAct(film.querySelector(`.mn-film-act-name[data-for="${index}"]`)?.textContent ?? null);
+      } else setAct(null);
     };
     const schedule = () => { if (frame === null) frame = requestAnimationFrame(update); };
     const size = () => {
       travel = Math.max(0, rail.scrollWidth - window.innerWidth);
       root.style.height = `${travel + window.innerHeight}px`;
+      const origin = rail.getBoundingClientRect().left;
+      movers = [];
+      panels.forEach((panel) => {
+        if (panel.dataset.hzPanel === "hold") return;
+        panel.querySelectorAll<HTMLElement>(RISE).forEach((el) => { el.dataset.hzMove = "rise"; });
+        panel.querySelectorAll<HTMLElement>(LIT).forEach((el) => { el.dataset.hzMove = "lit"; });
+        panel.querySelectorAll<HTMLElement>("[data-hz-move]").forEach((el) => {
+          const box = el.getBoundingClientRect();
+          movers.push({ el, left: box.left - origin, width: box.width });
+        });
+      });
+      tones = panels.map((panel) => isDark(panel.querySelector<HTMLElement>("section") ?? panel));
       schedule();
     };
+    const theme = new MutationObserver(() => requestAnimationFrame(size));
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     // Tabbing to anything that sits off to the side brings it on screen.
     const onFocus = (event: FocusEvent) => {
       const target = event.target as HTMLElement;
@@ -89,6 +155,7 @@ export function HorizontalRail({ labels, children }: { labels: string[]; childre
     rail.addEventListener("focusin", onFocus);
     return () => {
       resize.disconnect();
+      theme.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", size);
       rail.removeEventListener("focusin", onFocus);
@@ -110,8 +177,14 @@ export function HorizontalRail({ labels, children }: { labels: string[]; childre
       <div className="mn-hz__view">
         <div className="mn-hz__rail" ref={railRef}>{children}</div>
         {wide && (
+          <p aria-hidden="true" className="mn-hz__strip" data-tone={dark ? "dark" : "light"}>
+            <span>{movements[active]}</span>
+            <span><b>{String(active + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}</b> · <em key={act ?? labels[active]}>{act ?? labels[active]}</em></span>
+          </p>
+        )}
+        {wide && (
           <nav aria-label="Homepage sections" className="mn-hz__nav">
-            <span aria-hidden="true" className="mn-hz__bar"><i style={{ transform: `scaleX(${progress.toFixed(3)})` }} /></span>
+            <span aria-hidden="true" className="mn-hz__bar"><i ref={barRef} /></span>
             <ol>
               {labels.map((label, index) => (
                 <li key={label}><button aria-current={index === active ? "step" : undefined} onClick={() => jump(index)} type="button">{label}</button></li>

@@ -57,7 +57,7 @@ export function DisciplineTrack({ inline = false }: { inline?: boolean }) {
   }, [wide]);
 
   return (
-    <section className="mn-dtrack" data-navigation-context="Systems" data-inline={inline || undefined} data-wide={wide} ref={rootRef}>
+    <section className={inline ? "mn-dtrack mn-environment-dark" : "mn-dtrack"} data-navigation-context="Systems" data-inline={inline || undefined} data-wide={wide} ref={rootRef}>
       <div className="mn-dtrack__pin">
         <div className="mn-dtrack__rail" ref={trackRef}>
           <div className="mn-dtrack__intro">

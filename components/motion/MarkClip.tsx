@@ -71,6 +71,8 @@ export function MarkClip({ clip: requested, mode, className, priority = false }:
 
     const progress = () => {
       const rect = root.getBoundingClientRect();
+      // On the sideways homepage the mark arrives from the right, so it scrubs with its horizontal entrance.
+      if (root.closest('.mn-hz[data-wide="true"]')) return Math.min(1, Math.max(0, (window.innerWidth - rect.left) / (window.innerWidth * 0.6)));
       const viewport = window.innerHeight;
       return Math.min(1, Math.max(0, (viewport - rect.top) / (viewport * 0.75)));
     };
@@ -108,7 +110,7 @@ export function MarkClip({ clip: requested, mode, className, priority = false }:
       } else {
         ready(() => { scrub(); window.addEventListener("scroll", onScroll, { passive: true }); });
       }
-    }, { rootMargin: mode === "scrub" ? "60% 0px" : "0px" });
+    }, { rootMargin: mode === "scrub" ? "60%" : "0px" });
     observer.observe(root);
 
     return () => {

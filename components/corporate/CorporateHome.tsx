@@ -11,7 +11,10 @@ import { HorizontalRail, Panel } from "@/components/home/HorizontalRail";
 export default function CorporateHome() {
   return (
     <div className="mn-corporate-home mn-environment-light">
-      <HorizontalRail labels={["Start", "Your project", "Disciplines", "Beneath", "Systems", "Nexus", "Begin"]}>
+      <HorizontalRail
+        labels={["Start", "Your project", "Disciplines", "Beneath", "Systems", "Nexus", "Begin"]}
+        movements={["The surface", "The surface", "Beneath the surface", "Beneath the surface", "Beneath the surface", "The architecture", "Back to the surface"]}
+      >
       <Panel>
       <section className="mn-home-arrival" data-navigation-context="Corporate">
         <Container>

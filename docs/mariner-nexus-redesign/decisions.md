@@ -479,3 +479,11 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - A position indicator shows the panel labels and a progress bar, and jumps to any panel. Keyboard focus brings off-screen items into view. The DOM stays in reading order for screen readers. axe is clean in both themes.
 - Phones, short screens and reduced motion keep the vertical page (the swipe rail and decks from DEC-067/068). The footer follows the row.
 - The previous vertical homepage stays in history (commit before this one) for comparison.
+
+## DEC-070 — One film across the sideways homepage (preview)
+
+- Date: 2026-12-10. Leo felt the Beneath the surface film read as a stand-alone feature and asked for its impact across the whole scroll, without carrying the 3D mark everywhere.
+- The film's scene strip now runs across every panel (movement on the left; scene number and name on the right, with the film's own act while it plays). The film's private strip is hidden in the sideways view so there is one strip.
+- Every panel moves with the scroll the way the film does: copy rises out of a slot as the row carries it in, renders light up and settle and dim as they leave, and the closing mark scrubs with its sideways entrance. The film fades up out of the dark as it arrives and back into it as the Nexus takes over. Panel borders are gone.
+- The disciplines take the film's graphite stage (all sizes), so the descent begins there: surface (opening, your project), beneath (disciplines, the question, the film), the architecture (Nexus), back to the surface (the close).
+- Motion is tied to native scroll only. Phones, short screens and reduced motion are unchanged. axe is clean in both themes at every panel position.
