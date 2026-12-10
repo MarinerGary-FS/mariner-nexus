@@ -40,7 +40,7 @@ export default function CorporateHome() {
 
       <Panel><WhatAreYouBuilding /></Panel>
 
-      <Panel auto><DisciplineTrack inline /></Panel>
+      <Panel hold><DisciplineTrack inline /></Panel>
 
       <Panel>
       <section className="mn-home-systems" data-navigation-context="Systems">
@@ -66,7 +66,7 @@ export default function CorporateHome() {
       </section>
       </Panel>
 
-      <Panel>
+      <Panel auto>
       <section className="mn-home-nexus mn-environment-dark" data-navigation-context="Nexus">
         <Container>
           <Grid>

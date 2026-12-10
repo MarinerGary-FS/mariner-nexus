@@ -487,3 +487,11 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Every panel moves with the scroll the way the film does: copy rises out of a slot as the row carries it in, renders light up and settle and dim as they leave, and the closing mark scrubs with its sideways entrance. The film fades up out of the dark as it arrives and back into it as the Nexus takes over. Panel borders are gone.
 - The disciplines take the film's graphite stage (all sizes), so the descent begins there: surface (opening, your project), beneath (disciplines, the question, the film), the architecture (Nexus), back to the surface (the close).
 - Motion is tied to native scroll only. Phones, short screens and reduced motion are unchanged. axe is clean in both themes at every panel position.
+
+## DEC-071 — The disciplines as one held scene; spacing and legibility in the sideways view (preview)
+
+- Date: 2026-12-10. Leo asked for the disciplines to keep moving instead of swiping card to card: parts of the mark drop in or light up as the words fade out and the next words fade in. He also flagged cramped top and bottom spacing and text that is hard to read for people with low vision.
+- On wide screens the disciplines panel is now a held scene, like the Systems film. The mark stays in place; as the row moves, each discipline's part drops into place and lights (pre-rendered layers from the same camera: public/disciplines/layers, base render with every part dark plus one lit layer per discipline and the whole). Earlier parts stay, dimmed, so the mark builds up; the close shows the whole mark lit. The words hand over in place. Keyboard focus moves the row to the right beat. Phones keep the swipe rail.
+- Every panel keeps clear room under the scene strip and above the position bar; big type is capped by screen height as well as width. Checked with a fit script at 1288×718, 1280×800, 1440×900 and 1920×1080: no text crosses into the strip or the bar.
+- Legibility: in the sideways view the scene strip, kickers, captions, film step numbers and Nexus labels are at least 13px (most 14px) and quiet text is brighter. The Nexus is no longer shrunk (it was at 74%); it now sits beside its question at full size.
+- axe is clean in both themes, and the stage containers clip rather than hide, so focusing an item can't shift them.

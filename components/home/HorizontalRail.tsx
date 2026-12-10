@@ -111,7 +111,9 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
       setDark(tones[current] ?? false);
       if (barRef.current) barRef.current.style.transform = `scaleX(${(travel ? x / travel : 0).toFixed(4)})`;
       const inFilm = film && panels[current]?.contains(film);
-      if (inFilm) {
+      const scene = panels[current]?.querySelector<HTMLElement>("[data-hz-act]");
+      if (scene) setAct(scene.dataset.hzAct ?? null);
+      else if (inFilm) {
         const index = Math.min(2, Number(film.dataset.act ?? 0));
         setAct(film.querySelector(`.mn-film-act-name[data-for="${index}"]`)?.textContent ?? null);
       } else setAct(null);
