@@ -3,10 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/foundation/Container";
 import { Grid } from "@/components/foundation/Grid";
-import { SectionLink } from "@/components/corporate/SectionLink";
 import { createMetadata } from "@/lib/seo";
-import { MarkClip } from "@/components/motion/MarkClip";
 import { HorizontalRail, Panel } from "@/components/home/HorizontalRail";
+import { ClosingScene } from "@/components/corporate/ClosingScene";
 
 export const metadata: Metadata = createMetadata({ title: "Company", description: "Mariner Nexus brings strategy, experience, systems, and intelligence together around the objective they are meant to serve.", path: "/company" });
 
@@ -46,7 +45,7 @@ export default function CompanyPage() {
     <Panel><section className="mn-company-principles"><Container><Grid><div><p className="mn-kicker">Philosophy</p><h2>Business before interface.</h2></div><div><p>Digital work should strengthen how an organization presents itself, engages people, and operates. It should not begin with a predetermined product or technical preference.</p><blockquote>“We don’t build digital experiences in isolation. We build them around the business they are meant to serve.”</blockquote></div></Grid></Container></section></Panel>
     <Panel><section aria-labelledby="co-model" className="mn-co-model"><Container><p className="mn-kicker">Operating model</p><h2 className="mn-sr-only" id="co-model">Operating model</h2><ol>{model.map((m) => <li key={m.n}><Image alt="" aria-hidden="true" height={900} loading="lazy" sizes="(max-width: 767px) 60vw, 22vw" src={`/disciplines/${m.img}.webp`} width={900} /><span>{m.n}</span><h3>{m.t}</h3><p>{m.d}</p></li>)}</ol></Container></section></Panel>
     <Panel><section aria-labelledby="co-work" className="mn-co-work"><Container><div className="mn-co-work__head"><p className="mn-kicker">The work</p><h2 id="co-work">Five clients. Five different worlds.</h2><Link href="/work">Explore Work <span aria-hidden="true">→</span></Link></div><ul>{work.map((w) => <li key={w.slug}><Link href={`/work/${w.slug}`}><span className="mn-co-work__shot"><Image alt={`The live ${w.name} site.`} height={750} loading="lazy" sizes="(max-width: 767px) 80vw, 19vw" src={w.src} width={1200} /></span><span className="mn-co-work__name">{w.name} <span aria-hidden="true">→</span></span></Link></li>)}</ul></Container></section></Panel>
-    <Panel><section className="mn-corporate-close mn-environment-dark mn-co-close" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Grid><p className="mn-kicker">Corporate Discipline × Creative Ambition</p><div><h2>Credible in the room. Capable beyond expectation.</h2><p>Bring the objective. We’ll help determine what needs to exist around it.</p><div><SectionLink href="/start">Start a conversation</SectionLink><SectionLink href="/approach">See the approach</SectionLink></div></div></Grid></Container></section></Panel>
+    <Panel><ClosingScene context="Begin" kicker="Corporate Discipline × Creative Ambition" title="Credible in the room. Capable beyond expectation." lead="Bring the objective. We’ll help determine what needs to exist around it." primary={{ href: "/start", label: "Start a conversation" }} links={[{ href: "/approach", label: "See the approach" }, { href: "/work", label: "See the work" }]} /></Panel>
     </HorizontalRail>
   </div>;
 }

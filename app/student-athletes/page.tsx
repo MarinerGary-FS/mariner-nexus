@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/foundation/Container";
-import { MarkClip } from "@/components/motion/MarkClip";
 import { ProjectIdentityBoundary } from "@/components/work/ProjectIdentityBoundary";
 import { SiteWalk } from "@/components/work/SiteWalk";
 import { getPublishedProject } from "@/content/projects";
 import { clientFontVariables } from "@/lib/client-fonts";
 import { createMetadata } from "@/lib/seo";
+import { ClosingScene } from "@/components/corporate/ClosingScene";
 
 /* DEC-059: student-athlete recruiting sites, approved by Leo 2026-12-08 from the doc
    "Student-athlete sites: proposed page". Jacob Mariner's live site is the only proof. */
@@ -62,11 +62,6 @@ export default function StudentAthletesPage() {
       <div><p>We don’t invent statistics, round up results or present self-reported facts as verified. A great site helps a coach see the athlete clearly. It does not guarantee an offer, a roster spot or a scholarship.</p><p>Contact runs through a parent or guardian, and we leave out home addresses, schedules and other details that would locate the athlete.</p></div>
     </div></Container></section>
 
-    <section aria-labelledby="sa-close" className="mn-corporate-close mn-environment-dark mn-sa-close" data-navigation-context="Begin"><Container>
-      <MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" />
-      <h2 id="sa-close">Have a student athlete who deserves a page like this?</h2>
-      <p>Tell us about the athlete and we’ll set up a consultation.</p>
-      <Link className="mn-sa-cta" href="/start?for=student-athlete">Request a consultation <span aria-hidden="true">→</span></Link>
-    </Container></section>
+    <ClosingScene id="sa-close" context="Begin" kicker="Student-athlete sites" title="Have a student athlete who deserves a page like this?" lead="Tell us about the athlete and we’ll set up a consultation." primary={{ href: "/start?for=student-athlete", label: "Request a consultation" }} links={[{ href: "/work/jacob-mariner", label: "See Jacob’s record" }]} />
   </div>;
 }

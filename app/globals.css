@@ -8653,3 +8653,34 @@ body:has(.foundation-preview) > footer {
   .mn-hz[data-wide="true"] .mn-capability-systems-map summary { font-size: min(3.5rem, 7svh); }
   .mn-hz[data-wide="true"] .mn-cap-map .mn-mariner-thread { display: none; }
 }
+
+/* ── DEC-073: one closing scene on every page ──────────────────────────────
+   The mark at full presence beside the words; kicker, headline, lead, one filled action, quiet links. */
+.mn-closing { padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--mn-env-canvas); color: var(--mn-ink-primary); }
+.mn-closing.mn-environment-dark { background: var(--mn-env-depth); color: var(--mn-ink-inverse); }
+.mn-closing.mn-environment-silver { background: var(--mn-env-subtle); }
+.mn-closing__inner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+.mn-closing .mn-closing__mark { width: min(64vw, 17rem); margin: 0; justify-self: center; }
+.mn-closing__copy { max-width: 40rem; }
+.mn-closing h2 { margin-top: 1rem; max-width: 18ch; font-size: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); font-weight: 560; letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
+.mn-closing__lead { margin-top: 1.25rem; max-width: 34ch; color: var(--mn-ink-secondary); font-size: var(--mn-type-lead); line-height: 1.5; }
+.mn-closing__actions { display: flex; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.mn-closing__primary { display: inline-flex; min-width: min(100%, 17rem); min-height: 3.5rem; padding-inline: 1.4rem; align-items: center; justify-content: space-between; gap: 1rem; border: 1px solid var(--mn-ink-primary); color: var(--mn-env-canvas); background: var(--mn-ink-primary); font-size: 0.95rem; font-weight: 680; transition: border-color var(--mn-transition), color var(--mn-transition), background-color var(--mn-transition); }
+.mn-environment-dark .mn-closing__primary { color: var(--mn-env-depth); }
+.mn-closing__primary:hover { border-color: var(--mn-signal-active); color: var(--mn-signal-on-active); background: var(--mn-signal-active); }
+.mn-closing__primary:focus-visible { outline: 3px solid var(--mn-signal); outline-offset: 4px; }
+.mn-closing__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.mn-closing__note { display: block; margin-top: 1rem; color: var(--mn-ink-muted); font-size: 0.875rem; line-height: 1.5; }
+@media (min-width: 64rem) {
+  .mn-closing__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 7rem); }
+  .mn-closing .mn-closing__mark { width: min(100%, 28rem); }
+}
+/* In the sideways view the scene fills one screen: mark as tall as the room allows, headline capped by height. */
+.mn-hz[data-wide="true"] .mn-hz__panel > .mn-closing { justify-content: center; }
+.mn-hz[data-wide="true"] .mn-closing .mn-closing__mark { width: min(100%, 30rem, calc(100svh - var(--mn-hz-top) - var(--mn-hz-pad-top) - var(--mn-hz-pad-bottom) - 2rem)); }
+.mn-hz[data-wide="true"] .mn-closing h2 { font-size: min(4.25rem, 4.2vw, 8.5svh); }
+.mn-hz[data-wide="true"] .mn-closing__lead { font-size: clamp(1.0625rem, 3svh, 1.35rem); }
+/* The renders leave wide margins around the object: scale the object up inside its box so it reads at full presence. */
+.mn-closing .mn-closing__mark img,
+.mn-closing .mn-closing__mark canvas { transform: scale(1.38); }
+.mn-closing .mn-closing__mark { -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%); mask-image: radial-gradient(closest-side, #000 88%, transparent 100%); }

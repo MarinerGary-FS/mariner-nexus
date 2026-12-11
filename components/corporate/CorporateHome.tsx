@@ -3,6 +3,7 @@ import { Grid } from "@/components/foundation/Grid";
 import { MarkClip } from "@/components/motion/MarkClip";
 import { SystemsFilm } from "@/components/systems/SystemsFilm";
 import { NexusExperience } from "@/components/nexus/NexusExperience";
+import { ClosingScene, CLOSING_PRIMARY } from "@/components/corporate/ClosingScene";
 import { TrackedStartLink } from "@/components/inquiry/TrackedStartLink";
 import { WhatAreYouBuilding } from "@/components/home/WhatAreYouBuilding";
 import { DisciplineTrack } from "@/components/home/DisciplineTrack";
@@ -86,22 +87,16 @@ export default function CorporateHome() {
       </Panel>
 
       <Panel>
-      <section className="mn-home-release-conversion" data-navigation-context="Corporate">
-        <Container>
-          <MarkClip className="mn-mark-close" clip="close-light" mode="scrub" />
-          <Grid>
-            <p className="mn-kicker">Possibility</p>
-            <div className="mn-release-question">
-              <h2>What could yours become?</h2>
-            </div>
-            <div className="mn-release-decision">
-              <p>Bring us the objective. We’ll help determine what needs to exist around it.</p>
-              <TrackedStartLink source="final_conversion">Start a Project <span aria-hidden="true">→</span></TrackedStartLink>
-              <small>You do not need to have the solution figured out.</small>
-            </div>
-          </Grid>
-        </Container>
-      </section>
+      <ClosingScene
+        context="Corporate"
+        tone="light"
+        kicker="Possibility"
+        title="What could yours become?"
+        lead="Bring us the objective. We’ll help determine what needs to exist around it."
+        primary={<TrackedStartLink className={CLOSING_PRIMARY} source="final_conversion">Start a Project <span aria-hidden="true">→</span></TrackedStartLink>}
+        links={[{ href: "/work", label: "See the work" }, { href: "/approach", label: "Understand the approach" }]}
+        note="You do not need to have the solution figured out."
+      />
       </Panel>
       </HorizontalRail>
     </div>

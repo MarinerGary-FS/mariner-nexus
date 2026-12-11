@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/foundation/Container";
 import { WorkShowcase, type WorkChapter } from "@/components/work/WorkShowcase";
 import { clientFontVariables } from "@/lib/client-fonts";
 import { workIndexProjects } from "@/content/projects";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
-import { MarkClip } from "@/components/motion/MarkClip";
 import { WorkIntro } from "@/components/work/WorkIntro";
+import { ClosingScene } from "@/components/corporate/ClosingScene";
 
 export const metadata: Metadata = createMetadata({ title: "Work", description: "See selected Mariner Nexus work, understand the transformation behind it, and experience the finished project live.", path: "/work", image: "/og/work", imageAlt: "Mariner Nexus selected work: transformation made visible." });
 
@@ -54,6 +52,6 @@ export default function WorkPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(workListJsonLd) }} />
     <WorkIntro />
     <section aria-label="Selected work" className="mn-work-projects" data-navigation-context="Work"><WorkShowcase afterIntro chapters={chapters} /></section>
-    <section className="mn-work-close" data-navigation-context="Begin"><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Container><p>Different identities. Different objectives. One standard of rigor.</p><div><Link href="/approach">Explore Approach</Link><Link href="/student-athletes">Student-athlete sites</Link><Link href="/start">Start a Project</Link></div></Container></section>
+    <ClosingScene context="Begin" kicker="One standard" title="Different identities. One standard of rigor." lead="Every client gets a world of its own, built around its objective. Bring us yours." primary={{ href: "/start", label: "Start a Project" }} links={[{ href: "/approach", label: "Explore the approach" }, { href: "/student-athletes", label: "Student-athlete sites" }]} />
   </div>;
 }

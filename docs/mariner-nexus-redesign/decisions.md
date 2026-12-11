@@ -504,3 +504,10 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Approach: the existing assembly film (DEC-062) is a held scene driven by the row's progress; one step on stage at a time beside the mark as it assembles.
 - Company: intro, leadership (founder photo), philosophy, operating model, the five worlds, and the close as panels.
 - Checks: no text crosses the strip or bar at 1288×718, 1280×800, 1440×900 and 1920×1080; axe clean in both themes at every stop; keyboard focus brings every item on stage.
+
+## DEC-073 — One closing scene on every page (2026-12-11)
+
+- **Context:** Leo flagged that the closing screens were not uniform: the mark was large on Work and small on the Homepage, Approach and Company, and the words were laid out differently on each.
+- **Decision:** A shared `ClosingScene` component (components/corporate/ClosingScene.tsx) now closes the Homepage, Capabilities, Approach, Company, Work and Student-athletes. Each close has the same layout: the mark at full presence beside the words, then a kicker, a headline, a lead, one filled primary action, quiet secondary links and an optional note. On phones the mark sits above the words. Pages differ only in tone (dark, silver or light) and copy.
+- **Details:** The object is scaled 1.38× inside its masked box, because the renders leave wide margins. In the sideways view the headline is capped by viewport height. The homepage keeps `TrackedStartLink source="final_conversion"`. Copy is unchanged, except the Work close ("Different identities. One standard of rigor.") and a shortened Capabilities lead.
+- **Checks:** fit is clear at four sizes; axe is clean in both themes, vertical and sideways (except the known seam); phones show no overflow.

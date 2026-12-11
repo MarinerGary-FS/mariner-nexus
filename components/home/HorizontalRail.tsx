@@ -25,9 +25,9 @@ const WIDE = "(min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-mo
 const RISE = [
   ".mn-home-arrival-title", ".mn-home-arrival-intro", ".mn-wayb__ask", ".mn-wayb__panel", ".mn-dtrack__intro", ".mn-dtrack__text",
   ".mn-dtrack__end > div", ".mn-systems-descent-heading", ".mn-systems-descent .mn-grid > p", ".mn-nexus-heading", ".mn-nexus-intro",
-  ".mn-home-release-conversion .mn-kicker", ".mn-release-question", ".mn-release-decision",
+  ".mn-closing__copy > *", // closing scenes on every page (DEC-073)
   // Subpages (DEC-072)
-  ".mn-page-intro .mn-grid > div", ".mn-corporate-close .mn-grid > *", ".mn-capability-systems-map", ".mn-co-founder__copy",
+  ".mn-page-intro .mn-grid > div", ".mn-capability-systems-map", ".mn-co-founder__copy",
   ".mn-company-principles .mn-grid > div", ".mn-co-model > .mn-container > .mn-kicker", ".mn-co-model li", ".mn-co-work__head", ".mn-co-work li",
 ].join(",");
 const LIT = [".mn-dtrack__render", ".mn-mark-close", ".mn-co-founder__photo"].join(",");
