@@ -6,6 +6,7 @@ import { Grid } from "@/components/foundation/Grid";
 import { SectionLink } from "@/components/corporate/SectionLink";
 import { createMetadata } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
+import { HorizontalRail, Panel } from "@/components/home/HorizontalRail";
 
 export const metadata: Metadata = createMetadata({ title: "Company", description: "Mariner Nexus brings strategy, experience, systems, and intelligence together around the objective they are meant to serve.", path: "/company" });
 
@@ -28,9 +29,9 @@ const work = [
 
 export default function CompanyPage() {
   return <div className="mn-corporate-page mn-environment-light mn-co">
-    <section className="mn-page-intro" data-navigation-context="Company"><Container><Grid><div><div className="mn-signal-line" /><p className="mn-kicker">Company</p><h1>Built for the space between disciplines.</h1></div><div><p>Mariner Nexus exists because strategy, experience, systems, and intelligence are too often treated as separate conversations.</p><p>We bring them together around the objective they are meant to serve.</p></div></Grid></Container></section>
-
-    <section aria-labelledby="co-founder" className="mn-co-founder"><Container><div className="mn-co-founder__grid">
+    <HorizontalRail labels={["Company", "Leadership", "Philosophy", "Model", "The work", "Begin"]} movements={["Company", "Who leads it", "What we believe", "How we work", "Five worlds", "Bring the objective"]}>
+    <Panel><section className="mn-page-intro" data-navigation-context="Company"><Container><Grid><div><div className="mn-signal-line" /><p className="mn-kicker">Company</p><h1>Built for the space between disciplines.</h1></div><div><p>Mariner Nexus exists because strategy, experience, systems, and intelligence are too often treated as separate conversations.</p><p>We bring them together around the objective they are meant to serve.</p></div></Grid></Container></section></Panel>
+    <Panel><section aria-labelledby="co-founder" className="mn-co-founder"><Container><div className="mn-co-founder__grid">
       <figure className="mn-co-founder__photo" data-photo={FOUNDER_PHOTO ? "true" : "false"}>
         {FOUNDER_PHOTO ? <Image alt="Gary Mariner, founder of Mariner Nexus." height={FOUNDER_PHOTO.height} priority sizes="(max-width: 1023px) 90vw, 40vw" src={FOUNDER_PHOTO.src} width={FOUNDER_PHOTO.width} /> : <Image alt="" aria-hidden="true" height={900} priority sizes="(max-width: 1023px) 80vw, 36vw" src="/disciplines/all.webp" width={900} />}
       </figure>
@@ -41,14 +42,11 @@ export default function CompanyPage() {
         <p>The company does not manufacture scale. It builds trust through clarity, method, adaptability, and the quality of the work itself.</p>
         <div className="mn-co-founder__links"><Link href="/work/gary-mariner">See Gary’s own transformation record <span aria-hidden="true">→</span></Link></div>
       </div>
-    </div></Container></section>
-
-    <section className="mn-company-principles"><Container><Grid><div><p className="mn-kicker">Philosophy</p><h2>Business before interface.</h2></div><div><p>Digital work should strengthen how an organization presents itself, engages people, and operates. It should not begin with a predetermined product or technical preference.</p><blockquote>“We don’t build digital experiences in isolation. We build them around the business they are meant to serve.”</blockquote></div></Grid></Container></section>
-
-    <section aria-labelledby="co-model" className="mn-co-model"><Container><p className="mn-kicker">Operating model</p><h2 className="mn-sr-only" id="co-model">Operating model</h2><ol>{model.map((m) => <li key={m.n}><Image alt="" aria-hidden="true" height={900} loading="lazy" sizes="(max-width: 767px) 60vw, 22vw" src={`/disciplines/${m.img}.webp`} width={900} /><span>{m.n}</span><h3>{m.t}</h3><p>{m.d}</p></li>)}</ol></Container></section>
-
-    <section aria-labelledby="co-work" className="mn-co-work"><Container><div className="mn-co-work__head"><p className="mn-kicker">The work</p><h2 id="co-work">Five clients. Five different worlds.</h2><Link href="/work">Explore Work <span aria-hidden="true">→</span></Link></div><ul>{work.map((w) => <li key={w.slug}><Link href={`/work/${w.slug}`}><span className="mn-co-work__shot"><Image alt={`The live ${w.name} site.`} height={750} loading="lazy" sizes="(max-width: 767px) 80vw, 19vw" src={w.src} width={1200} /></span><span className="mn-co-work__name">{w.name} <span aria-hidden="true">→</span></span></Link></li>)}</ul></Container></section>
-
-    <section className="mn-corporate-close mn-environment-dark mn-co-close" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Grid><p className="mn-kicker">Corporate Discipline × Creative Ambition</p><div><h2>Credible in the room. Capable beyond expectation.</h2><p>Bring the objective. We’ll help determine what needs to exist around it.</p><div><SectionLink href="/start">Start a conversation</SectionLink><SectionLink href="/approach">See the approach</SectionLink></div></div></Grid></Container></section>
+    </div></Container></section></Panel>
+    <Panel><section className="mn-company-principles"><Container><Grid><div><p className="mn-kicker">Philosophy</p><h2>Business before interface.</h2></div><div><p>Digital work should strengthen how an organization presents itself, engages people, and operates. It should not begin with a predetermined product or technical preference.</p><blockquote>“We don’t build digital experiences in isolation. We build them around the business they are meant to serve.”</blockquote></div></Grid></Container></section></Panel>
+    <Panel><section aria-labelledby="co-model" className="mn-co-model"><Container><p className="mn-kicker">Operating model</p><h2 className="mn-sr-only" id="co-model">Operating model</h2><ol>{model.map((m) => <li key={m.n}><Image alt="" aria-hidden="true" height={900} loading="lazy" sizes="(max-width: 767px) 60vw, 22vw" src={`/disciplines/${m.img}.webp`} width={900} /><span>{m.n}</span><h3>{m.t}</h3><p>{m.d}</p></li>)}</ol></Container></section></Panel>
+    <Panel><section aria-labelledby="co-work" className="mn-co-work"><Container><div className="mn-co-work__head"><p className="mn-kicker">The work</p><h2 id="co-work">Five clients. Five different worlds.</h2><Link href="/work">Explore Work <span aria-hidden="true">→</span></Link></div><ul>{work.map((w) => <li key={w.slug}><Link href={`/work/${w.slug}`}><span className="mn-co-work__shot"><Image alt={`The live ${w.name} site.`} height={750} loading="lazy" sizes="(max-width: 767px) 80vw, 19vw" src={w.src} width={1200} /></span><span className="mn-co-work__name">{w.name} <span aria-hidden="true">→</span></span></Link></li>)}</ul></Container></section></Panel>
+    <Panel><section className="mn-corporate-close mn-environment-dark mn-co-close" data-navigation-context="Begin"><Container><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Grid><p className="mn-kicker">Corporate Discipline × Creative Ambition</p><div><h2>Credible in the room. Capable beyond expectation.</h2><p>Bring the objective. We’ll help determine what needs to exist around it.</p><div><SectionLink href="/start">Start a conversation</SectionLink><SectionLink href="/approach">See the approach</SectionLink></div></div></Grid></Container></section></Panel>
+    </HorizontalRail>
   </div>;
 }

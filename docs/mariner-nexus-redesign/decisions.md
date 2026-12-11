@@ -495,3 +495,12 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - Every panel keeps clear room under the scene strip and above the position bar; big type is capped by screen height as well as width. Checked with a fit script at 1288×718, 1280×800, 1440×900 and 1920×1080: no text crosses into the strip or the bar.
 - Legibility: in the sideways view the scene strip, kickers, captions, film step numbers and Nexus labels are at least 13px (most 14px) and quiet text is brighter. The Nexus is no longer shrunk (it was at 74%); it now sits beside its question at full size.
 - axe is clean in both themes, and the stage containers clip rather than hide, so focusing an item can't shift them.
+
+## DEC-072 — Capabilities, Approach and Company as sideways scenes (preview)
+
+- Date: 2026-12-11. After the homepage release Leo asked for the same treatment on Capabilities, Approach and Company. Records, Work and Start stay vertical, per the earlier feedback.
+- All three pages use the homepage's HorizontalRail on wide screens (same scene strip, position bar, scroll-tied motion, room above and below, legibility floor). Phones, short screens and reduced motion keep the vertical pages unchanged.
+- Capabilities: intro, then the four disciplines as one held scene on the graphite stage: the mark builds part by part (shared LayeredMark component), the words and three outcomes on the left, the proof from a live record on the right. Then the information map, open as its own scene, and the close.
+- Approach: the existing assembly film (DEC-062) is a held scene driven by the row's progress; one step on stage at a time beside the mark as it assembles.
+- Company: intro, leadership (founder photo), philosophy, operating model, the five worlds, and the close as panels.
+- Checks: no text crosses the strip or bar at 1288×718, 1280×800, 1440×900 and 1920×1080; axe clean in both themes at every stop; keyboard focus brings every item on stage.

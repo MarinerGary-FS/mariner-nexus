@@ -8,6 +8,7 @@ import { disciplines } from "@/content/disciplines";
 import { createMetadata } from "@/lib/seo";
 import { MarkClip } from "@/components/motion/MarkClip";
 import { CapabilityScenes, type CapabilityScene } from "@/components/capabilities/CapabilityScenes";
+import { HorizontalRail, Panel } from "@/components/home/HorizontalRail";
 
 const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
 
@@ -24,8 +25,11 @@ export const metadata: Metadata = createMetadata({ title: "Capabilities", descri
 
 export default function CapabilitiesPage() {
   return <div className="mn-corporate-page mn-environment-light">
-    <section className="mn-page-intro" data-navigation-context="Experience"><Container><Grid><div><div className="mn-signal-line" /><p className="mn-kicker">Capabilities</p><h1>Strategy. Experience. Systems. Intelligence.</h1></div><div><p>Mariner Nexus combines four disciplines to create connected digital environments that strengthen how organizations present themselves, engage people, operate, and use information.</p><p>A new website—or an intelligence layer—is not always the answer. The work begins by determining what needs to exist.</p></div></Grid></Container></section>
-    <section aria-label="The four disciplines" className="mn-capability-sequence mn-cap-sequence" data-navigation-context="Systems"><Container><CapabilityScenes scenes={scenes} /><CapabilitySystemsMap /><MarinerThread label="Strategy shapes Experience, Systems, and Intelligence as one connected response" nodes={4} /></Container></section>
-    <section className="mn-corporate-close mn-environment-dark" data-navigation-context="Approach"><Container><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Grid><p className="mn-kicker">The relationship</p><div><h2>The disciplines move together.</h2><p>Strategy shapes Experience, Systems, and Intelligence. Each layer informs the others. The result is one connected operation designed around the objective—not a stack of disconnected services.</p><div><SectionLink href="/approach">Understand the approach</SectionLink><SectionLink href="/student-athletes">Student-athlete sites</SectionLink><SectionLink href="/start">Bring us the objective</SectionLink></div></div></Grid></Container></section>
+    <HorizontalRail labels={["Capabilities", "The four", "Information", "Together"]} movements={["Capabilities", "Four parts of one mark", "From input to action", "One connected response"]}>
+    <Panel><section className="mn-page-intro" data-navigation-context="Experience"><Container><Grid><div><div className="mn-signal-line" /><p className="mn-kicker">Capabilities</p><h1>Strategy. Experience. Systems. Intelligence.</h1></div><div><p>Mariner Nexus combines four disciplines to create connected digital environments that strengthen how organizations present themselves, engage people, operate, and use information.</p><p>A new website—or an intelligence layer—is not always the answer. The work begins by determining what needs to exist.</p></div></Grid></Container></section></Panel>
+    <Panel hold><section aria-label="The four disciplines" className="mn-capability-sequence mn-cap-sequence" data-navigation-context="Systems"><Container><CapabilityScenes scenes={scenes} /></Container></section></Panel>
+    <Panel><section aria-label="From input to useful action" className="mn-capability-sequence mn-cap-map" data-navigation-context="Systems"><Container><CapabilitySystemsMap /><MarinerThread label="Strategy shapes Experience, Systems, and Intelligence as one connected response" nodes={4} /></Container></section></Panel>
+    <Panel><section className="mn-corporate-close mn-environment-dark" data-navigation-context="Approach"><Container><MarkClip className="mn-mark-close" clip="close-dark" mode="scrub" /><Grid><p className="mn-kicker">The relationship</p><div><h2>The disciplines move together.</h2><p>Strategy shapes Experience, Systems, and Intelligence. Each layer informs the others. The result is one connected operation designed around the objective—not a stack of disconnected services.</p><div><SectionLink href="/approach">Understand the approach</SectionLink><SectionLink href="/student-athletes">Student-athlete sites</SectionLink><SectionLink href="/start">Bring us the objective</SectionLink></div></div></Grid></Container></section></Panel>
+    </HorizontalRail>
   </div>;
 }

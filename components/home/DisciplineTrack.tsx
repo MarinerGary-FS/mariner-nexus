@@ -1,10 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { disciplines } from "@/content/disciplines";
+import { LayeredMark } from "@/components/motion/LayeredMark";
 
 /*
  * ML-04F — The four disciplines move sideways (DEC-068, prototype for Leo).
@@ -118,16 +118,7 @@ export function DisciplineTrack({ inline = false }: { inline?: boolean }) {
             </div>
           </div>
         </div>
-        {inline && (
-          <div aria-hidden="true" className="mn-dtrack__mark">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="" decoding="async" loading="lazy" src="/disciplines/layers/base.webp" />
-            {[...disciplines.map((d) => d.id), "all"].map((id, index) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img alt="" data-layer={index + 1} decoding="async" key={id} loading="lazy" src={`/disciplines/layers/${id}.webp`} style={{ "--i": index + 1 } as CSSProperties} />
-            ))}
-          </div>
-        )}
+        {inline && <LayeredMark className="mn-dtrack__mark" layers={[...disciplines.map((d) => d.id), "all"]} />}
         {wide && <ol aria-hidden="true" className="mn-dtrack__dots">{disciplines.map((d, i) => <li data-on={i < step || (i === 0 && step === 0) ? "true" : "false"} key={d.id}>{d.name}</li>)}</ol>}
       </div>
     </section>

@@ -46,6 +46,17 @@ export function ApproachFilm({ steps }: { steps: ApproachStep[] }) {
     // Progress runs from the first step reaching the stage line to the last step reaching it.
     const update = () => {
       raf = null;
+      // DEC-072: in the sideways view the row's progress drives the film directly.
+      const held = root.dataset.hzProgress;
+      if (held !== undefined) {
+        const s = Math.min(items.length - 0.001, Number(held) * items.length);
+        const at = Math.floor(s);
+        setActive(at);
+        root.dataset.hzAct = steps[at]?.title ?? "";
+        draw(Math.min(FRAMES - 1, Math.max(0, Math.round((s + 0.85) * (FRAMES / items.length) - 1))));
+        return;
+      }
+      delete root.dataset.hzAct;
       const line = window.innerHeight * 0.55;
       const tops = items.map((el) => el.getBoundingClientRect().top + Math.min(el.offsetHeight / 2, window.innerHeight * 0.12));
       let step = 0;
@@ -59,14 +70,27 @@ export function ApproachFilm({ steps }: { steps: ApproachStep[] }) {
       draw(index);
     };
     const onScroll = () => { if (raf === null) raf = requestAnimationFrame(update); };
+    const watch = new MutationObserver(onScroll);
+    watch.observe(root, { attributes: true, attributeFilter: ["data-hz-progress"] });
+    const onFocus = (event: FocusEvent) => {
+      const item = (event.target as HTMLElement).closest<HTMLElement>("[data-step]");
+      const panel = root.closest<HTMLElement>('[data-hz-panel="hold"]');
+      const rail = root.closest<HTMLElement>('.mn-hz[data-wide="true"]');
+      if (!item || !panel || !rail) return;
+      const span = panel.offsetWidth - window.innerWidth;
+      const top = rail.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + panel.offsetLeft + (span * (Number(item.dataset.step) + 0.5)) / items.length, behavior: "instant" as ScrollBehavior });
+      event.stopPropagation();
+    };
+    root.addEventListener("focusin", onFocus);
     const start = () => { setEnhanced(true); update(); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll); };
     if (images[0].complete) start(); else images[0].addEventListener("load", start, { once: true });
     images.forEach((im) => im.addEventListener("load", () => { if (raf === null) raf = requestAnimationFrame(update); }, { once: true }));
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf !== null) cancelAnimationFrame(raf); };
-  }, []);
+    return () => { watch.disconnect(); root.removeEventListener("focusin", onFocus); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf !== null) cancelAnimationFrame(raf); };
+  }, [steps]);
 
   return (
-    <div className="mn-approach-film" data-enhanced={enhanced} ref={rootRef}>
+    <div className="mn-approach-film" data-hz-scene data-enhanced={enhanced} ref={rootRef}>
       <div aria-hidden="true" className="mn-approach-film__stage">
         <div className="mn-approach-film__mark">
           {/* eslint-disable-next-line @next/next/no-img-element */}

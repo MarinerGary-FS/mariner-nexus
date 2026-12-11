@@ -26,8 +26,11 @@ const RISE = [
   ".mn-home-arrival-title", ".mn-home-arrival-intro", ".mn-wayb__ask", ".mn-wayb__panel", ".mn-dtrack__intro", ".mn-dtrack__text",
   ".mn-dtrack__end > div", ".mn-systems-descent-heading", ".mn-systems-descent .mn-grid > p", ".mn-nexus-heading", ".mn-nexus-intro",
   ".mn-home-release-conversion .mn-kicker", ".mn-release-question", ".mn-release-decision",
+  // Subpages (DEC-072)
+  ".mn-page-intro .mn-grid > div", ".mn-corporate-close .mn-grid > *", ".mn-capability-systems-map", ".mn-co-founder__copy",
+  ".mn-company-principles .mn-grid > div", ".mn-co-model > .mn-container > .mn-kicker", ".mn-co-model li", ".mn-co-work__head", ".mn-co-work li",
 ].join(",");
-const LIT = [".mn-dtrack__render", ".mn-mark-close"].join(",");
+const LIT = [".mn-dtrack__render", ".mn-mark-close", ".mn-co-founder__photo"].join(",");
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
