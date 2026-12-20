@@ -11,7 +11,7 @@ import { recordOffers } from "@/lib/record-offers";
  * ML-04D — "What are you building?" (DEC-067).
  * One question near the top of the homepage. Each answer brings forward the client we built that for, in their own
  * colours with their live site shown whole, and opens Start already filled in. It replaces the Recognition list and
- * the Range of Worlds: the same five worlds, now chosen by the visitor. It never blocks the page: skip it and scroll on.
+ * the Range of Worlds: the same worlds, now chosen by the visitor. It never blocks the page: skip it and scroll on.
  * Tabs follow the WAI-ARIA pattern (arrow keys, Home, End); on touch screens the panel also swipes.
  */
 
@@ -21,6 +21,9 @@ const answers: { id: string; answer: string }[] = [
   { id: "gary-mariner", answer: "My professional presence" },
   { id: "serene-origins", answer: "A product launch" },
   { id: "undugu", answer: "A nonprofit or movement" },
+  { id: "mariner-tri-state", answer: "A service business" },
+  { id: "living-memory", answer: "An original platform" },
+  { id: "the-mans-bible", answer: "A private community" },
 ];
 
 export function WhatAreYouBuilding() {

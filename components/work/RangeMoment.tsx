@@ -9,6 +9,9 @@ export const worlds = [
   { id: "serene-origins", name: "Serene Origins", signal: "Botanical blend · Ingredient clarity", image: "/case-studies/serene-origins/card-2612.webp", bg: "#e8eddf", fg: "#25382b", accent: "#4c5f40" },
   { id: "awakening", name: "Awakening", signal: "Retreat · Immersion · Possibility", image: "/case-studies/althea-awakening-conference/card-2612.webp", bg: "#f1e7ed", fg: "#2e1d31", accent: "#6b4a6c" },
   { id: "gary-mariner", name: "Gary Mariner", signal: "Leadership · Professional identity", image: "/case-studies/gary-mariner-ii/card-2612.webp", bg: "#05070a", fg: "#f3f1ec", accent: "#9db0ff" },
+  { id: "mariner-tri-state", name: "Mariner Tri-State Limousine", signal: "Funeral livery · Family-owned · Brooklyn", image: "/case-studies/mariner-tri-state/card-2612.webp", bg: "#102a23", fg: "#faf8f3", accent: "#c9b98f" },
+  { id: "living-memory", name: "Living Memory", signal: "Original platform · Patented world map", image: "/case-studies/living-memory/card-2612.webp", bg: "#06090d", fg: "#f4f1ea", accent: "#e5c682" },
+  { id: "the-mans-bible", name: "The Man’s Bible", signal: "Private platform · Personal authorship", image: "/case-studies/the-mans-bible/card-2612.webp", bg: "#f2ede4", fg: "#112323", accent: "#684015" },
 ];
 
 export function RangeMoment() {
