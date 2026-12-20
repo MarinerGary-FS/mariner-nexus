@@ -74,7 +74,7 @@ export function WorkIntro() {
         <div className="mn-work-aperture-copy">
           <p className="mn-kicker">Selected Work</p>
           <h1>The finished work gets the first word.</h1>
-          <p>Five clients. Five different worlds. Each one opens through the core of the mark.</p>
+          <p>Eight projects. Eight different worlds. Each one opens through the core of the mark.</p>
         </div>
         <div className="mn-work-aperture-object" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}

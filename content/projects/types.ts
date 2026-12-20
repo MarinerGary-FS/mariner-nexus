@@ -90,6 +90,8 @@ export type ProjectPresentation = {
   taxonomy?: string;
   heroSummary?: string;
   heroCta?: string;
+  /** When the live-site captures in this record were taken. */
+  capturedOn?: string;
 };
 
 export type IntelligenceArchitectureLayer = {

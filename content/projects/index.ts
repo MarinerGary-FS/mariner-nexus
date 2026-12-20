@@ -1,5 +1,8 @@
 import { awakeningProject } from "@/content/projects/awakening";
 import { garyMarinerProject } from "@/content/projects/gary-mariner";
+import { livingMemoryProject } from "@/content/projects/living-memory";
+import { marinerTriStateProject } from "@/content/projects/mariner-tri-state";
+import { theMansBibleProject } from "@/content/projects/the-mans-bible";
 import { jacobMarinerProject } from "@/content/projects/jacob-mariner";
 import { sereneOriginsProject } from "@/content/projects/serene-origins";
 import { unduguProject } from "@/content/projects/undugu";
@@ -145,6 +148,87 @@ export const projectRegistry = [
     },
     project: awakeningProject,
   },
+  {
+    slug: "mariner-tri-state",
+    name: "Mariner Tri-State Limousine",
+    liveUrl: "https://www.marinertristatelimousine.com/",
+    liveStatus: "live",
+    classification: "PUBLISHED",
+    publicDisplayAuthorization: "authorized",
+    caseStudyAuthorization: "authorized",
+    currentImplementationCredit: "verified",
+    experienceProfileId: marinerTriStateProject.experienceProfile.id,
+    narrativeAvailable: true,
+    metadataAvailable: true,
+    preview: {
+      eyebrow: "Funeral livery · Family-owned · Brooklyn",
+      headline: "Two audiences. One clear next step for each.",
+      summary: "A family funeral livery’s site, rebuilt so funeral directors can request vehicles in one step and families find calm guidance for the day.",
+      identity: marinerTriStateProject.visualIdentity,
+      experience: marinerTriStateProject.experienceProfile,
+    },
+    media: {
+      card: "/case-studies/mariner-tri-state/card-2612.webp",
+      desktop: "/case-studies/mariner-tri-state/live-desktop-2612.webp",
+      mobile: "/case-studies/mariner-tri-state/live-mobile-2612.webp",
+      og: "/case-studies/mariner-tri-state/og.webp",
+    },
+    project: marinerTriStateProject,
+  },
+  {
+    slug: "living-memory",
+    name: "Living Memory",
+    liveUrl: "https://thelivingmemory.com/",
+    liveStatus: "live",
+    classification: "PUBLISHED",
+    publicDisplayAuthorization: "authorized",
+    caseStudyAuthorization: "authorized",
+    currentImplementationCredit: "verified",
+    experienceProfileId: livingMemoryProject.experienceProfile.id,
+    narrativeAvailable: true,
+    metadataAvailable: true,
+    preview: {
+      eyebrow: "Original platform · Patented world map · Private beta",
+      headline: "A life, told on the map where it happened.",
+      summary: "An invitation-only platform where each story is pinned to its place and narrated in the voice of the person who lived it.",
+      identity: livingMemoryProject.visualIdentity,
+      experience: livingMemoryProject.experienceProfile,
+    },
+    media: {
+      card: "/case-studies/living-memory/card-2612.webp",
+      desktop: "/case-studies/living-memory/live-desktop-2612.webp",
+      mobile: "/case-studies/living-memory/live-mobile-2612.webp",
+      og: "/case-studies/living-memory/og.webp",
+    },
+    project: livingMemoryProject,
+  },
+  {
+    slug: "the-mans-bible",
+    name: "The Man’s Bible",
+    liveUrl: "https://themansbible.com/",
+    liveStatus: "live",
+    classification: "PUBLISHED",
+    publicDisplayAuthorization: "authorized",
+    caseStudyAuthorization: "authorized",
+    currentImplementationCredit: "verified",
+    experienceProfileId: theMansBibleProject.experienceProfile.id,
+    narrativeAvailable: true,
+    metadataAvailable: true,
+    preview: {
+      eyebrow: "Private platform · Personal authorship · Invitation-only beta",
+      headline: "Your life, in your words.",
+      summary: "A private record where a man writes what happened, sees how he changed, and chooses the principles worth passing on.",
+      identity: theMansBibleProject.visualIdentity,
+      experience: theMansBibleProject.experienceProfile,
+    },
+    media: {
+      card: "/case-studies/the-mans-bible/card-2612.webp",
+      desktop: "/case-studies/the-mans-bible/live-desktop-2612.webp",
+      mobile: "/case-studies/the-mans-bible/live-mobile-2612.webp",
+      og: "/case-studies/the-mans-bible/og.webp",
+    },
+    project: theMansBibleProject,
+  },
 ] satisfies ProjectRegistryEntry[];
 
 export const publishedProjects: ProjectRecord[] = projectRegistry.flatMap((entry) =>
@@ -156,9 +240,11 @@ export const publishedProjects: ProjectRecord[] = projectRegistry.flatMap((entry
     : [],
 );
 
+const workOrder = ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu", "mariner-tri-state", "living-memory", "the-mans-bible"];
+
 export const workIndexProjects = projectRegistry.filter(
   (entry) => entry.publicDisplayAuthorization === "authorized" && entry.project,
-).sort((a, b) => ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu"].indexOf(a.slug) - ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu"].indexOf(b.slug));
+).sort((a, b) => workOrder.indexOf(a.slug) - workOrder.indexOf(b.slug));
 
 export function getPublishedProject(slug: string) {
   return publishedProjects.find((project) => project.slug === slug);

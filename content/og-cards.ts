@@ -32,7 +32,7 @@ export const ogCards: Record<OgCardId, OgCard> = {
     brand: "MARINER NEXUS",
     eyebrow: "Selected Work",
     headline: "Transformation, made visible.",
-    architecture: "Five transformation records · Distinct worlds · One standard of rigor",
+    architecture: "Eight transformation records · Distinct worlds · One standard of rigor",
     supportingSentence: "Real digital systems shaped around the people, evidence, and objectives they are meant to serve.",
     index: "03",
   },

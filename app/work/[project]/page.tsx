@@ -54,13 +54,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {isJacob && project.intelligenceRecord ? <>
         <JacobBefore project={project} record={project.intelligenceRecord} />
         <JacobIdea project={project} record={project.intelligenceRecord} />
-        <JacobBuilt project={project} record={project.intelligenceRecord} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
+        <JacobBuilt project={project} record={project.intelligenceRecord} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn={project.presentation.capturedOn ?? "8 December 2026"} clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
         <JacobChanged project={project} record={project.intelligenceRecord} />
         <RecordOfferBlock slug={project.slug} />
       </> : <>
         <RecordBefore project={project} />
         <RecordIdea project={project} />
-        <RecordBuilt project={project} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn="8 December 2026" clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
+        <RecordBuilt project={project} walk={project.media.siteWalk ? <SiteWalk capture={project.media.siteWalk} capturedOn={project.presentation.capturedOn ?? "8 December 2026"} clientName={project.clientName} liveUrl={project.liveUrl} /> : null} />
         <RecordChanged project={project} />
         <RecordOfferBlock slug={project.slug} />
       </>}
