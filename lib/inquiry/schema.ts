@@ -40,7 +40,14 @@ function text(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function safeUrl(value: string) {
+/** Visitors type "example.com"; store it as a full URL instead of rejecting it. */
+export function normalizeWebsite(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed || /^[a-z][a-z\d+.-]*:/i.test(trimmed)) return trimmed;
+  return /^[^\s/]+\.[^\s/]{2,}(\/.*)?$/.test(trimmed) ? `https://${trimmed}` : trimmed;
+}
+
+export function safeUrl(value: string) {
   if (!value) return true;
   try {
     const url = new URL(value);
@@ -53,7 +60,7 @@ export function validateInquiry(value: unknown): { success: true; data: InquiryI
   const input = value as Record<string, unknown>;
   const data: InquiryInput = {
     name: text(input.name), organization: text(input.organization), email: text(input.email).toLowerCase(),
-    phone: text(input.phone), currentWebsite: text(input.currentWebsite), situation: text(input.situation) as InquirySituation,
+    phone: text(input.phone), currentWebsite: normalizeWebsite(text(input.currentWebsite)), situation: text(input.situation) as InquirySituation,
     objective: text(input.objective), success: text(input.success), references: text(input.references),
     timeline: text(input.timeline), additionalContext: text(input.additionalContext), website: text(input.website),
     startedAt: typeof input.startedAt === "number" ? input.startedAt : 0, submissionKey: text(input.submissionKey),
@@ -66,7 +73,7 @@ export function validateInquiry(value: unknown): { success: true; data: InquiryI
   if (!data.name) errors.name = "Enter your name.";
   if (!data.email) errors.email = "Enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = "Enter a valid email address.";
-  if (!safeUrl(data.currentWebsite)) errors.currentWebsite = "Use a complete http or https URL.";
+  if (!safeUrl(data.currentWebsite)) errors.currentWebsite = "Enter a web address, such as yoursite.com.";
   for (const [field, max] of Object.entries(limits) as [InquiryField, number][]) {
     const value = data[field];
     if (typeof value === "string" && value.length > max) errors[field] = `Keep this response under ${max} characters.`;

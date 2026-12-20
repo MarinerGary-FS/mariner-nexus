@@ -14,7 +14,7 @@ import { LayeredMark } from "@/components/motion/LayeredMark";
  */
 
 const BEATS = disciplines.length + 1;
-const WIDE = "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
+const WIDE = "(min-width: 68.75rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
 
 export function DisciplineTrack({ inline = false }: { inline?: boolean }) {
   const rootRef = useRef<HTMLElement>(null);

@@ -14,7 +14,8 @@ import { useEffect, useRef, useState } from "react";
  * Phones, short screens and reduced motion get the ordinary vertical page.
  */
 
-const WIDE = "(min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference)";
+// Same width as the side-by-side hero (68.75rem), and enough height that the chapter bar never covers the opening.
+const WIDE = "(min-width: 68.75rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
 
 /*
  * ML-05B — One film, not a feature inside a page (DEC-070). Every panel now shares the Systems film's grammar:
@@ -152,7 +153,35 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
       window.scrollTo({ top: top() + want, behavior: "instant" as ScrollBehavior });
       update();
     };
+    // In-page links (Explore, a shared #explore URL, browser Back) land on the panel that holds the target,
+    // because a vertical anchor scroll can't reach a sideways panel. Focus follows to the destination heading.
+    const goTo = (id: string, behavior: ScrollBehavior) => {
+      const target = id ? document.getElementById(id) : null;
+      const panel = target?.closest<HTMLElement>("[data-hz-panel]");
+      if (!target || !panel || !rail.contains(panel)) return false;
+      window.scrollTo({ top: top() + Math.min(travel, panel.offsetLeft), behavior });
+      const heading = target.querySelector<HTMLElement>("h1, h2") ?? target;
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+      const settle = () => { heading.focus({ preventScroll: true }); update(); };
+      if (behavior === "smooth") window.setTimeout(settle, 700); else settle();
+      return true;
+    };
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = link?.getAttribute("href")?.slice(1);
+      if (!link || !id || !goTo(decodeURIComponent(id), "smooth")) return;
+      event.preventDefault();
+      if (window.location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+    };
+    const onHash = () => { goTo(decodeURIComponent(window.location.hash.slice(1)), "instant" as ScrollBehavior); };
     size();
+    // A shared #link: the browser has already scrolled to the vertical position, so place the rail after load settles.
+    let arrival: number | undefined;
+    if (window.location.hash) { requestAnimationFrame(onHash); arrival = window.setTimeout(onHash, 450); }
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
     const resize = new ResizeObserver(size);
     resize.observe(rail);
     window.addEventListener("scroll", schedule, { passive: true });
@@ -164,6 +193,10 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", size);
       rail.removeEventListener("focusin", onFocus);
+      window.clearTimeout(arrival);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
       if (frame !== null) cancelAnimationFrame(frame);
     };
   }, [wide]);

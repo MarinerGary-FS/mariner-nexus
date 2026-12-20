@@ -34,7 +34,8 @@ export async function POST(request: NextRequest) {
   const result = validateInquiry(body);
   if (!result.success) return NextResponse.json({ ok: false, message: "Review the highlighted responses.", errors: result.errors }, { status: 400 });
   const now = Date.now();
-  if (result.data.website) return NextResponse.json({ ok: true }, { status: 202 });
+  // Spam trap: never report success without a saved record, in case a real browser filled the hidden field.
+  if (result.data.website) return NextResponse.json({ ok: false, message: "We could not send that inquiry. Please try again or email info@marinernexus.com." }, { status: 422 });
   if (!result.data.startedAt || now - result.data.startedAt < MIN_COMPLETION_MS) return NextResponse.json({ ok: false, message: "Please take a moment to review your inquiry, then try again." }, { status: 429 });
   const key = clientKey(request);
   if (limited(key, now)) return NextResponse.json({ ok: false, message: "We could not accept another inquiry from this connection yet. Please try later or email Mariner Nexus." }, { status: 429 });

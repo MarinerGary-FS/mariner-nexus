@@ -23,8 +23,11 @@ export async function submitInquiry(input: InquiryInput, dependencies: InquiryDe
   };
   try { await dependencies.persist(record); }
   catch { dependencies.log?.("inquiry_persistence_failed", { inquiryId: record.inquiryId, environment: record.environment }); throw new Error("persistence_failed"); }
-  let notification: "sent" | "failed" = "sent";
-  try { await dependencies.notify(record); }
+  let notification: "sent" | "skipped" | "failed" = "sent";
+  try {
+    const outcome = await dependencies.notify(record);
+    if (outcome && typeof outcome === "object" && "skipped" in outcome && outcome.skipped) notification = "skipped";
+  }
   catch { notification = "failed"; dependencies.log?.("inquiry_notification_failed", { inquiryId: record.inquiryId, environment: record.environment }); }
   dependencies.log?.("inquiry_persisted", { inquiryId: record.inquiryId, environment: record.environment, notification });
   return { inquiryId: record.inquiryId, notification };

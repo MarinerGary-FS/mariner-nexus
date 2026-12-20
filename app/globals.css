@@ -925,6 +925,7 @@
 /* ─── Mariner Nexus semantic foundation ───────────────────── */
 
 :root {
+  --mn-error: #9e3328;
   color-scheme: light;
 
   --mn-env-canvas: #f7f8f6;
@@ -997,6 +998,7 @@
 
 .mn-environment-dark {
   color: var(--mn-ink-inverse);
+  --mn-error: #ff9f95;
   background: var(--mn-env-depth);
   --mn-env-surface: #131a17;
   --mn-env-subtle: #18211d;
@@ -8250,6 +8252,7 @@ body:has(.foundation-preview) > footer {
   --mn-env-canvas: #101613; --mn-env-surface: #161e1a; --mn-env-subtle: #19221e; --mn-env-strong: #242b28;
   --mn-ink-primary: #eef2ef; --mn-ink-secondary: #b6c2bd; --mn-ink-muted: #9ba8a2;
   --mn-line-subtle: rgba(238, 245, 241, 0.12); --mn-line-strong: rgba(238, 245, 241, 0.26);
+  --mn-error: #ff9f95;
   --mn-signal-rest: #8fa79e; --mn-signal-active: #58d5b2; --mn-signal: #77e2c3; --mn-signal-settle: #17352c; --mn-signal-on-active: #08110e;
   --mn-shadow-float: 0 1.5rem 4rem rgba(0, 0, 0, 0.4);
 }

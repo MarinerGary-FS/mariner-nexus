@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { appendInquiry } from "./google";
 import { inquiryConfig } from "./config";
 import { notifyInquiry } from "./notification";
-import { inquiryColumns, inquiryRow, validateInquiry, type InquiryInput, type InquiryRecord } from "./schema";
+import { inquiryColumns, inquiryRow, normalizeWebsite, validateInquiry, type InquiryInput, type InquiryRecord } from "./schema";
 import { submitInquiry } from "./service";
 
 const input: InquiryInput = {
@@ -21,6 +21,12 @@ describe("inquiry validation", () => {
     expect(result.success).toBe(false);
     if (!result.success) expect(Object.keys(result.errors)).toEqual(expect.arrayContaining(["objective", "situation", "email", "currentWebsite", "success"]));
   });
+  it("accepts a bare domain and stores it as a full URL", () => {
+    const result = validateInquiry({ ...input, currentWebsite: "example.com/about" });
+    expect(result.success && result.data.currentWebsite).toBe("https://example.com/about");
+    expect(normalizeWebsite("not a site")).toBe("not a site");
+    expect(normalizeWebsite("http://example.com")).toBe("http://example.com");
+  });
   it("maps every operational Sheet column exactly once", () => expect(inquiryRow(record)).toHaveLength(inquiryColumns.length));
 });
 
@@ -29,6 +35,12 @@ describe("transaction ordering", () => {
     const order: string[] = [];
     const result = await submitInquiry(input, { environment: "preview", now: () => new Date("2026-08-22T12:00:00Z"), id: () => "12345678-rest", persist: async () => { order.push("persist"); }, notify: async () => { order.push("notify"); } });
     expect(order).toEqual(["persist", "notify"]); expect(result.inquiryId).toBe("MN-20260822-12345678");
+  });
+  it("records a disabled notification as skipped, not sent", async () => {
+    const log = vi.fn();
+    const result = await submitInquiry(input, { environment: "preview", persist: async () => {}, notify: async () => ({ skipped: true }), log });
+    expect(result.notification).toBe("skipped");
+    expect(log).toHaveBeenCalledWith("inquiry_persisted", expect.objectContaining({ notification: "skipped" }));
   });
   it("fails when Google persistence fails and never notifies", async () => {
     const notify = vi.fn();
