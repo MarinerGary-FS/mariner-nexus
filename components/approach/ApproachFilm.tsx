@@ -24,6 +24,7 @@ export function ApproachFilm({ steps }: { steps: ApproachStep[] }) {
     const canvas = canvasRef.current;
     if (!root || !canvas || !window.matchMedia(MOTION_QUERY).matches) return;
     const set: "d" | "m" = window.matchMedia("(min-width: 64rem)").matches ? "d" : "m";
+    const stacked = window.matchMedia("(max-width: 63.99rem)");
     const images: HTMLImageElement[] = [];
     for (let f = 1; f <= FRAMES; f += 1) { const im = new Image(); im.decoding = "async"; im.src = frameSrc(set, f); images.push(im); }
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
@@ -57,7 +58,8 @@ export function ApproachFilm({ steps }: { steps: ApproachStep[] }) {
         return;
       }
       delete root.dataset.hzAct;
-      const line = window.innerHeight * 0.55;
+      // Stacked layout: the mark holds the top half, so a step takes over as its words enter below it, not once they have passed under it.
+      const line = window.innerHeight * (stacked.matches ? 0.77 : 0.55);
       const tops = items.map((el) => el.getBoundingClientRect().top + Math.min(el.offsetHeight / 2, window.innerHeight * 0.12));
       let step = 0;
       tops.forEach((t, i) => { if (t <= line) step = i; });

@@ -516,3 +516,13 @@ Every record gains a **site walk** after its opening: the full-length capture of
 
 - **Context:** Leo approved showcasing Mariner Tri-State Limousine, Living Memory (its patent is his) and The Man's Bible (his own platform), released 2026-12-20 as records 06–08. On 2026-12-26 he agreed that Tri-State should lead Work.
 - **Decision:** Work order is Mariner Tri-State, Jacob Mariner, Awakening, GaryMariner.com, Serene Origins, Undugu, Living Memory, The Man's Bible. Record numbers follow Work order (DEC-065), so they run 01–08 in that order.
+
+## DEC-075 — Usability pass (2026-12-26)
+
+- **Context:** Leo asked for real usability problems to be fixed without changing the site's look or message. An audit of all 17 pages gave ten ranked findings; Leo approved items 1 to 9. Item 10 (re-compressing the light mark frames) was not approved, so `public/mark` is untouched.
+- **Start form:** the submit result sits with the buttons, so it is on screen when a send fails. Buttons stay focusable while sending. Continue moves focus to the first field with an error, and each error sits under its own field. Field lines and placeholders use darker palette colors. Copy, validation rules, the API and stored data are unchanged.
+- **Homepage:** the opening's Start a Project uses the closing scenes' filled button (`mn-closing__primary`), with the same words and order. Each end of the scene strip takes the tone of the panel under it, so it stays readable over the Systems film and at every seam.
+- **Approach on phones and tablets:** resting steps are at 80% opacity instead of 38% and 62%, and the reading line is lower (77% of the screen height instead of 55%), so a step lights while its words are visible. The frames and their pacing are unchanged; they start earlier along with the step.
+- **Touch and labels:** small links and buttons have 44px touch areas. Exceptions: the eight record markers on Work share the phone's width (38 × 44px at 375px), and the Nexus diagram labels on tablets sit closer than 44px. `--mn-type-caption` and the label sizes in use have a 13px floor.
+- **Menu:** the page behind the open menu no longer scrolls. The lock is on the root, because the root is what scrolls.
+- **Performance:** no new libraries, images or requests.

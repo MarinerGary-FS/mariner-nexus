@@ -54,7 +54,10 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
   const [wide, setWide] = useState(false);
   const [active, setActive] = useState(0);
   const [act, setAct] = useState<string | null>(null);
-  const [dark, setDark] = useState(false);
+  // The strip crosses two panels at every seam, so each end takes the tone of the panel under it.
+  const [darkStart, setDarkStart] = useState(false);
+  const [darkEnd, setDarkEnd] = useState(false);
+  const stripRef = useRef<HTMLParagraphElement>(null);
   const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -112,7 +115,14 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
         panel.querySelectorAll<HTMLElement>("[data-hz-scene]").forEach((el) => { el.dataset.hzProgress = (offset / span).toFixed(4); });
       });
       setActive(current);
-      setDark(tones[current] ?? false);
+      const toneUnder = (label: Element | undefined, fallback: number) => {
+        const at = label instanceof HTMLElement ? label.offsetLeft + label.offsetWidth / 2 + (stripRef.current?.offsetLeft ?? 0) : fallback;
+        let under = 0;
+        panels.forEach((panel, index) => { if (panel.offsetLeft <= x + at) under = index; });
+        return tones[under] ?? false;
+      };
+      setDarkStart(toneUnder(stripRef.current?.children[0], vw * 0.1));
+      setDarkEnd(toneUnder(stripRef.current?.children[1], vw * 0.9));
       if (barRef.current) barRef.current.style.transform = `scaleX(${(travel ? x / travel : 0).toFixed(4)})`;
       const inFilm = film && panels[current]?.contains(film);
       const scene = panels[current]?.querySelector<HTMLElement>("[data-hz-act]");
@@ -137,7 +147,7 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
           movers.push({ el, left: box.left - origin, width: box.width });
         });
       });
-      tones = panels.map((panel) => isDark(panel.querySelector<HTMLElement>("section") ?? panel));
+      tones = panels.map((panel) => isDark(panel.querySelector<HTMLElement>(".mn-systems-depth") ?? panel.querySelector<HTMLElement>("section") ?? panel));
       schedule();
     };
     const theme = new MutationObserver(() => requestAnimationFrame(size));
@@ -215,9 +225,9 @@ export function HorizontalRail({ labels, movements, children }: { labels: string
       <div className="mn-hz__view">
         <div className="mn-hz__rail" ref={railRef}>{children}</div>
         {wide && (
-          <p aria-hidden="true" className="mn-hz__strip" data-tone={dark ? "dark" : "light"}>
-            <span>{movements[active]}</span>
-            <span><b>{String(active + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}</b> · <em key={act ?? labels[active]}>{act ?? labels[active]}</em></span>
+          <p aria-hidden="true" className="mn-hz__strip" data-tone={darkStart && darkEnd ? "dark" : "light"} ref={stripRef}>
+            <span data-tone={darkStart ? "dark" : "light"}>{movements[active]}</span>
+            <span data-tone={darkEnd ? "dark" : "light"}><b>{String(active + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}</b> · <em key={act ?? labels[active]}>{act ?? labels[active]}</em></span>
           </p>
         )}
         {wide && (

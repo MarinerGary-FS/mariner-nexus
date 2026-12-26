@@ -29,7 +29,7 @@ export default function CorporateHome() {
               <p>We design connected digital environments where experience, operation, information, and intelligence work as one architecture.</p>
               <div className="mn-home-actions">
                 <a href="#explore">Explore Mariner Nexus</a>
-                <TrackedStartLink source="hero">Start a Project</TrackedStartLink>
+                <TrackedStartLink className={CLOSING_PRIMARY} source="hero">Start a Project <span aria-hidden="true">→</span></TrackedStartLink>
               </div>
             </div>
           </Grid>
