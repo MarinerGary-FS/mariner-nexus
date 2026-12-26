@@ -511,3 +511,8 @@ Every record gains a **site walk** after its opening: the full-length capture of
 - **Decision:** A shared `ClosingScene` component (components/corporate/ClosingScene.tsx) now closes the Homepage, Capabilities, Approach, Company, Work and Student-athletes. Each close has the same layout: the mark at full presence beside the words, then a kicker, a headline, a lead, one filled primary action, quiet secondary links and an optional note. On phones the mark sits above the words. Pages differ only in tone (dark, silver or light) and copy.
 - **Details:** The object is scaled 1.38× inside its masked box, because the renders leave wide margins. In the sideways view the headline is capped by viewport height. The homepage keeps `TrackedStartLink source="final_conversion"`. Copy is unchanged, except the Work close ("Different identities. One standard of rigor.") and a shortened Capabilities lead.
 - **Checks:** fit is clear at four sizes; axe is clean in both themes, vertical and sideways (except the known seam); phones show no overflow.
+
+## DEC-074 — Three new records, and Mariner Tri-State leads Work (2026-12-20 / 2026-12-26)
+
+- **Context:** Leo approved showcasing Mariner Tri-State Limousine, Living Memory (its patent is his) and The Man's Bible (his own platform), released 2026-12-20 as records 06–08. On 2026-12-26 he agreed that Tri-State should lead Work.
+- **Decision:** Work order is Mariner Tri-State, Jacob Mariner, Awakening, GaryMariner.com, Serene Origins, Undugu, Living Memory, The Man's Bible. Record numbers follow Work order (DEC-065), so they run 01–08 in that order.

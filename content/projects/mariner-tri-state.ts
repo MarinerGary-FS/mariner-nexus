@@ -47,7 +47,7 @@ export const marinerTriStateProject: ProjectRecord = {
     ogImage: "/case-studies/mariner-tri-state/og.webp",
   },
   presentation: {
-    recordNumber: "06",
+    recordNumber: "01",
     situationHeading: "Two audiences, one difficult day.",
     objectiveHeading: "Each visitor finds their own next step.",
     strategyHeading: "Split the journey at the top.",

@@ -38,7 +38,7 @@ export const ogCards: Record<OgCardId, OgCard> = {
   },
   "jacob-mariner": {
     brand: "MARINER NEXUS",
-    eyebrow: "Transformation Record 01",
+    eyebrow: "Transformation Record 02",
     headline: "Jacob Mariner",
     architecture: "Athlete Intelligence Platform",
     supportingSentence: "From recruiting website to living performance system.",

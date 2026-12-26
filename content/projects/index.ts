@@ -240,7 +240,8 @@ export const publishedProjects: ProjectRecord[] = projectRegistry.flatMap((entry
     : [],
 );
 
-const workOrder = ["jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu", "mariner-tri-state", "living-memory", "the-mans-bible"];
+// Leo 2026-12-26: Mariner Tri-State leads Work; record numbers follow this order (DEC-065).
+const workOrder = ["mariner-tri-state", "jacob-mariner", "awakening", "gary-mariner", "serene-origins", "undugu", "living-memory", "the-mans-bible"];
 
 export const workIndexProjects = projectRegistry.filter(
   (entry) => entry.publicDisplayAuthorization === "authorized" && entry.project,
